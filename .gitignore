@@ -61,3 +61,7 @@ Thumbs.db
 *.sublime-workspace
 *.swp
 *.swo
+ml-model/venv/
+ml-model/.venv/
+ml-model/dataset/
+*.pyc

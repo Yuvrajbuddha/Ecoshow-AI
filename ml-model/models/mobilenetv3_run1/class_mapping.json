@@ -1,0 +1,36 @@
+{
+  "classes": [
+    "plastic",
+    "paper",
+    "cardboard",
+    "glass",
+    "metal",
+    "organic",
+    "e_waste",
+    "hazardous",
+    "other"
+  ],
+  "id_to_class": {
+    "0": "plastic",
+    "1": "paper",
+    "2": "cardboard",
+    "3": "glass",
+    "4": "metal",
+    "5": "organic",
+    "6": "e_waste",
+    "7": "hazardous",
+    "8": "other"
+  },
+  "class_to_id": {
+    "plastic": 0,
+    "paper": 1,
+    "cardboard": 2,
+    "glass": 3,
+    "metal": 4,
+    "organic": 5,
+    "e_waste": 6,
+    "hazardous": 7,
+    "other": 8
+  },
+  "num_classes": 9
+}

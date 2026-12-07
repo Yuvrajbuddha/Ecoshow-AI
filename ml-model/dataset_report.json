@@ -1,74 +1,74 @@
 {
-  "total_images": 2890,
+  "total_images": 3452,
   "images_per_class": {
     "plastic": 482,
     "paper": 594,
     "cardboard": 403,
     "glass": 499,
     "metal": 409,
-    "organic": 202,
-    "e_waste": 93,
-    "hazardous": 68,
-    "other": 140
+    "organic": 411,
+    "e_waste": 162,
+    "hazardous": 355,
+    "other": 137
   },
   "class_imbalance": {
     "plastic": {
       "count": 482,
-      "percentage": 16.68,
-      "effective_class_weight": 0.6662
+      "percentage": 13.96,
+      "effective_class_weight": 0.7958
     },
     "paper": {
       "count": 594,
-      "percentage": 20.55,
-      "effective_class_weight": 0.5406
+      "percentage": 17.21,
+      "effective_class_weight": 0.6457
     },
     "cardboard": {
       "count": 403,
-      "percentage": 13.94,
-      "effective_class_weight": 0.7968
+      "percentage": 11.67,
+      "effective_class_weight": 0.9518
     },
     "glass": {
       "count": 499,
-      "percentage": 17.27,
-      "effective_class_weight": 0.6435
+      "percentage": 14.46,
+      "effective_class_weight": 0.7686
     },
     "metal": {
       "count": 409,
-      "percentage": 14.15,
-      "effective_class_weight": 0.7851
+      "percentage": 11.85,
+      "effective_class_weight": 0.9378
     },
     "organic": {
-      "count": 202,
-      "percentage": 6.99,
-      "effective_class_weight": 1.5897
+      "count": 411,
+      "percentage": 11.91,
+      "effective_class_weight": 0.9332
     },
     "e_waste": {
-      "count": 93,
-      "percentage": 3.22,
-      "effective_class_weight": 3.4528
+      "count": 162,
+      "percentage": 4.69,
+      "effective_class_weight": 2.3676
     },
     "hazardous": {
-      "count": 68,
-      "percentage": 2.35,
-      "effective_class_weight": 4.7222
+      "count": 355,
+      "percentage": 10.28,
+      "effective_class_weight": 1.0804
     },
     "other": {
-      "count": 140,
-      "percentage": 4.84,
-      "effective_class_weight": 2.2937
+      "count": 137,
+      "percentage": 3.97,
+      "effective_class_weight": 2.7997
     }
   },
   "invalid_images": [],
   "duplicates": [
     {
-      "duplicate": "glass/trashnet_glass176.jpg",
-      "identical_to": "plastic/trashnet_plastic152.jpg",
-      "sha256": "c41b99aec8a3257c8668a2144ebbaf8042018f0a85d88e22bf4e413b43693dd8"
-    },
-    {
       "duplicate": "glass/trashnet_glass389.jpg",
       "identical_to": "plastic/trashnet_plastic332.jpg",
       "sha256": "e971f4f8f50e960e454ea724cec922fc2988bbf4027aa48b553e139bb5890968"
+    },
+    {
+      "duplicate": "glass/trashnet_glass176.jpg",
+      "identical_to": "plastic/trashnet_plastic152.jpg",
+      "sha256": "c41b99aec8a3257c8668a2144ebbaf8042018f0a85d88e22bf4e413b43693dd8"
     },
     {
       "duplicate": "metal/trashnet_metal91.jpg",
@@ -76,56 +76,6136 @@
       "sha256": "81546d1362d75fc60718e5852593c58f66f813e8c1e9d1eae6871fedb02e2868"
     },
     {
-      "duplicate": "organic/realwaste_veg_15.jpg",
-      "identical_to": "organic/realwaste_vegetation_15.jpg",
-      "sha256": "386f010625c6864520c01ad20d8044d3106ca006e55126bb30df3b62c68983f9"
+      "duplicate": "hazardous/battery_Energizer_Li_3 (2).jpeg",
+      "identical_to": "hazardous/battery_Energizer_Li_3(3).jpeg",
+      "sha256": "18bd566836d51bd4aca4bbf7f777911a214ba4fcf154da5fd041863ad6831a73"
     },
     {
-      "duplicate": "organic/realwaste_veg_49.jpg",
-      "identical_to": "organic/realwaste_vegetation_49.jpg",
-      "sha256": "86e078c6a730e0672477836a156b593f0041c95a28f62be7e498fb1cd30bdaa5"
+      "duplicate": "hazardous/battery_Energizer_Li_e1.jpeg",
+      "identical_to": "hazardous/battery_Energizer_Li_8.jpg",
+      "sha256": "0eb5b06d2c0c2a2cd05688d85be443d0141e239cbb02a9288d1383c053baf4eb"
     },
     {
-      "duplicate": "organic/realwaste_veg_50.jpg",
-      "identical_to": "organic/realwaste_vegetation_50.jpg",
-      "sha256": "73b25bd60dab99c94d04186009a148bb47b51c359956f1b0f5ab611b9b61d5a4"
+      "duplicate": "hazardous/battery_Exell_Green_12.jpeg",
+      "identical_to": "hazardous/battery_Exell_Green_56.jpg",
+      "sha256": "344fc04b4e7e230a4fa3bea996846d43f69d2e61d8ced24f0b6528e41e938c7f"
     },
     {
-      "duplicate": "organic/realwaste_veg_54.jpg",
-      "identical_to": "organic/realwaste_vegetation_54.jpg",
-      "sha256": "5f36945424027c2637edd3440b7b94c63bdb7bfc6df2f710bd64443c2ff5eaf2"
+      "duplicate": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "identical_to": "hazardous/battery_Energizer_Li_7.jpg",
+      "sha256": "95f6056bf68fd146481b6981a353d09461363cd24e850d2e228e891548ed2367"
     },
     {
-      "duplicate": "organic/realwaste_veg_67.jpg",
-      "identical_to": "organic/realwaste_vegetation_67.jpg",
-      "sha256": "8674433752b965d9d95ab76f429b3946becc31f8cbae6893b89e0a4ab6550ade"
-    },
-    {
-      "duplicate": "e_waste/tb_cables_electrical_cables 135.jpg",
-      "identical_to": "e_waste/trashbox_cable_135.jpg",
-      "sha256": "70456a42edbc6e941a1b817cb8fc29d16719fd152afae74e17f6ed181263f3e0"
+      "duplicate": "hazardous/battery_Klarus_12.jpg",
+      "identical_to": "hazardous/battery_Klarus_images.jpg",
+      "sha256": "4512f1f3d22cf2e67270ae9806c8efdfd4d51879c4c64c756d2daead46ccc116"
     }
   ],
-  "near_duplicates": [],
+  "near_duplicates": [
+    {
+      "image_a": "plastic/trashnet_plastic118.jpg",
+      "image_b": "plastic/trashnet_plastic137.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "plastic/trashnet_plastic256.jpg",
+      "image_b": "plastic/trashnet_plastic180.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper147.jpg",
+      "image_b": "paper/trashnet_paper99.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper345.jpg",
+      "image_b": "paper/trashnet_paper451.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper185.jpg",
+      "image_b": "paper/trashnet_paper390.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper582.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper383.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper50.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper444.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper493.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper110.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper498.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper277.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper385.jpg",
+      "image_b": "paper/trashnet_paper239.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper408.jpg",
+      "image_b": "paper/trashnet_paper265.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper555.jpg",
+      "image_b": "paper/trashnet_paper116.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper582.jpg",
+      "image_b": "paper/trashnet_paper552.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper582.jpg",
+      "image_b": "paper/trashnet_paper50.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper582.jpg",
+      "image_b": "paper/trashnet_paper493.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper582.jpg",
+      "image_b": "paper/trashnet_paper110.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper383.jpg",
+      "image_b": "paper/trashnet_paper110.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper180.jpg",
+      "image_b": "paper/trashnet_paper284.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper50.jpg",
+      "image_b": "paper/trashnet_paper493.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper50.jpg",
+      "image_b": "paper/trashnet_paper110.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper534.jpg",
+      "image_b": "paper/trashnet_paper522.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper132.jpg",
+      "image_b": "cardboard/trashnet_cardboard2.jpg",
+      "hamming_distance": 3,
+      "same_class": false
+    },
+    {
+      "image_a": "paper/trashnet_paper308.jpg",
+      "image_b": "paper/trashnet_paper305.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper444.jpg",
+      "image_b": "paper/trashnet_paper54.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper444.jpg",
+      "image_b": "paper/trashnet_paper110.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper444.jpg",
+      "image_b": "paper/trashnet_paper277.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper444.jpg",
+      "image_b": "cardboard/trashnet_cardboard83.jpg",
+      "hamming_distance": 3,
+      "same_class": false
+    },
+    {
+      "image_a": "paper/trashnet_paper493.jpg",
+      "image_b": "paper/trashnet_paper110.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper493.jpg",
+      "image_b": "cardboard/trashnet_cardboard83.jpg",
+      "hamming_distance": 2,
+      "same_class": false
+    },
+    {
+      "image_a": "paper/trashnet_paper68.jpg",
+      "image_b": "paper/trashnet_paper74.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper110.jpg",
+      "image_b": "paper/trashnet_paper498.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper110.jpg",
+      "image_b": "paper/trashnet_paper277.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper110.jpg",
+      "image_b": "paper/trashnet_paper239.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper110.jpg",
+      "image_b": "cardboard/trashnet_cardboard311.jpg",
+      "hamming_distance": 3,
+      "same_class": false
+    },
+    {
+      "image_a": "paper/trashnet_paper110.jpg",
+      "image_b": "cardboard/trashnet_cardboard83.jpg",
+      "hamming_distance": 0,
+      "same_class": false
+    },
+    {
+      "image_a": "paper/trashnet_paper477.jpg",
+      "image_b": "paper/trashnet_paper204.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper477.jpg",
+      "image_b": "paper/trashnet_paper560.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper498.jpg",
+      "image_b": "cardboard/trashnet_cardboard83.jpg",
+      "hamming_distance": 3,
+      "same_class": false
+    },
+    {
+      "image_a": "paper/trashnet_paper466.jpg",
+      "image_b": "paper/trashnet_paper459.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper277.jpg",
+      "image_b": "cardboard/trashnet_cardboard83.jpg",
+      "hamming_distance": 3,
+      "same_class": false
+    },
+    {
+      "image_a": "paper/trashnet_paper204.jpg",
+      "image_b": "paper/trashnet_paper560.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "paper/trashnet_paper239.jpg",
+      "image_b": "cardboard/trashnet_cardboard83.jpg",
+      "hamming_distance": 3,
+      "same_class": false
+    },
+    {
+      "image_a": "cardboard/trashnet_cardboard311.jpg",
+      "image_b": "cardboard/trashnet_cardboard83.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "cardboard/trashnet_cardboard83.jpg",
+      "image_b": "cardboard/trashnet_cardboard221.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "glass/trashnet_glass304.jpg",
+      "image_b": "glass/trashnet_glass404.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "metal/trashnet_metal394.jpg",
+      "image_b": "metal/trashnet_metal76.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "metal/trashnet_metal120.jpg",
+      "image_b": "metal/trashnet_metal50.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "organic/realwaste_food_organics_81.jpg",
+      "image_b": "organic/realwaste_food_organics_82.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "e_waste/trashbox_cable_78.jpg",
+      "image_b": "e_waste/trashbox_cable_81.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "e_waste/trashbox_cable_191.jpg",
+      "image_b": "e_waste/trashbox_cable_192.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_images.jpg",
+      "image_b": "hazardous/battery_Klarus_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_gp-125aamt-1250mah-aa-ni-mh-ht-high.jpg",
+      "image_b": "hazardous/battery_Other_41.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_gp-125aamt-1250mah-aa-ni-mh-ht-high.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_gp-125aamt-1250mah-aa-ni-mh-ht-high.jpg",
+      "image_b": "hazardous/battery_Exell_Green_31.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_gp-125aamt-1250mah-aa-ni-mh-ht-high.jpg",
+      "image_b": "hazardous/battery_Other_37.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_gp-125aamt-1250mah-aa-ni-mh-ht-high.jpg",
+      "image_b": "hazardous/battery_Other_26 2.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_gp-125aamt-1250mah-aa-ni-mh-ht-high.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_gp-125aamt-1250mah-aa-ni-mh-ht-high.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_23.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_21.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_28.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_33.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_4(4).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_6174074009.jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Klarus_21.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Klarus_35.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Klarus_30.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_42.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Klarus_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_23.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Exell_Green_31.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Klarus_32.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Other_37.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Exell_Yellow_51.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Other_26 2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Klarus_21.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Klarus_35.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Klarus_30.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_42.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Klarus_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_GP_Alk_gp-batteries-industrial-alkaline-1000-x-aaa-batteries.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_41.jpg",
+      "image_b": "hazardous/battery_Exell_Green_31.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_41.jpg",
+      "image_b": "hazardous/battery_Exell_Yellow_34.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_41.jpg",
+      "image_b": "hazardous/battery_Other_37.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_41.jpg",
+      "image_b": "hazardous/battery_Other_26 2.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_41.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_41.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Klarus_35.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Klarus_30.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_42.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Klarus_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_21.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Klarus_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_28.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Exell_Green_31.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Other_37.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Exell_Yellow_51.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Other_26 2.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_8.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_3(3).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_3 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_3(3).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_22.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_3(3).jpeg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_a592dc4c-819d-4e50-8a17-9945092c6822.2e7043c49756d37f9a4544a67b78ad15.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell-coppertop-mn1500-aa-lr6-1-5v-alkaline-button-top-battery-mn1500bkv-ma.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_a592dc4c-819d-4e50-8a17-9945092c6822.2e7043c49756d37f9a4544a67b78ad15.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_32.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_31.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_31.jpg",
+      "image_b": "hazardous/battery_Other_26 2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_31.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_31.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_31.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_31.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Klarus_32.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_28.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Klarus_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_22.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_22.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_9 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_25.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_42.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Klarus_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_42.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_8.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_e1.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_45.jpg",
+      "image_b": "hazardous/battery_Klarus_45.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_28.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Klarus_33.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Exell_Yellow_51.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_32.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_34.jpg",
+      "image_b": "hazardous/battery_Other_10.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_34.jpg",
+      "image_b": "hazardous/battery_Exell_Green_58.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_34.jpg",
+      "image_b": "hazardous/battery_Other_12.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_34.jpg",
+      "image_b": "hazardous/battery_Exell_Green_14.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Klarus_33.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_22.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Exell_Yellow_51.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_22.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_28.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_Alkaline-25.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_35.jpg",
+      "image_b": "hazardous/battery_Exell_Yellow_6.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Klarus_27.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Exell_Yellow_51.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_27.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_3 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_22.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_3 (2).jpeg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_22.jpeg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_22.jpeg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_22.jpeg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_22.jpeg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_22.jpeg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_37.jpg",
+      "image_b": "hazardous/battery_Other_26 2.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_37.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_37.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_37.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Other_36.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Exell_Yellow_51.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_10 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_IKEA_Alk_images.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_13 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_IKEA_Alk_images.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_ikea-battery.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_6.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Exell_Yellow_51.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_36.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_6.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_IKEA_Alk_ease21_NSTfield_image_socialmedia.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_download.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Other_20.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-16.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Other_35.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_20.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Yellow_51.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_56.jpg",
+      "image_b": "hazardous/battery_Exell_Green_12.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Exell_Green_52.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Other_26 2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_MFG_AA-MN1500.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_4(4).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_5 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_5.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_35.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Other_19.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Other_18.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_5.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_22.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duracell-coppertop-mn1500-aa-lr6-1-5v-alkaline-button-top-battery-mn1500bkv-ma.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_32.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_19.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_19.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_19.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_19.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_19.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_19.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_52.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_52.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_52.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_52.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_52.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_52.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_52.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Other_30.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_18.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Other_32.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duracell_aa.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_32.png",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_26 2.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_26 2.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_26 2.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_26 2.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_AA-Battery.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Energizer_Alk_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_duraa-aa-batteries-4-pack-1.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Other_15.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Alk_12.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_30.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_15.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_30.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_10.jpg",
+      "image_b": "hazardous/battery_Other_12.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_31.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_19.jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_33.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_31.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Klarus_16.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_33.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_58.jpg",
+      "image_b": "hazardous/battery_Exell_Green_14.jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_IKEA_Alk_13 (2).jpeg",
+      "image_b": "hazardous/battery_IKEA_Alk_ikea-battery.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Ind_39.jpeg",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_7.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_16.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Other_images.png",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_7.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "image_b": "hazardous/battery_Other_5.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_Alkaline-29.jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_26.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_36.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_images.png",
+      "image_b": "hazardous/battery_Klarus_10.png",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_images.png",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_images.png",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_5.jpg",
+      "image_b": "hazardous/battery_Exell_Green_2.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_5.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_5.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_5.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_5.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_5.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Other_5.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_2.jpg",
+      "image_b": "hazardous/battery_Klarus_39.jpg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_2.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_2.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_2.jpg",
+      "image_b": "hazardous/battery_Exell_Green_3.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_2.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_2.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_2.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_10.png",
+      "image_b": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_10.png",
+      "image_b": "hazardous/battery_Duracell_Alk_Duracell_AA__49529.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Duracell_Alk_sep420.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_39.jpg",
+      "image_b": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "hamming_distance": 2,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_39.jpg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_39.jpg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_39.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_39.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 1,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "image_b": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Energizer_Li_6 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Exell_Green_1.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_IKEA_Alk_1 (2).jpeg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_3.jpg",
+      "image_b": "hazardous/battery_Exell_Yellow_10.jpeg",
+      "hamming_distance": 3,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_1.jpg",
+      "image_b": "hazardous/battery_Klarus_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Exell_Green_1.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    },
+    {
+      "image_a": "hazardous/battery_Klarus_13.jpg",
+      "image_b": "hazardous/battery_Energizer_Ind_13.jpg",
+      "hamming_distance": 0,
+      "same_class": true
+    }
+  ],
   "image_quality_statistics": {
-    "blurry_images_count": 0,
-    "extremely_dark_count": 0,
-    "extremely_overexposed_count": 0,
-    "abnormal_aspect_ratio_count": 0,
+    "blurry_images_count": 623,
+    "extremely_dark_count": 2,
+    "extremely_overexposed_count": 48,
+    "abnormal_aspect_ratio_count": 1,
     "resolutions": {
       "min_width": 67,
       "max_width": 4752,
-      "min_height": 135,
-      "max_height": 4032,
-      "mean_width": 533.9,
-      "mean_height": 413.4,
+      "min_height": 78,
+      "max_height": 3367,
+      "mean_width": 550.6,
+      "mean_height": 442.4,
       "median_width": 512,
       "median_height": 384
     },
     "file_formats": {
-      ".jpg": 2885,
-      ".jpeg": 10,
-      ".png": 4
+      ".jpg": 3369,
+      ".jpeg": 76,
+      ".png": 15
     }
   },
   "recommendations": []

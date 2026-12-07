@@ -1,0 +1,75 @@
+{
+  "model_name": "EcoSort AI",
+  "model_architecture": "MobileNetV3Large",
+  "input_size": [
+    224,
+    224,
+    3
+  ],
+  "total_parameters": 3248521,
+  "trainable_parameters": 1836649,
+  "non_trainable_parameters": 1411872,
+  "class_names": [
+    "plastic",
+    "paper",
+    "cardboard",
+    "glass",
+    "metal",
+    "organic",
+    "e_waste",
+    "hazardous",
+    "other"
+  ],
+  "class_mapping": {
+    "plastic": 0,
+    "paper": 1,
+    "cardboard": 2,
+    "glass": 3,
+    "metal": 4,
+    "organic": 5,
+    "e_waste": 6,
+    "hazardous": 7,
+    "other": 8
+  },
+  "class_weights": {
+    "plastic": 0.7722,
+    "paper": 0.6502,
+    "cardboard": 0.9299,
+    "glass": 0.7455,
+    "metal": 0.9135,
+    "organic": 0.904,
+    "e_waste": 2.3165,
+    "hazardous": 1.3305,
+    "other": 2.731
+  },
+  "dataset_split": {
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "random_seed": 42,
+    "counts": {
+      "train": 2335,
+      "val": 497,
+      "test": 509
+    }
+  },
+  "training_epochs": {
+    "phase1": 6,
+    "phase2": 10
+  },
+  "learning_rates": {
+    "phase1": 0.001,
+    "phase2": 1e-05
+  },
+  "batch_size": 16,
+  "dropout": 0.4,
+  "validation_accuracy": 0.8551307916641235,
+  "validation_loss": 0.7100043296813965,
+  "test_accuracy": 0.8860510587692261,
+  "test_loss": 0.48068684339523315,
+  "macro_f1": 0.8860510587692261,
+  "confidence_threshold": 60.0,
+  "training_date": "2026-12-07T19:06:24.006365"
+}
