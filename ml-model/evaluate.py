@@ -40,7 +40,7 @@ from preprocess import (
     load_and_preprocess_image,
 )
 
-MODEL_PATH = BASE_DIR / "model" / "best_model.keras"
+MODEL_PATH = BASE_DIR / "models" / "mobilenetv3_run1" / "best_model.keras"
 METADATA_PATH = BASE_DIR / "model" / "training_metadata.json"
 SPLITS_FILE = BASE_DIR / "dataset_splits.json"
 OUTPUT_DIR = BASE_DIR / "evaluation_results"

@@ -37,7 +37,7 @@ from preprocess import (
 )
 from knowledge_base import get_waste_metadata
 
-MODEL_PATH = BASE_DIR / "model" / "best_model.keras"
+MODEL_PATH = BASE_DIR / "models" / "mobilenetv3_run1" / "best_model.keras"
 CALIBRATION_FILE = BASE_DIR / "model" / "calibration.json"
 
 
