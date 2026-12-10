@@ -1,0 +1,234 @@
+{
+  "test_metrics": {
+    "accuracy": 0.9136,
+    "macro_precision": 0.9094,
+    "macro_recall": 0.9094,
+    "macro_f1": 0.9065,
+    "weighted_f1": 0.9147,
+    "total_test_samples": 509
+  },
+  "per_class_metrics": {
+    "plastic": {
+      "precision": 0.9538,
+      "recall": 0.8611,
+      "f1_score": 0.9051,
+      "accuracy": 0.8611,
+      "support": 72
+    },
+    "paper": {
+      "precision": 0.9398,
+      "recall": 0.8966,
+      "f1_score": 0.9176,
+      "accuracy": 0.8966,
+      "support": 87
+    },
+    "cardboard": {
+      "precision": 0.9492,
+      "recall": 0.918,
+      "f1_score": 0.9333,
+      "accuracy": 0.918,
+      "support": 61
+    },
+    "glass": {
+      "precision": 0.9286,
+      "recall": 0.8553,
+      "f1_score": 0.8904,
+      "accuracy": 0.8553,
+      "support": 76
+    },
+    "metal": {
+      "precision": 0.7821,
+      "recall": 0.9839,
+      "f1_score": 0.8714,
+      "accuracy": 0.9839,
+      "support": 62
+    },
+    "organic": {
+      "precision": 0.9841,
+      "recall": 1.0,
+      "f1_score": 0.992,
+      "accuracy": 1.0,
+      "support": 62
+    },
+    "e_waste": {
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1_score": 0.9333,
+      "accuracy": 0.875,
+      "support": 24
+    },
+    "hazardous": {
+      "precision": 0.9545,
+      "recall": 0.9767,
+      "f1_score": 0.9655,
+      "accuracy": 0.9767,
+      "support": 43
+    },
+    "other": {
+      "precision": 0.6923,
+      "recall": 0.8182,
+      "f1_score": 0.75,
+      "accuracy": 0.8182,
+      "support": 22
+    }
+  },
+  "confusion_matrix": [
+    [
+      62,
+      0,
+      0,
+      3,
+      4,
+      0,
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      78,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      4
+    ],
+    [
+      0,
+      2,
+      56,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2
+    ],
+    [
+      2,
+      0,
+      0,
+      65,
+      9,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      61,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      62,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      21,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      42,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      18
+    ]
+  ],
+  "confusion_pair_analysis": [
+    {
+      "pair": "Plastic vs Cardboard",
+      "confusions_observed": 0,
+      "c1_predicted_as_c2": 0,
+      "c2_predicted_as_c1": 0,
+      "root_cause": "Brown or matte rigid plastics (e.g. coffee cup lids, resin planters, molded plastic trays) share visual texture and reflectance with corrugated packaging.",
+      "recommended_actions": "Add photos of colored plastic containers with specular highlights and branded cardboard with visible corrugated fluting edges."
+    },
+    {
+      "pair": "Paper vs Cardboard",
+      "confusions_observed": 4,
+      "c1_predicted_as_c2": 2,
+      "c2_predicted_as_c1": 2,
+      "root_cause": "Thin cereal packaging (chipboard/paperboard) visually bridges office paper and corrugated cardboard. Flattened boxes resemble stacks of paper.",
+      "recommended_actions": "Capture close-ups of edge cross-sections (corrugated waves vs flat solid paper fibers) and clean printed text sheets."
+    },
+    {
+      "pair": "Glass vs Plastic",
+      "confusions_observed": 5,
+      "c1_predicted_as_c2": 2,
+      "c2_predicted_as_c1": 3,
+      "root_cause": "Clear PET plastic water bottles and transparent flint glass jars share optical transparency, refracted background light, and specular highlights.",
+      "recommended_actions": "Capture plastic bottles with dented/crinkled plastic walls vs thick, rigid glass bases and threaded bottle necks with distinct rim geometry."
+    },
+    {
+      "pair": "Metal vs Plastic",
+      "confusions_observed": 4,
+      "c1_predicted_as_c2": 0,
+      "c2_predicted_as_c1": 4,
+      "root_cause": "Metallized plastic films (chip bags, foil pouches) and painted soda cans have overlapping reflective glares.",
+      "recommended_actions": "Collect images of crushed aluminum cans showing metallic seam crimps, and include distinct non-metallized colored plastic polymers."
+    },
+    {
+      "pair": "E_waste vs Other",
+      "confusions_observed": 0,
+      "c1_predicted_as_c2": 0,
+      "c2_predicted_as_c1": 0,
+      "root_cause": "Small cables, broken plastic device casings, and mixed connectors are often visually ambiguous compared to general household composite debris.",
+      "recommended_actions": "Collect high-resolution smartphone shots of exposed circuit boards, gold-plated contacts, USB connectors, and port sockets."
+    },
+    {
+      "pair": "Hazardous vs Other",
+      "confusions_observed": 0,
+      "c1_predicted_as_c2": 0,
+      "c2_predicted_as_c1": 0,
+      "root_cause": "Cylindrical alkaline batteries or aerosol canisters without clear warning labels resemble small metal or plastic containers.",
+      "recommended_actions": "Capture battery terminal contacts (+/- ends), hazardous symbol pictograms (flame, skull, corrosion), and spray nozzle caps."
+    },
+    {
+      "pair": "Organic vs Other",
+      "confusions_observed": 1,
+      "c1_predicted_as_c2": 0,
+      "c2_predicted_as_c1": 1,
+      "root_cause": "Decayed food waste, wet paper napkins, and stained fiber composites visually merge into non-descript organic/other textures.",
+      "recommended_actions": "Photograph fresh and discarded fruit skins (bananas, citrus, apples), vegetable scraps, and distinct coffee grounds."
+    }
+  ]
+}

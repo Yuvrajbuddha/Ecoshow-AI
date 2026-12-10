@@ -64,4 +64,7 @@ Thumbs.db
 ml-model/venv/
 ml-model/.venv/
 ml-model/dataset/
-*.pyc
+*.pyc  
+# Trained ML Models - Keep locally, do not push to GitHub
+ml-model/models/
+!ml-model/models/.gitkeep

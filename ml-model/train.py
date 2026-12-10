@@ -465,7 +465,6 @@ def train_pipeline(
 
     train_ds = create_tf_dataset(train_samples, batch_size, is_training=True, augmentation_strength=augmentation_strength)
     val_ds = create_tf_dataset(val_samples, batch_size, is_training=False)
-    test_ds = create_tf_dataset(test_samples, batch_size, is_training=False)
 
     model_dir.mkdir(parents=True, exist_ok=True)
     temp_ckpt_path = model_dir / "temp_best_checkpoint.keras"
@@ -542,7 +541,8 @@ def train_pipeline(
 
     # EarlyStopping on validation loss to prevent overfitting
     p2_early_stopping = keras.callbacks.EarlyStopping(
-        monitor="val_loss",
+        monitor="val_accuracy",
+        mode="max",
         patience=5,
         restore_best_weights=True,
         verbose=1
@@ -573,28 +573,14 @@ def train_pipeline(
         except Exception:
             pass
 
-    # Evaluate on Validation and Untouched Test Set
+    # Evaluate validation set only.
+    # The test set remains untouched until final evaluation.
     val_loss, val_acc = model.evaluate(val_ds, verbose=0)
-    test_loss, test_acc = model.evaluate(test_ds, verbose=0)
-
-    macro_f1 = 0.0
-    try:
-        from sklearn.metrics import f1_score
-        y_true = []
-        y_pred = []
-        for x_batch, y_batch in test_ds:
-            preds = model.predict(x_batch, verbose=0)
-            y_pred.extend(np.argmax(preds, axis=-1).tolist())
-            y_true.extend(y_batch.numpy().tolist())
-        macro_f1 = float(f1_score(y_true, y_pred, average="macro"))
-    except Exception:
-        macro_f1 = float(test_acc)
 
     print("\n" + "=" * 78)
     print("🏁 TRAINING COMPLETED SUCCESSFULLY")
     print(f"   Validation Accuracy : {val_acc * 100:.2f}% | Loss: {val_loss:.4f}")
-    print(f"   Test Accuracy       : {test_acc * 100:.2f}% | Loss: {test_loss:.4f}")
-    print(f"   Test Macro F1-Score : {macro_f1:.4f}")
+    print("   Test evaluation    : Deferred until final model evaluation")
     print("=" * 78)
 
     # -------------------------------------------------------------------------
@@ -657,9 +643,9 @@ def train_pipeline(
         "dropout": dropout,
         "validation_accuracy": float(val_acc),
         "validation_loss": float(val_loss),
-        "test_accuracy": float(test_acc),
-        "test_loss": float(test_loss),
-        "macro_f1": float(macro_f1),
+        "test_accuracy": None,
+        "test_loss": None,
+        "macro_f1": None,
         "confidence_threshold": 60.0,
         "training_date": datetime.now().isoformat()
     }
@@ -674,17 +660,6 @@ def train_pipeline(
             temp_ckpt_path.unlink()
         except Exception:
             pass
-
-    # Also mirror artifacts to models/ directory for backwards-compatibility
-    alt_dirs = [BASE_DIR / "models"]
-    for alt_dir in alt_dirs:
-        if alt_dir.resolve() != model_dir.resolve():
-            alt_dir.mkdir(parents=True, exist_ok=True)
-            for src in [best_model_path, metadata_path, class_names_path, class_mapping_path]:
-                try:
-                    shutil.copy2(src, alt_dir / src.name)
-                except Exception:
-                    pass
 
     return training_metadata
 
