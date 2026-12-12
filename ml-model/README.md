@@ -226,7 +226,20 @@ Training runs in **two strategic stages**:
 python train.py --backbone mobilenetv3 --epochs-phase1 12 --epochs-phase2 12 --batch-size 32
 ```
 
-*(To train with EfficientNet-B0 instead, pass `--backbone efficientnet`).*
+### Dedicated EfficientNetB0 Training
+
+Use the separate trainer for the EfficientNetB0 configuration:
+```powershell
+python train_efficientnet.py
+```
+
+It uses ImageNet weights, a 224 × 224 input, batch size 16, and the two-phase
+10/12-epoch defaults. The output is saved separately in
+`models/efficientnetb0_run1/`. It requires the existing `dataset_splits.json`,
+trains only on its training split, and uses the validation split for checkpoint
+selection; the test split is not evaluated. Run `python train_efficientnet.py --help`
+for options. An existing output directory is protected unless
+`--overwrite` is explicitly supplied.
 
 ### Automated Callbacks:
 - `EarlyStopping`: Halts training if validation loss fails to improve for 5 consecutive epochs, restoring the best weight checkpoint.
@@ -237,10 +250,19 @@ python train.py --backbone mobilenetv3 --epochs-phase1 12 --epochs-phase2 12 --b
 
 ## 8. Evaluation & Diagnostic Metrics
 
-Evaluate the saved `best_model.keras` on the unseen **15% holdout test dataset**:
+Evaluate a selected model on the existing **15% test split** (which has been used
+in previous experiments):
 
 ```powershell
 python evaluate.py
+```
+
+The defaults use `models/mobilenetv3_run1/best_model.keras` and save reports to
+`evaluation_results/`. To evaluate EfficientNetB0 without writing into that
+directory, provide a separate output directory:
+
+```powershell
+python evaluate.py --model models/efficientnetb0_run1/best_model.keras --output-dir evaluation_results_efficientnetb0
 ```
 
 ### Metrics Output:

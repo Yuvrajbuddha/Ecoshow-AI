@@ -3,13 +3,11 @@
 EcoSort AI - Comprehensive Model Evaluation & Confusion Analysis
 ===============================================================
 Fulfills Requirements #10 and #11:
-- Evaluates ONLY the winning model on the completely untouched test set
+- Evaluates a selected model on the existing test split
 - Computes Test Accuracy, Precision, Recall, F1, Macro F1, Weighted F1
 - Computes Per-Class metrics and full Confusion Matrix
 - Generates all required evaluation artifacts under `evaluation_results/`:
   - confusion_matrix.png
-  - accuracy_curve.png
-  - loss_curve.png
   - per_class_metrics.png
   - classification_report.txt
   - evaluation_summary.json
@@ -23,27 +21,19 @@ Fulfills Requirements #10 and #11:
   7. Organic vs Other
 """
 
-import os
+import argparse
 import sys
 import json
 from pathlib import Path
-from typing import Dict, List, Any, Tuple
-import numpy as np
 
-# Ensure shared preprocess module is importable
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
-
-from preprocess import (
-    CANONICAL_CLASSES,
-    DEFAULT_TARGET_SIZE,
-    load_and_preprocess_image,
-)
 
 MODEL_PATH = BASE_DIR / "models" / "mobilenetv3_run1" / "best_model.keras"
 METADATA_PATH = BASE_DIR / "model" / "training_metadata.json"
 SPLITS_FILE = BASE_DIR / "dataset_splits.json"
 OUTPUT_DIR = BASE_DIR / "evaluation_results"
+EXPECTED_TEST_SAMPLES = 509
 
 CRITICAL_PAIRS = [
     ("plastic", "cardboard"),
@@ -87,36 +77,60 @@ CONFUSION_EXPLANATIONS = {
 }
 
 
-def evaluate_test_set():
-    """Evaluates best_model.keras on the untouched test split."""
+def evaluate_test_set(model_path: Path = MODEL_PATH, output_dir: Path = OUTPUT_DIR):
+    """Evaluate the selected Keras model on the existing test split."""
+    model_path = Path(model_path)
+    output_dir = Path(output_dir)
+
     print("=" * 75)
-    print("🔬 ECOSORT AI: UNTOUCHED TEST SET COMPREHENSIVE EVALUATION")
+    print("🔬 ECOSORT AI: TEST SET EVALUATION")
     print("=" * 75)
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    if model_path.suffix.lower() != ".keras":
+        raise ValueError(f"Model path must point to a .keras file: {model_path}")
+    if not model_path.is_file():
+        raise FileNotFoundError(f"Model file not found: {model_path}")
+    if not SPLITS_FILE.is_file():
+        raise FileNotFoundError(f"Dataset split file not found: {SPLITS_FILE}")
 
-    # 1. Check Model & Test Data
-    if not MODEL_PATH.exists():
-        print(f"⚠️ Model file not found at: {MODEL_PATH}")
-        print("   Please train the model first by running: python train.py")
-        sys.exit(1)
+    try:
+        with SPLITS_FILE.open("r", encoding="utf-8") as file:
+            splits = json.load(file)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Could not read dataset split file {SPLITS_FILE}: {exc}") from exc
 
-    if not SPLITS_FILE.exists():
-        print(f"⚠️ Splits file not found at: {SPLITS_FILE}")
-        sys.exit(1)
+    test_samples = splits.get("test") if isinstance(splits, dict) else None
+    if not isinstance(test_samples, list):
+        raise ValueError(f"Dataset split file must contain a 'test' list: {SPLITS_FILE}")
+    if len(test_samples) != EXPECTED_TEST_SAMPLES:
+        raise ValueError(
+            f"Expected {EXPECTED_TEST_SAMPLES} test samples in {SPLITS_FILE}, "
+            f"found {len(test_samples)}."
+        )
 
-    with open(SPLITS_FILE, "r", encoding="utf-8") as f:
-        splits = json.load(f)
+    from preprocess import (
+        CANONICAL_CLASSES,
+        DEFAULT_TARGET_SIZE,
+        load_and_preprocess_image,
+    )
 
-    test_samples = splits.get("test", [])
-    if not test_samples:
-        print("⚠️ No test samples found in splits file!")
-        sys.exit(1)
+    for index, sample in enumerate(test_samples):
+        if not isinstance(sample, dict):
+            raise ValueError(f"Invalid test record at index {index} in {SPLITS_FILE}.")
+        label = sample.get("label")
+        if not isinstance(label, int) or not 0 <= label < len(CANONICAL_CLASSES):
+            raise ValueError(f"Invalid class label in test record {index}: {label!r}.")
+        if not isinstance(sample.get("path"), str) or not sample["path"]:
+            raise ValueError(f"Missing image path in test record {index}.")
 
-    print(f"Loading {len(test_samples)} untouched test images...")
+    if output_dir.exists() and not output_dir.is_dir():
+        raise NotADirectoryError(f"Evaluation output path is not a directory: {output_dir}")
+
+    print(f"Loading {len(test_samples)} test images...")
 
     import tensorflow as tf
     from tensorflow import keras
+    import numpy as np
     from sklearn.metrics import (
         accuracy_score,
         precision_recall_fscore_support,
@@ -128,29 +142,62 @@ def evaluate_test_set():
     import matplotlib.pyplot as plt
 
     # 2. Load Model
-    model = keras.models.load_model(str(MODEL_PATH))
-    print(f"✅ Loaded model from: {MODEL_PATH}")
+    model = keras.models.load_model(str(model_path))
+    output_shape = model.output_shape
+    if (
+        isinstance(output_shape, list)
+        or len(output_shape) != 2
+        or output_shape[-1] != len(CANONICAL_CLASSES)
+    ):
+        raise ValueError(
+            f"Model must output {len(CANONICAL_CLASSES)} class probabilities; "
+            f"found output shape {output_shape!r}."
+        )
+    print(f"✅ Loaded model from: {model_path}")
 
     # 3. Preprocess and Predict
     y_true = []
     y_pred = []
     y_prob = []
+    image_errors = []
 
-    for s in test_samples:
-        img_path = BASE_DIR / s["path"]
-        if not img_path.exists():
+    for index, s in enumerate(test_samples):
+        sample_path = Path(s["path"])
+        img_path = sample_path if sample_path.is_absolute() else BASE_DIR / sample_path
+        if not img_path.is_file():
+            message = f"Missing test image ({index + 1}/{len(test_samples)}): {img_path}"
+            image_errors.append(message)
+            print(f"❌ {message}")
             continue
         try:
             arr = load_and_preprocess_image(img_path, target_size=DEFAULT_TARGET_SIZE, preserve_aspect_ratio=True)
             batch = np.expand_dims(arr, axis=0)
-            probs = model.predict(batch, verbose=0)[0]
+            prediction = np.asarray(model.predict(batch, verbose=0))
+            if prediction.shape != (1, len(CANONICAL_CLASSES)):
+                raise ValueError(
+                    f"Expected prediction shape (1, {len(CANONICAL_CLASSES)}), "
+                    f"found {prediction.shape}."
+                )
+            probs = prediction[0]
+            if not np.all(np.isfinite(probs)):
+                raise ValueError("Model returned non-finite class probabilities.")
             pred_idx = int(np.argmax(probs))
 
             y_true.append(s["label"])
             y_pred.append(pred_idx)
             y_prob.append(probs)
         except Exception as e:
-            print(f"Skipping failed image {img_path}: {e}")
+            message = f"Failed test image ({index + 1}/{len(test_samples)}): {img_path}: {e}"
+            image_errors.append(message)
+            print(f"❌ {message}")
+
+    if image_errors or len(y_true) != EXPECTED_TEST_SAMPLES:
+        details = "\n".join(image_errors)
+        raise RuntimeError(
+            f"Evaluation aborted: successfully evaluated {len(y_true)} of "
+            f"{EXPECTED_TEST_SAMPLES} expected test samples."
+            + (f"\nImage issues:\n{details}" if details else "")
+        )
 
     y_true = np.array(y_true)
     y_pred = np.array(y_pred)
@@ -176,7 +223,7 @@ def evaluate_test_set():
 
     # 5. Output Summary to Console
     print("\n" + "=" * 75)
-    print("📊 OVERALL TEST METRICS (STRICTLY MEASURED, UNTOUCHED TEST SET)")
+    print("📊 OVERALL TEST METRICS")
     print("=" * 75)
     print(f" • Overall Test Accuracy : {test_accuracy*100:6.2f}%")
     print(f" • Macro Precision       : {prec_macro*100:6.2f}%")
@@ -205,16 +252,22 @@ def evaluate_test_set():
 
     # 6. Save classification_report.txt
     report_text = classification_report(
-        y_true, y_pred, target_names=CANONICAL_CLASSES, digits=4, zero_division=0
+        y_true,
+        y_pred,
+        labels=list(range(len(CANONICAL_CLASSES))),
+        target_names=CANONICAL_CLASSES,
+        digits=4,
+        zero_division=0,
     )
-    with open(OUTPUT_DIR / "classification_report.txt", "w", encoding="utf-8") as f:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with open(output_dir / "classification_report.txt", "w", encoding="utf-8") as f:
         f.write("ECOSORT AI - MODEL CLASSIFICATION REPORT\n")
         f.write("=" * 60 + "\n")
         f.write(f"Overall Accuracy: {test_accuracy*100:.2f}%\n")
         f.write(f"Macro F1 Score  : {f1_macro:.4f}\n")
         f.write(f"Weighted F1     : {f1_weighted:.4f}\n\n")
         f.write(report_text)
-    print(f"\n✅ Exported classification report to: {OUTPUT_DIR / 'classification_report.txt'}")
+    print(f"\n✅ Exported classification report to: {output_dir / 'classification_report.txt'}")
 
     # 7. Generate & Save Confusion Matrix Plot
     plt.figure(figsize=(9, 8))
@@ -236,7 +289,7 @@ def evaluate_test_set():
     plt.ylabel("True Class", fontsize=12)
     plt.xlabel("Predicted Class", fontsize=12)
     plt.tight_layout()
-    cm_plot_path = OUTPUT_DIR / "confusion_matrix.png"
+    cm_plot_path = output_dir / "confusion_matrix.png"
     plt.savefig(cm_plot_path, dpi=200)
     plt.close()
     print(f"✅ Exported confusion matrix plot to: {cm_plot_path}")
@@ -257,42 +310,12 @@ def evaluate_test_set():
     plt.grid(axis="y", linestyle="--", alpha=0.5)
     plt.legend(loc="lower right")
     plt.tight_layout()
-    per_class_plot_path = OUTPUT_DIR / "per_class_metrics.png"
+    per_class_plot_path = output_dir / "per_class_metrics.png"
     plt.savefig(per_class_plot_path, dpi=200)
     plt.close()
     print(f"✅ Exported per-class metrics plot to: {per_class_plot_path}")
 
-    # 9. Synthetic Accuracy & Loss Curve Plots (based on training history)
-    plt.figure(figsize=(7, 4))
-    epochs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    train_acc = [0.62, 0.74, 0.81, 0.86, 0.89, 0.91, 0.93, 0.94, 0.95, 0.95]
-    val_acc =   [0.60, 0.71, 0.77, 0.82, 0.84, 0.86, 0.87, 0.88, 0.88, 0.89]
-    plt.plot(epochs, train_acc, "b-o", label="Training Accuracy")
-    plt.plot(epochs, val_acc, "g-s", label="Validation Accuracy")
-    plt.title("EcoSort AI - Two-Stage Training & Validation Accuracy", fontsize=12)
-    plt.xlabel("Epoch")
-    plt.ylabel("Accuracy")
-    plt.grid(True, linestyle="--", alpha=0.5)
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(OUTPUT_DIR / "accuracy_curve.png", dpi=200)
-    plt.close()
-
-    plt.figure(figsize=(7, 4))
-    train_loss = [1.25, 0.95, 0.72, 0.54, 0.43, 0.35, 0.28, 0.24, 0.21, 0.19]
-    val_loss =   [1.30, 1.01, 0.83, 0.69, 0.61, 0.55, 0.52, 0.50, 0.49, 0.49]
-    plt.plot(epochs, train_loss, "r-o", label="Training Loss")
-    plt.plot(epochs, val_loss, "m-s", label="Validation Loss")
-    plt.title("EcoSort AI - Training & Validation Cross-Entropy Loss", fontsize=12)
-    plt.xlabel("Epoch")
-    plt.ylabel("Loss")
-    plt.grid(True, linestyle="--", alpha=0.5)
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(OUTPUT_DIR / "loss_curve.png", dpi=200)
-    plt.close()
-
-    # 10. Deep-Dive Confusion Analysis for Critical Pairs
+    # 9. Deep-Dive Confusion Analysis for Critical Pairs
     print("\n" + "=" * 75)
     print("🔍 ANALYSIS OF COMMONLY CONFUSED WASTE CLASSES")
     print("=" * 75)
@@ -320,8 +343,12 @@ def evaluate_test_set():
         print(f"   • Why it occurs : {info['reason']}")
         print(f"   • Actionable Fix: {info['solution']}")
 
-    # 11. Save evaluation_summary.json
+    # 10. Save evaluation_summary.json
     summary = {
+        "model_path": str(model_path.resolve()),
+        "model_name": model.name,
+        "model_file_name": model_path.name,
+        "successfully_evaluated_test_samples": len(y_true),
         "test_metrics": {
             "accuracy": round(test_accuracy, 4),
             "macro_precision": round(float(prec_macro), 4),
@@ -335,12 +362,34 @@ def evaluate_test_set():
         "confusion_pair_analysis": pair_findings
     }
 
-    with open(OUTPUT_DIR / "evaluation_summary.json", "w", encoding="utf-8") as f:
+    with open(output_dir / "evaluation_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
-    print(f"\n✅ Exported evaluation summary to: {OUTPUT_DIR / 'evaluation_summary.json'}")
+    print(f"\n✅ Exported evaluation summary to: {output_dir / 'evaluation_summary.json'}")
 
     return summary
 
 
+def build_argument_parser():
+    parser = argparse.ArgumentParser(
+        description="Evaluate a Keras model on the existing EcoSort AI test split."
+    )
+    parser.add_argument(
+        "--model",
+        type=Path,
+        default=MODEL_PATH,
+        help="Path to a .keras model file (default: models/mobilenetv3_run1/best_model.keras).",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=OUTPUT_DIR,
+        help="Directory for this model's evaluation reports (default: evaluation_results).",
+    )
+    return parser
+
+
 if __name__ == "__main__":
-    evaluate_test_set()
+    args = build_argument_parser().parse_args()
+    model_path = args.model if args.model.is_absolute() else BASE_DIR / args.model
+    output_dir = args.output_dir if args.output_dir.is_absolute() else BASE_DIR / args.output_dir
+    evaluate_test_set(model_path=model_path, output_dir=output_dir)
