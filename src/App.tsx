@@ -192,7 +192,7 @@ export default function App() {
   };
 
   return (
-    <div className="premium-shell min-h-screen text-slate-800 flex flex-col antialiased pb-20 lg:pb-0">
+    <div className="premium-shell min-h-screen text-[#303832] flex flex-col antialiased pb-20 lg:pb-0">
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -349,42 +349,42 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/80 bg-white py-12 mt-16 text-slate-600 text-xs">
+      <footer className="border-t border-[#E5EBD8] bg-white py-12 mt-16 text-[#777E79] text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
               <span className="text-xl">🌿</span>
-              <span className="font-extrabold text-base tracking-tight text-slate-900 font-['Space_Grotesk',sans-serif]">
-                EcoSort<span className="text-emerald-600">AI</span>
+              <span className="font-extrabold text-base tracking-tight text-[#303832] font-['Space_Grotesk',sans-serif]">
+                EcoSort<span className="text-[#526B50]">AI</span>
               </span>
-              <span className="text-slate-400">|</span>
-              <span className="text-slate-500">AI-Powered Circular Waste Intelligence</span>
+              <span className="text-[#91A779]">|</span>
+              <span className="text-[#777E79]">AI-Powered Circular Waste Intelligence</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#777E79]">
               <button
                 onClick={() => setActiveTab('responsible-ai')}
-                className="hover:text-emerald-700 flex items-center gap-1 transition-colors"
+                className="hover:text-[#30483B] flex items-center gap-1 transition-colors"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#526B50]" />
                 Responsible AI & Ethics
               </button>
               <button
                 onClick={() => setActiveTab('guide')}
-                className="hover:text-emerald-700 transition-colors"
+                className="hover:text-[#30483B] transition-colors"
               >
                 Waste Guide
               </button>
               <button
                 onClick={() => setActiveTab('centers')}
-                className="hover:text-emerald-700 transition-colors"
+                className="hover:text-[#30483B] transition-colors"
               >
                 Drop-off Locator
               </button>
             </div>
           </div>
 
-          <div className="border-t border-slate-100 pt-6 text-slate-400 text-[11px] text-center sm:text-left">
+          <div className="border-t border-[#E5EBD8] pt-6 text-[#777E79] text-[11px] text-center sm:text-left">
             <p>
               Aligned with UN Sustainable Development Goals (SDG 11 & SDG 12). Guidelines serve as general circular principles; verify local municipal drop-off rules.
             </p>

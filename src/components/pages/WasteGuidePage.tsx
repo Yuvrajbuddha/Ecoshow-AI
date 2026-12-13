@@ -27,7 +27,7 @@ interface WasteCategoryItem {
   streamName: string;
   binColor: string;
   emoji: string;
-  accent: 'emerald' | 'amber' | 'blue' | 'rose';
+  accent: 'forest' | 'sage' | 'olive' | 'charcoal';
   description: string;
   acceptedItems: string[];
   preparationInstructions: string[];
@@ -41,9 +41,9 @@ const CATEGORY_ITEMS: WasteCategoryItem[] = [
     id: 'recyclable',
     title: 'Dry Recyclables',
     streamName: 'Blue Bin / Dry Collection',
-    binColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    binColor: 'bg-[#E5EBD8] text-[#30483B] border-[#91A779]/50',
     emoji: '♻️',
-    accent: 'emerald',
+    accent: 'forest',
     description: 'Clean rigid materials that can be remelted, re-pulped, or re-extruded into secondary circular commodities.',
     acceptedItems: [
       'PET #1 & HDPE #2 plastic bottles',
@@ -73,9 +73,9 @@ const CATEGORY_ITEMS: WasteCategoryItem[] = [
     id: 'organic',
     title: 'Organic & Compostable Waste',
     streamName: 'Green Bin / Wet Compost',
-    binColor: 'bg-amber-100 text-amber-800 border-amber-200',
+    binColor: 'bg-[#F0F0E7] text-[#526B50] border-[#91A779]/50',
     emoji: '🍌',
-    accent: 'amber',
+    accent: 'sage',
     description: 'Biodegradable biomass that decomposes into nutrient-rich organic humus and soil-restoring fertilizer.',
     acceptedItems: [
       'Fruit peels and vegetable scraps',
@@ -103,9 +103,9 @@ const CATEGORY_ITEMS: WasteCategoryItem[] = [
     id: 'ewaste',
     title: 'Electronic Waste (E-Waste)',
     streamName: 'Dedicated Certified Drop-off',
-    binColor: 'bg-blue-100 text-blue-800 border-blue-200',
+    binColor: 'bg-[#30483B] text-[#E5EBD8] border-[#30483B]',
     emoji: '🔋',
-    accent: 'blue',
+    accent: 'olive',
     description: 'Discarded electrical and electronic appliances containing precious raw materials and hazardous heavy metals.',
     acceptedItems: [
       'Smartphones, tablets, and ereaders',
@@ -133,9 +133,9 @@ const CATEGORY_ITEMS: WasteCategoryItem[] = [
     id: 'hazardous',
     title: 'Hazardous Household Waste',
     streamName: 'Municipal Hazardous Facility Only',
-    binColor: 'bg-rose-100 text-rose-800 border-rose-200',
+    binColor: 'bg-[#303832] text-[#F0F0E7] border-[#303832]',
     emoji: '⚠️',
-    accent: 'rose',
+    accent: 'charcoal',
     description: 'Substances that are corrosive, toxic, flammable, or chemically reactive. Must never enter drains or ordinary landfills.',
     acceptedItems: [
       'Oil-based and latex paint cans',
@@ -414,37 +414,37 @@ export const WasteGuidePage: React.FC = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed top-20 right-6 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 border border-slate-700"
+            className="fixed top-20 right-6 z-50 bg-[#303832] text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 border border-[#526B50]"
           >
-            <Volume2 className="w-4 h-4 text-emerald-400" />
+            <Volume2 className="w-4 h-4 text-[#91A779]" />
             <span>{speechFeedback}</span>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 mb-1">
-            <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50 mb-1">
+            <BookOpen className="w-3.5 h-3.5 text-[#526B50]" />
             <span>Master Knowledge Base</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Space_Grotesk',sans-serif]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif]">
             Waste Segregation Guide
           </h1>
-          <p className="text-slate-500 text-sm">
+          <p className="text-[#777E79] text-sm">
             Everything you need to know about material streams, resin numbers, and contamination prevention.
           </p>
         </div>
 
         {/* Tab Toggle */}
-        <div className="flex flex-wrap items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 gap-1">
+        <div className="flex flex-wrap items-center bg-[#E5EBD8]/70 p-1 rounded-2xl border border-[#E5EBD8] gap-1">
           <button
             onClick={() => setActiveTab('categories')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'categories'
-                ? 'bg-white text-emerald-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#30483B] shadow-xs'
+                : 'text-[#777E79] hover:text-[#303832]'
             }`}
           >
             Waste Streams
@@ -453,8 +453,8 @@ export const WasteGuidePage: React.FC = () => {
             onClick={() => setActiveTab('dos-donts')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'dos-donts'
-                ? 'bg-white text-emerald-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#30483B] shadow-xs'
+                : 'text-[#777E79] hover:text-[#303832]'
             }`}
           >
             Do's & Don'ts
@@ -463,8 +463,8 @@ export const WasteGuidePage: React.FC = () => {
             onClick={() => setActiveTab('resin')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'resin'
-                ? 'bg-white text-emerald-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#30483B] shadow-xs'
+                : 'text-[#777E79] hover:text-[#303832]'
             }`}
           >
             Resin Codes (#1-#7)
@@ -473,8 +473,8 @@ export const WasteGuidePage: React.FC = () => {
             onClick={() => setActiveTab('myths')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
               activeTab === 'myths'
-                ? 'bg-white text-emerald-900 shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white text-[#30483B] shadow-xs'
+                : 'text-[#777E79] hover:text-[#303832]'
             }`}
           >
             Recycling Myths
@@ -485,14 +485,14 @@ export const WasteGuidePage: React.FC = () => {
       {/* SEARCH BAR & CATEGORY STREAM CHIPS + LISTEN TO GUIDE BUTTON */}
       <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#777E79] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             id="guide-search-input"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search items, polymers, resin numbers, or disposal rules..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition-all"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-[#91A779]/50 text-sm text-[#303832] placeholder:text-[#777E79] focus:outline-none focus:border-[#30483B] focus:ring-2 focus:ring-[#E5EBD8] transition-all"
           />
         </div>
 
@@ -512,8 +512,8 @@ export const WasteGuidePage: React.FC = () => {
                   onClick={() => setSelectedStreamFilter(stream.id)}
                   className={`px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-all ${
                     selectedStreamFilter === stream.id
-                      ? 'bg-emerald-800 text-white border-emerald-800 shadow-xs'
-                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      ? 'bg-[#30483B] text-white border-[#30483B] shadow-xs'
+                      : 'bg-white text-[#777E79] border-[#E5EBD8] hover:bg-[#F0F0E7] hover:text-[#303832]'
                   }`}
                 >
                   {stream.label}
@@ -528,8 +528,8 @@ export const WasteGuidePage: React.FC = () => {
               onClick={() => playGuideAudio(effectiveSelectedCategory)}
               className={`flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-xs ${
                 isPlaying && activeReadingId === effectiveSelectedCategory.id
-                  ? 'bg-emerald-600 text-white hover:bg-emerald-700 animate-pulse'
-                  : 'bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100'
+                  ? 'bg-[#526B50] text-white hover:bg-[#30483B] animate-pulse'
+                  : 'bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/60 hover:bg-[#91A779]/35'
               }`}
               title={`Read aloud disposal instructions for ${effectiveSelectedCategory.title}`}
             >
@@ -544,7 +544,7 @@ export const WasteGuidePage: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Volume2 className="w-4 h-4 text-emerald-700" />
+                  <Volume2 className="w-4 h-4 text-[#30483B]" />
                   <span>Listen to Guide</span>
                 </>
               )}
@@ -560,10 +560,10 @@ export const WasteGuidePage: React.FC = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 15 }}
-            className="p-4 rounded-2xl bg-slate-900 text-white shadow-xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4"
+            className="p-4 rounded-2xl bg-[#303832] text-white shadow-xl border border-[#526B50] flex flex-col sm:flex-row items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-xl shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#526B50] flex items-center justify-center text-xl shrink-0">
                 {activeCategoryForDock.emoji}
               </div>
               <div className="min-w-0">
@@ -571,11 +571,11 @@ export const WasteGuidePage: React.FC = () => {
                   <span className="font-bold text-sm truncate">
                     Listening to Guide: {activeCategoryForDock.title}
                   </span>
-                  <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-emerald-900/80 text-emerald-300 border border-emerald-700">
+                  <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-[#30483B] text-[#E5EBD8] border border-[#91A779]/40">
                     {isPaused ? 'Paused' : 'Playing'}
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 truncate">
+                <p className="text-xs text-[#E5EBD8]/75 truncate">
                   Stream: {activeCategoryForDock.streamName} • Preparation steps and contamination warnings
                 </p>
               </div>
@@ -583,7 +583,7 @@ export const WasteGuidePage: React.FC = () => {
 
             <div className="flex items-center gap-2 shrink-0">
               {/* Playback speed buttons */}
-              <div className="flex items-center bg-slate-800 rounded-xl p-0.5 border border-slate-700 text-[11px] font-mono font-bold">
+              <div className="flex items-center bg-[#30483B] rounded-xl p-0.5 border border-[#526B50] text-[11px] font-mono font-bold">
                 {[0.8, 1.0, 1.25].map((rate) => (
                   <button
                     key={rate}
@@ -591,8 +591,8 @@ export const WasteGuidePage: React.FC = () => {
                     onClick={() => changeSpeed(rate)}
                     className={`px-2 py-1 rounded-lg transition-all ${
                       speechRate === rate
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : 'text-slate-400 hover:text-white'
+                        ? 'bg-[#91A779] text-[#303832] shadow-xs'
+                        : 'text-[#E5EBD8]/70 hover:text-white'
                     }`}
                   >
                     {rate}x
@@ -604,10 +604,10 @@ export const WasteGuidePage: React.FC = () => {
               <button
                 type="button"
                 onClick={togglePauseResume}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-xs font-bold text-[#E5EBD8] border border-[#526B50] transition-all"
                 title={isPaused ? 'Resume reading' : 'Pause reading'}
               >
-                {isPaused ? <Play className="w-3.5 h-3.5 text-emerald-400" /> : <Pause className="w-3.5 h-3.5 text-amber-400" />}
+                {isPaused ? <Play className="w-3.5 h-3.5 text-[#91A779]" /> : <Pause className="w-3.5 h-3.5 text-[#E5EBD8]" />}
                 <span>{isPaused ? 'Resume' : 'Pause'}</span>
               </button>
 
@@ -615,7 +615,7 @@ export const WasteGuidePage: React.FC = () => {
               <button
                 type="button"
                 onClick={stopGuideAudio}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-300 text-xs font-bold border border-rose-800 transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#F0F0E7] text-xs font-bold border border-white/15 transition-all"
                 title="Stop audio playback"
               >
                 <Square className="w-3.5 h-3.5 fill-current" />
@@ -630,7 +630,7 @@ export const WasteGuidePage: React.FC = () => {
       {activeTab === 'categories' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredCategories.length === 0 ? (
-            <div className="col-span-full py-12 text-center text-sm text-slate-400">
+            <div className="col-span-full py-12 text-center text-sm text-[#777E79]">
               No waste streams matched your search query.
             </div>
           ) : (
@@ -638,25 +638,25 @@ export const WasteGuidePage: React.FC = () => {
               const isCurrentlyReading = isPlaying && activeReadingId === category.id;
 
               const borderClass = 
-                category.accent === 'emerald' ? 'border-emerald-200/80' :
-                category.accent === 'amber' ? 'border-amber-200/80' :
-                category.accent === 'blue' ? 'border-blue-200/80' : 'border-rose-200/80';
+                category.accent === 'forest' ? 'border-[#91A779]/60' :
+                category.accent === 'sage' ? 'border-[#E5EBD8]' :
+                category.accent === 'olive' ? 'border-[#526B50]/45' : 'border-[#303832]/35';
 
               const headerBg = 
-                category.accent === 'emerald' ? 'bg-emerald-100 text-emerald-800' :
-                category.accent === 'amber' ? 'bg-amber-100 text-amber-800' :
-                category.accent === 'blue' ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800';
+                category.accent === 'forest' ? 'bg-[#E5EBD8] text-[#30483B]' :
+                category.accent === 'sage' ? 'bg-[#F0F0E7] text-[#526B50] border border-[#E5EBD8]' :
+                category.accent === 'olive' ? 'bg-[#30483B] text-[#E5EBD8]' : 'bg-[#303832] text-[#F0F0E7]';
 
               const streamLabelColor = 
-                category.accent === 'emerald' ? 'text-emerald-700' :
-                category.accent === 'amber' ? 'text-amber-700' :
-                category.accent === 'blue' ? 'text-blue-700' : 'text-rose-700';
+                category.accent === 'forest' ? 'text-[#30483B]' :
+                category.accent === 'sage' ? 'text-[#526B50]' :
+                category.accent === 'olive' ? 'text-[#526B50]' : 'text-[#303832]';
 
               return (
                 <div
                   key={category.id}
                   className={`p-6 rounded-3xl bg-white border ${borderClass} shadow-xs space-y-4 transition-all ${
-                    isCurrentlyReading ? 'ring-2 ring-emerald-500 ring-offset-2' : ''
+                    isCurrentlyReading ? 'ring-2 ring-[#526B50] ring-offset-2' : ''
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -665,7 +665,7 @@ export const WasteGuidePage: React.FC = () => {
                         {category.emoji}
                       </div>
                       <div>
-                        <h3 className="font-bold text-lg text-slate-900">{category.title}</h3>
+                        <h3 className="font-bold text-lg text-[#303832]">{category.title}</h3>
                         <p className={`text-xs ${streamLabelColor} font-semibold`}>{category.streamName}</p>
                       </div>
                     </div>
@@ -676,8 +676,8 @@ export const WasteGuidePage: React.FC = () => {
                       onClick={() => playGuideAudio(category)}
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                         isCurrentlyReading
-                          ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200'
+                          ? 'bg-[#30483B] text-white shadow-xs'
+                          : 'bg-[#F0F0E7] text-[#303832] hover:bg-[#E5EBD8] hover:text-[#30483B] border border-[#E5EBD8]'
                       }`}
                       title={`Listen to disposal instructions for ${category.title}`}
                     >
@@ -688,24 +688,24 @@ export const WasteGuidePage: React.FC = () => {
                         </>
                       ) : (
                         <>
-                          <Volume2 className="w-3.5 h-3.5 text-emerald-600" />
+                          <Volume2 className="w-3.5 h-3.5 text-[#526B50]" />
                           <span>Listen to Guide</span>
                         </>
                       )}
                     </button>
                   </div>
 
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs text-[#777E79] leading-relaxed">
                     {category.description}
                   </p>
 
                   {/* Preparation Guidelines */}
-                  <div className="space-y-1.5 text-xs bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                    <div className="font-bold text-slate-800 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="space-y-1.5 text-xs bg-[#F0F0E7] p-3 rounded-2xl border border-[#E5EBD8]">
+                    <div className="font-bold text-[#303832] flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#526B50]" />
                       <span>Preparation Instructions:</span>
                     </div>
-                    <ul className="space-y-1 text-slate-600 pl-5 list-disc">
+                    <ul className="space-y-1 text-[#777E79] pl-5 list-disc">
                       {category.preparationInstructions.map((prep, pIdx) => (
                         <li key={pIdx}>{prep}</li>
                       ))}
@@ -713,12 +713,12 @@ export const WasteGuidePage: React.FC = () => {
                   </div>
 
                   {/* Accepted Items Checklist */}
-                  <div className="space-y-2 pt-1 border-t border-slate-100 text-xs">
-                    <div className="font-bold text-slate-800">Accepted Items:</div>
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-600">
+                  <div className="space-y-2 pt-1 border-t border-[#E5EBD8] text-xs">
+                    <div className="font-bold text-[#303832]">Accepted Items:</div>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[#777E79]">
                       {category.acceptedItems.map((item, iIdx) => (
                         <li key={iIdx} className="flex items-center gap-1.5">
-                          <span className="text-emerald-600 font-bold">✓</span>
+                          <span className="text-[#526B50] font-bold">✓</span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -727,8 +727,8 @@ export const WasteGuidePage: React.FC = () => {
 
                   {/* Safety Warning */}
                   {category.safetyWarning && (
-                    <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2">
-                      <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                    <div className="p-3 rounded-2xl bg-[#F0F0E7] border border-[#303832]/30 text-[#303832] text-xs flex items-start gap-2">
+                      <AlertTriangle className="w-4 h-4 text-[#30483B] shrink-0 mt-0.5" />
                       <span>{category.safetyWarning}</span>
                     </div>
                   )}
@@ -745,23 +745,23 @@ export const WasteGuidePage: React.FC = () => {
           {dosAndDonts.map((item, idx) => (
             <div key={idx} className="space-y-3">
               {/* Do Card */}
-              <div className="p-5 rounded-3xl bg-emerald-50/70 border border-emerald-200/90 shadow-xs space-y-2">
-                <div className="flex items-center gap-2 text-emerald-900 font-bold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="p-5 rounded-3xl bg-[#E5EBD8]/75 border border-[#91A779]/60 shadow-xs space-y-2">
+                <div className="flex items-center gap-2 text-[#30483B] font-bold text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>DO: {item.doTitle}</span>
                 </div>
-                <p className="text-xs text-emerald-800/90 leading-relaxed pl-6">
+                <p className="text-xs text-[#303832]/85 leading-relaxed pl-6">
                   {item.doDesc}
                 </p>
               </div>
 
               {/* Don't Card */}
-              <div className="p-5 rounded-3xl bg-rose-50/70 border border-rose-200/90 shadow-xs space-y-2">
-                <div className="flex items-center gap-2 text-rose-900 font-bold text-sm">
-                  <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              <div className="p-5 rounded-3xl bg-[#F0F0E7] border border-[#303832]/25 shadow-xs space-y-2">
+                <div className="flex items-center gap-2 text-[#303832] font-bold text-sm">
+                  <XCircle className="w-4 h-4 text-[#303832] shrink-0" />
                   <span>DON'T: {item.dontTitle}</span>
                 </div>
-                <p className="text-xs text-rose-800/90 leading-relaxed pl-6">
+                <p className="text-xs text-[#777E79] leading-relaxed pl-6">
                   {item.dontDesc}
                 </p>
               </div>
@@ -773,8 +773,8 @@ export const WasteGuidePage: React.FC = () => {
       {/* TAB 3: RESIN IDENTIFICATION CODES */}
       {activeTab === 'resin' && (
         <div className="space-y-4">
-          <div className="bg-emerald-50 rounded-2xl p-4 border border-emerald-200 flex items-center gap-3 text-xs text-emerald-900">
-            <Info className="w-5 h-5 text-emerald-700 shrink-0" />
+          <div className="bg-[#E5EBD8] rounded-2xl p-4 border border-[#91A779]/50 flex items-center gap-3 text-xs text-[#30483B]">
+            <Info className="w-5 h-5 text-[#526B50] shrink-0" />
             <span>
               The SPI Resin Identification Coding System classifies plastic polymers to standardize commercial sorting.
             </span>
@@ -782,34 +782,34 @@ export const WasteGuidePage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filteredResins.length === 0 ? (
-              <div className="col-span-full py-8 text-center text-sm text-slate-400">
+              <div className="col-span-full py-8 text-center text-sm text-[#777E79]">
                 No plastic resin types matched your search.
               </div>
             ) : (
               filteredResins.map((r) => (
                 <div
                   key={r.code}
-                  className="p-5 rounded-3xl bg-white border border-slate-200/80 shadow-xs space-y-3"
+                  className="p-5 rounded-3xl bg-white border border-[#E5EBD8] shadow-xs space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-slate-900 text-white font-mono font-black flex items-center justify-center text-base">
+                    <div className="w-10 h-10 rounded-xl bg-[#30483B] text-white font-mono font-black flex items-center justify-center text-base">
                       {r.code}
                     </div>
-                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#F0F0E7] text-[#303832] border border-[#E5EBD8]">
                       {r.recyclable}
                     </span>
                   </div>
 
                   <div>
-                    <h4 className="font-bold text-slate-900 text-base">{r.name}</h4>
-                    <p className="text-xs text-slate-500 font-mono">{r.full}</p>
+                    <h4 className="font-bold text-[#303832] text-base">{r.name}</h4>
+                    <p className="text-xs text-[#777E79] font-mono">{r.full}</p>
                   </div>
 
-                  <div className="space-y-1.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
+                  <div className="space-y-1.5 text-xs text-[#777E79] pt-2 border-t border-[#E5EBD8]">
                     <div>
-                      <strong>Common uses:</strong> {r.uses}
+                      <strong className="text-[#303832]">Common uses:</strong> {r.uses}
                     </div>
-                    <div className="text-emerald-800 font-medium bg-emerald-50/70 p-2 rounded-xl border border-emerald-100">
+                    <div className="text-[#30483B] font-medium bg-[#E5EBD8]/70 p-2 rounded-xl border border-[#91A779]/40">
                       💡 {r.tip}
                     </div>
                   </div>
@@ -824,28 +824,28 @@ export const WasteGuidePage: React.FC = () => {
       {activeTab === 'myths' && (
         <div className="space-y-4">
           {filteredMyths.length === 0 ? (
-            <div className="py-8 text-center text-sm text-slate-400">
+            <div className="py-8 text-center text-sm text-[#777E79]">
               No recycling myths matched your search query.
             </div>
           ) : (
             filteredMyths.map((m, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-3xl bg-white border border-slate-200/80 shadow-xs space-y-3"
+                className="p-6 rounded-3xl bg-white border border-[#E5EBD8] shadow-xs space-y-3"
               >
-                <div className="flex items-center gap-2 text-slate-900 font-extrabold text-base">
+                <div className="flex items-center gap-2 text-[#303832] font-extrabold text-base">
                   <span className="text-xl">🤔</span>
                   <span>{m.myth}</span>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">
+                  <span className="text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-[#303832] text-[#F0F0E7]">
                     {m.truth}
                   </span>
-                  <span className="text-xs font-bold text-slate-500">Expert Explanation:</span>
+                  <span className="text-xs font-bold text-[#777E79]">Expert Explanation:</span>
                 </div>
 
-                <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                <p className="text-sm text-[#303832] leading-relaxed bg-[#F0F0E7] p-4 rounded-2xl border border-[#E5EBD8]">
                   {m.explanation}
                 </p>
               </div>

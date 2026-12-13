@@ -1,19 +1,21 @@
 import React from 'react';
 import { ActiveTab } from '../types';
-import { 
-  Camera, 
-  Sparkles, 
-  MessageSquare, 
-  BarChart3, 
-  MapPin, 
-  BookOpen, 
+import {
+  Camera,
+  MessageSquare,
+  BarChart3,
+  MapPin,
+  BookOpen,
   ShieldCheck,
   Flame,
   Menu,
   X,
   Leaf,
-  Layers
-  ,Search, Sun, Moon, Bell
+  Layers,
+  Search,
+  Sun,
+  Moon,
+  Bell,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -38,16 +40,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navItems: { tab: ActiveTab; label: string; icon: React.ReactNode }[] = [
     { tab: 'home', label: 'Home', icon: null },
-    { tab: 'scan', label: 'Scan Waste', icon: <Camera className="w-4 h-4 text-emerald-600" /> },
-    { tab: 'history', label: 'History Gallery', icon: <Layers className="w-4 h-4 text-emerald-600" /> },
-    { tab: 'chat', label: 'Ask AI', icon: <MessageSquare className="w-4 h-4 text-emerald-600" /> },
-    { tab: 'impact', label: 'My Impact', icon: <BarChart3 className="w-4 h-4 text-emerald-600" /> },
-    { tab: 'guide', label: 'Waste Guide', icon: <BookOpen className="w-4 h-4 text-emerald-600" /> },
-    { tab: 'centers', label: 'Disposal Centers', icon: <MapPin className="w-4 h-4 text-emerald-600" /> },
+    { tab: 'scan', label: 'Scan Waste', icon: <Camera className="w-4 h-4 text-[#526B50]" /> },
+    { tab: 'history', label: 'History Gallery', icon: <Layers className="w-4 h-4 text-[#526B50]" /> },
+    { tab: 'chat', label: 'Ask AI', icon: <MessageSquare className="w-4 h-4 text-[#526B50]" /> },
+    { tab: 'impact', label: 'My Impact', icon: <BarChart3 className="w-4 h-4 text-[#526B50]" /> },
+    { tab: 'guide', label: 'Waste Guide', icon: <BookOpen className="w-4 h-4 text-[#526B50]" /> },
+    { tab: 'centers', label: 'Disposal Centers', icon: <MapPin className="w-4 h-4 text-[#526B50]" /> },
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/75 backdrop-blur-xl border-b border-slate-200/70 transition-all shadow-[0_1px_14px_rgba(15,23,42,0.04)]">
+    <header className="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-xl border-b border-[#E5EBD8] transition-all shadow-[0_1px_14px_rgba(48,56,50,0.04)]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between">
         {/* Brand Logo */}
         <button
@@ -55,20 +57,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           onClick={() => setActiveTab('home')}
           className="flex items-center gap-2.5 group text-left focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-[14px] bg-[#064E3B] flex items-center justify-center text-white shadow-lg shadow-emerald-900/20 group-hover:scale-105 transition-all duration-200 border border-emerald-400/25">
-            <Leaf className="w-5 h-5 text-emerald-100 fill-emerald-200/30" />
+          <div className="w-10 h-10 rounded-[14px] bg-[#30483B] flex items-center justify-center text-white shadow-lg shadow-[#30483B]/20 group-hover:scale-105 transition-all duration-200 border border-[#91A779]/30">
+            <Leaf className="w-5 h-5 text-[#E5EBD8] fill-[#91A779]/35" />
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-[19px] tracking-[-0.03em] text-slate-950">
-                EcoSort<span className="text-emerald-600">AI</span>
+              <span className="font-extrabold text-[19px] tracking-[-0.03em] text-[#303832]">
+                EcoSort<span className="text-[#526B50]">AI</span>
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/40">
                 Multimodal • IBM AI
               </span>
             </div>
-            <p className="text-[10px] text-slate-500 font-semibold tracking-wide hidden sm:block">
-            AI sustainability intelligence
+            <p className="text-[10px] text-[#777E79] font-semibold tracking-wide hidden sm:block">
+              AI sustainability intelligence
             </p>
           </div>
         </button>
@@ -84,8 +86,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => setActiveTab(item.tab)}
                 className={`px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-150 flex items-center gap-1.5 ${
                   isActive
-                    ? 'bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/80 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
+                    ? 'bg-[#E5EBD8] text-[#30483B] font-bold border border-[#91A779]/45 shadow-xs'
+                    : 'text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]'
                 }`}
               >
                 {item.icon}
@@ -100,17 +102,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="hidden xl:flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-emerald-300 hover:text-emerald-700"
+            className="hidden xl:flex items-center gap-2 rounded-xl border border-[#E5EBD8] bg-[#F0F0E7]/70 px-3 py-2 text-xs font-semibold text-[#777E79] transition-colors hover:border-[#91A779] hover:text-[#30483B]"
             aria-label="Open command palette"
           >
             <Search className="w-3.5 h-3.5" />
             <span>Search</span>
-            <kbd className="ml-2 rounded border border-slate-200 px-1.5 py-0.5 text-[9px] text-slate-400">⌘K</kbd>
+            <kbd className="ml-2 rounded border border-[#E5EBD8] bg-white px-1.5 py-0.5 text-[9px] text-[#777E79]">⌘K</kbd>
           </button>
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="xl:hidden rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+            className="xl:hidden rounded-xl p-2 text-[#777E79] hover:bg-[#F0F0E7] hover:text-[#30483B]"
             aria-label="Open command palette"
           >
             <Search className="w-4 h-4" />
@@ -118,26 +120,26 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+            className="rounded-xl p-2 text-[#777E79] hover:bg-[#F0F0E7] hover:text-[#30483B]"
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
           >
             {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
           <button
             type="button"
-            className="relative hidden xl:flex rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-emerald-700"
+            className="relative hidden xl:flex rounded-xl p-2 text-[#777E79] hover:bg-[#F0F0E7] hover:text-[#30483B]"
             aria-label="Notifications"
             title="Notifications"
           >
             <Bell className="w-4 h-4" />
-            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-lime-500" />
+            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#91A779]" />
           </button>
           {/* Streak Indicator */}
           <div
             title="Sustainable Sorting Streak"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F0F0E7] border border-[#E5EBD8] text-[#303832] text-xs font-bold shadow-xs"
           >
-            <Flame className="w-4 h-4 text-amber-500 fill-amber-500" />
+            <Flame className="w-4 h-4 text-[#526B50] fill-[#91A779]/50" />
             <span>{streakDays}d Streak</span>
           </div>
 
@@ -147,12 +149,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setActiveTab('responsible-ai')}
             className={`px-3 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all ${
               activeTab === 'responsible-ai'
-                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                : 'text-slate-600 border-slate-200/80 hover:bg-slate-100/80 hover:text-slate-900'
+                ? 'bg-[#30483B] text-white border-[#30483B] shadow-xs'
+                : 'text-[#777E79] border-[#E5EBD8] hover:bg-[#F0F0E7] hover:text-[#303832]'
             }`}
             title="Responsible AI & Transparency Principles"
           >
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
+            <ShieldCheck className={`w-4 h-4 ${activeTab === 'responsible-ai' ? 'text-[#E5EBD8]' : 'text-[#526B50]'}`} />
             <span className="hidden xl:inline">Responsible AI</span>
           </button>
 
@@ -160,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             id="nav-cta-scan"
             onClick={() => setActiveTab('scan')}
-            className="px-4 py-2.5 rounded-xl bg-[#047857] hover:bg-[#064E3B] text-white text-sm font-bold shadow-md shadow-emerald-900/20 hover:shadow-lg transition-all flex items-center gap-2 active:scale-95 border border-emerald-500/20"
+            className="px-4 py-2.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white text-sm font-bold shadow-md shadow-[#30483B]/20 hover:shadow-lg transition-all flex items-center gap-2 active:scale-95 border border-[#526B50]/30"
           >
             <Camera className="w-4 h-4" />
             <span>Scan Waste</span>
@@ -169,14 +171,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Hamburger Toggle */}
         <div className="flex sm:hidden items-center gap-2">
-          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80 text-xs font-bold">
-            <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/40 text-xs font-bold">
+            <Flame className="w-3.5 h-3.5 text-[#526B50] fill-[#91A779]/50" />
             <span>{streakDays}d</span>
           </div>
           <button
             id="mobile-hamburger-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus:outline-none transition-colors"
+            className="p-2 rounded-xl text-[#303832] hover:text-[#30483B] hover:bg-[#F0F0E7] focus:outline-none transition-colors"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -186,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile dropdown menu (when open) */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 pt-2 pb-4 space-y-1.5 shadow-xl animate-in slide-in-from-top-2">
+        <div className="sm:hidden border-b border-[#E5EBD8] bg-white/95 backdrop-blur-md px-4 pt-2 pb-4 space-y-1.5 shadow-xl animate-in slide-in-from-top-2">
           {navItems.map((item) => (
             <button
               key={item.tab}
@@ -196,23 +198,23 @@ export const Navbar: React.FC<NavbarProps> = ({
               }}
               className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 transition-colors ${
                 activeTab === item.tab
-                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200/70'
-                  : 'text-slate-700 hover:bg-slate-50'
+                  ? 'bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/40'
+                  : 'text-[#303832] hover:bg-[#F0F0E7]'
               }`}
             >
               {item.icon}
               <span>{item.label}</span>
             </button>
           ))}
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+          <div className="pt-2 border-t border-[#E5EBD8] flex items-center justify-between">
             <button
               onClick={() => {
                 setActiveTab('responsible-ai');
                 setMobileMenuOpen(false);
               }}
-              className="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5"
+              className="px-3 py-2 text-xs font-semibold text-[#777E79] hover:text-[#303832] flex items-center gap-1.5"
             >
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <ShieldCheck className="w-4 h-4 text-[#526B50]" />
               <span>Responsible AI Principles</span>
             </button>
 
@@ -221,7 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setActiveTab('scan');
                 setMobileMenuOpen(false);
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs"
+              className="px-3.5 py-1.5 rounded-xl bg-[#30483B] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs"
             >
               <Camera className="w-3.5 h-3.5" />
               <span>Scan</span>

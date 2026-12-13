@@ -83,7 +83,7 @@ export const QuickLogModal: React.FC<QuickLogModalProps> = ({
     onLogItem(newItem);
 
     try {
-      confetti({ particleCount: 50, spread: 50 });
+      confetti({ particleCount: 50, spread: 50, colors: ['#30483B', '#526B50', '#91A779', '#E5EBD8'] });
     } catch {}
 
     setItemName('');
@@ -91,34 +91,34 @@ export const QuickLogModal: React.FC<QuickLogModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-xs">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#303832]/75 backdrop-blur-xs">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden"
+        className="bg-white rounded-3xl shadow-2xl border border-[#E5EBD8] w-full max-w-md overflow-hidden"
       >
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#E5EBD8] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <PlusCircle className="w-5 h-5 text-emerald-600" />
-            <h3 className="font-bold text-base text-slate-900">Quick Log Sorted Item</h3>
+            <PlusCircle className="w-5 h-5 text-[#526B50]" />
+            <h3 className="font-bold text-base text-[#303832]">Quick Log Sorted Item</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#777E79] hover:text-[#303832] flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#777E79]">
             Sorted something without taking a photo? Log it manually to keep your eco streak alive and record avoided emissions.
           </p>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-[#303832] mb-1">
               Item Name
             </label>
             <input
@@ -127,46 +127,46 @@ export const QuickLogModal: React.FC<QuickLogModalProps> = ({
               placeholder="e.g., Aluminum Soda Can, Apple Core, Cereal Box"
               value={itemName}
               onChange={(e) => setItemName(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-500"
+              className="w-full px-3 py-2 text-sm rounded-xl border border-[#E5EBD8] bg-[#F0F0E7]/60 focus:bg-white text-[#303832] placeholder:text-[#777E79] focus:outline-none focus:border-[#526B50]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold text-[#303832] mb-1.5">
               Waste Category
             </label>
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => { setCategory('recyclable'); setMaterial('PET / Aluminum / Cardboard'); }}
-                className={`p-2.5 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1 ${category === 'recyclable' ? 'bg-emerald-50 border-emerald-500 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-600'}`}
+                className={`p-2.5 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1 ${category === 'recyclable' ? 'bg-[#E5EBD8] border-[#30483B] text-[#30483B]' : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#777E79] hover:text-[#303832]'}`}
               >
-                <Recycle className="w-4 h-4 text-emerald-600" />
+                <Recycle className="w-4 h-4 text-[#526B50]" />
                 <span>Recyclable</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => { setCategory('organic'); setMaterial('Food Scraps / Biomass'); }}
-                className={`p-2.5 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1 ${category === 'organic' ? 'bg-amber-50 border-amber-500 text-amber-800' : 'bg-slate-50 border-slate-200 text-slate-600'}`}
+                className={`p-2.5 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1 ${category === 'organic' ? 'bg-[#E5EBD8] border-[#30483B] text-[#30483B]' : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#777E79] hover:text-[#303832]'}`}
               >
-                <Leaf className="w-4 h-4 text-amber-600" />
+                <Leaf className="w-4 h-4 text-[#526B50]" />
                 <span>Organic</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => { setCategory('ewaste'); setMaterial('Electronics / Wiring'); }}
-                className={`p-2.5 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1 ${category === 'ewaste' ? 'bg-blue-50 border-blue-500 text-blue-800' : 'bg-slate-50 border-slate-200 text-slate-600'}`}
+                className={`p-2.5 rounded-xl text-xs font-bold border transition-all flex flex-col items-center gap-1 ${category === 'ewaste' ? 'bg-[#E5EBD8] border-[#30483B] text-[#30483B]' : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#777E79] hover:text-[#303832]'}`}
               >
-                <Smartphone className="w-4 h-4 text-blue-600" />
+                <Smartphone className="w-4 h-4 text-[#526B50]" />
                 <span>E-Waste</span>
               </button>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
+            <label className="block text-xs font-bold text-[#303832] mb-1">
               Material Specification
             </label>
             <input
@@ -174,14 +174,14 @@ export const QuickLogModal: React.FC<QuickLogModalProps> = ({
               value={material}
               onChange={(e) => setMaterial(e.target.value)}
               placeholder="e.g. Cardboard, Aluminum, Glass, Food"
-              className="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-emerald-500"
+              className="w-full px-3 py-2 text-sm rounded-xl border border-[#E5EBD8] bg-[#F0F0E7]/60 focus:bg-white text-[#303832] placeholder:text-[#777E79] focus:outline-none focus:border-[#526B50]"
             />
           </div>
 
           <div className="pt-2">
             <button
               type="submit"
-              className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-700/20 transition-all flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs shadow-md shadow-[#30483B]/20 transition-all flex items-center justify-center gap-2"
             >
               <Check className="w-4 h-4" />
               <span>Log Sorted Item & Add Carbon Savings</span>

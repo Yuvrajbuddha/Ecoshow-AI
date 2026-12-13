@@ -26,7 +26,7 @@ interface ShareAchievementModalProps {
   recentScans?: WasteAnalysisResult[];
 }
 
-type CardTheme = 'emerald' | 'midnight' | 'solar';
+type CardTheme = 'forest' | 'charcoal' | 'sage';
 
 export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
   isOpen,
@@ -35,7 +35,7 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
   badges,
   recentScans = [],
 }) => {
-  const [selectedTheme, setSelectedTheme] = useState<CardTheme>('emerald');
+  const [selectedTheme, setSelectedTheme] = useState<CardTheme>('forest');
   const [dataUrl, setDataUrl] = useState<string>('');
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const [isSaved, setIsSaved] = useState<boolean>(false);
@@ -49,7 +49,8 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
         confetti({
           particleCount: 70,
           spread: 60,
-          origin: { y: 0.6 }
+          origin: { y: 0.6 },
+          colors: ['#30483B', '#526B50', '#91A779', '#E5EBD8']
         });
       } catch {
         // Fallback gracefully if confetti fails
@@ -93,50 +94,50 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
     // Theme backgrounds
     let bgGrad = ctx.createLinearGradient(0, 0, w, h);
     let cardOverlayGrad = ctx.createLinearGradient(0, 0, w, h);
-    let accentColor = '#10B981';
-    let secondaryAccent = '#34D399';
+    let accentColor = '#91A779';
+    let secondaryAccent = '#E5EBD8';
     let textColor = '#FFFFFF';
-    let subTextColor = '#A7F3D0';
+    let subTextColor = '#E5EBD8';
 
-    if (selectedTheme === 'emerald') {
+    if (selectedTheme === 'forest') {
       bgGrad = ctx.createLinearGradient(0, 0, w, h);
-      bgGrad.addColorStop(0, '#064E3B');
-      bgGrad.addColorStop(0.5, '#047857');
-      bgGrad.addColorStop(1, '#022C22');
+      bgGrad.addColorStop(0, '#30483B');
+      bgGrad.addColorStop(0.55, '#526B50');
+      bgGrad.addColorStop(1, '#303832');
 
       cardOverlayGrad = ctx.createLinearGradient(60, 60, w - 60, h - 60);
       cardOverlayGrad.addColorStop(0, 'rgba(255, 255, 255, 0.12)');
-      cardOverlayGrad.addColorStop(1, 'rgba(0, 0, 0, 0.25)');
-      accentColor = '#34D399';
-      secondaryAccent = '#FBBF24';
+      cardOverlayGrad.addColorStop(1, 'rgba(48, 56, 50, 0.30)');
+      accentColor = '#91A779';
+      secondaryAccent = '#E5EBD8';
       textColor = '#FFFFFF';
-      subTextColor = '#D1FAE5';
-    } else if (selectedTheme === 'midnight') {
+      subTextColor = '#E5EBD8';
+    } else if (selectedTheme === 'charcoal') {
       bgGrad = ctx.createLinearGradient(0, 0, w, h);
-      bgGrad.addColorStop(0, '#0F172A');
-      bgGrad.addColorStop(0.5, '#1E1B4B');
-      bgGrad.addColorStop(1, '#020617');
+      bgGrad.addColorStop(0, '#303832');
+      bgGrad.addColorStop(0.55, '#30483B');
+      bgGrad.addColorStop(1, '#303832');
 
       cardOverlayGrad = ctx.createLinearGradient(60, 60, w - 60, h - 60);
-      cardOverlayGrad.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
-      cardOverlayGrad.addColorStop(1, 'rgba(0, 0, 0, 0.4)');
-      accentColor = '#60A5FA';
-      secondaryAccent = '#A855F7';
+      cardOverlayGrad.addColorStop(0, 'rgba(229, 235, 216, 0.10)');
+      cardOverlayGrad.addColorStop(1, 'rgba(48, 56, 50, 0.42)');
+      accentColor = '#E5EBD8';
+      secondaryAccent = '#91A779';
       textColor = '#FFFFFF';
-      subTextColor = '#94A3B8';
-    } else if (selectedTheme === 'solar') {
+      subTextColor = '#E5EBD8';
+    } else if (selectedTheme === 'sage') {
       bgGrad = ctx.createLinearGradient(0, 0, w, h);
-      bgGrad.addColorStop(0, '#78350F');
-      bgGrad.addColorStop(0.4, '#B45309');
-      bgGrad.addColorStop(1, '#064E3B');
+      bgGrad.addColorStop(0, '#526B50');
+      bgGrad.addColorStop(0.5, '#30483B');
+      bgGrad.addColorStop(1, '#526B50');
 
       cardOverlayGrad = ctx.createLinearGradient(60, 60, w - 60, h - 60);
-      cardOverlayGrad.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
-      cardOverlayGrad.addColorStop(1, 'rgba(0, 0, 0, 0.3)');
-      accentColor = '#FBBF24';
-      secondaryAccent = '#34D399';
+      cardOverlayGrad.addColorStop(0, 'rgba(240, 240, 231, 0.16)');
+      cardOverlayGrad.addColorStop(1, 'rgba(48, 72, 59, 0.32)');
+      accentColor = '#E5EBD8';
+      secondaryAccent = '#F0F0E7';
       textColor = '#FFFFFF';
-      subTextColor = '#FEF3C7';
+      subTextColor = '#F0F0E7';
     }
 
     // 1. Fill base gradient
@@ -145,16 +146,16 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
 
     // Decorative background glow circles
     const radGlow1 = ctx.createRadialGradient(240, 200, 20, 240, 200, 450);
-    radGlow1.addColorStop(0, 'rgba(52, 211, 153, 0.35)');
-    radGlow1.addColorStop(1, 'rgba(52, 211, 153, 0)');
+    radGlow1.addColorStop(0, 'rgba(145, 167, 121, 0.30)');
+    radGlow1.addColorStop(1, 'rgba(145, 167, 121, 0)');
     ctx.fillStyle = radGlow1;
     ctx.beginPath();
     ctx.arc(240, 200, 450, 0, Math.PI * 2);
     ctx.fill();
 
     const radGlow2 = ctx.createRadialGradient(880, 850, 20, 880, 850, 400);
-    radGlow2.addColorStop(0, 'rgba(245, 158, 11, 0.25)');
-    radGlow2.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    radGlow2.addColorStop(0, 'rgba(229, 235, 216, 0.22)');
+    radGlow2.addColorStop(1, 'rgba(229, 235, 216, 0)');
     ctx.fillStyle = radGlow2;
     ctx.beginPath();
     ctx.arc(880, 850, 400, 0, Math.PI * 2);
@@ -227,7 +228,7 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
     ctx.stroke();
 
     // Leaf Icon circle
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.3)';
+    ctx.fillStyle = 'rgba(145, 167, 121, 0.32)';
     ctx.beginPath();
     ctx.arc(cardMargin + 130, heroBoxY + 100, 56, 0, Math.PI * 2);
     ctx.fill();
@@ -262,28 +263,28 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
         value: `${metrics.streakDays} Days`,
         sub: 'Consistency',
         icon: '🔥',
-        color: '#F59E0B'
+        color: '#E5EBD8'
       },
       {
         label: 'ITEMS SORTED',
         value: `${metrics.correctlySorted || metrics.itemsScanned}`,
         sub: 'Verified circular',
         icon: '♻️',
-        color: '#10B981'
+        color: '#91A779'
       },
       {
         label: 'ECO SCORE',
         value: `${metrics.ecoScore}%`,
         sub: 'Sorting accuracy',
         icon: '🎯',
-        color: '#3B82F6'
+        color: '#E5EBD8'
       },
       {
         label: 'ECO POINTS',
         value: `${metrics.ecoPoints}`,
         sub: 'Reward tier',
         icon: '🏆',
-        color: '#EC4899'
+        color: '#91A779'
       }
     ];
 
@@ -452,30 +453,30 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#303832]/75 backdrop-blur-xs overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 12 }}
         transition={{ duration: 0.2 }}
-        className="bg-white rounded-3xl shadow-2xl border border-slate-200/80 w-full max-w-xl overflow-hidden flex flex-col my-auto"
+        className="bg-white rounded-3xl shadow-2xl border border-[#E5EBD8] w-full max-w-xl overflow-hidden flex flex-col my-auto"
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#E5EBD8] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#E5EBD8] text-[#30483B] flex items-center justify-center">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-slate-900">Share Achievement</h3>
-              <p className="text-xs text-slate-500">Save progress card to device gallery or social media</p>
+              <h3 className="font-bold text-base text-[#303832]">Share Achievement</h3>
+              <p className="text-xs text-[#777E79]">Save progress card to device gallery or social media</p>
             </div>
           </div>
           <button
             type="button"
             id="btn-close-share-modal"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-full bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#777E79] hover:text-[#303832] flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -484,53 +485,53 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
         {/* Modal Body */}
         <div className="p-6 space-y-5 flex-1 overflow-y-auto max-h-[75vh]">
           {/* Theme Palette Switcher */}
-          <div className="flex items-center justify-between bg-slate-50 p-2.5 rounded-2xl border border-slate-200/70">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
-              <Palette className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="flex items-center justify-between bg-[#F0F0E7] p-2.5 rounded-2xl border border-[#E5EBD8]">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#303832]">
+              <Palette className="w-3.5 h-3.5 text-[#526B50]" />
               <span>Card Theme:</span>
             </div>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setSelectedTheme('emerald')}
+                onClick={() => setSelectedTheme('forest')}
                 className={`px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-                  selectedTheme === 'emerald'
-                    ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80'
+                  selectedTheme === 'forest'
+                    ? 'bg-[#30483B] text-white shadow-xs'
+                    : 'bg-white text-[#303832] hover:bg-[#E5EBD8] border border-[#E5EBD8]'
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-300"></span>
-                <span>Emerald Forest</span>
+                <span className="w-2 h-2 rounded-full bg-[#91A779]"></span>
+                <span>Forest Canopy</span>
               </button>
               <button
                 type="button"
-                onClick={() => setSelectedTheme('midnight')}
+                onClick={() => setSelectedTheme('charcoal')}
                 className={`px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-                  selectedTheme === 'midnight'
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80'
+                  selectedTheme === 'charcoal'
+                    ? 'bg-[#303832] text-white shadow-xs'
+                    : 'bg-white text-[#303832] hover:bg-[#E5EBD8] border border-[#E5EBD8]'
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-blue-400"></span>
-                <span>Midnight</span>
+                <span className="w-2 h-2 rounded-full bg-[#E5EBD8]"></span>
+                <span>Charcoal</span>
               </button>
               <button
                 type="button"
-                onClick={() => setSelectedTheme('solar')}
+                onClick={() => setSelectedTheme('sage')}
                 className={`px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
-                  selectedTheme === 'solar'
-                    ? 'bg-amber-600 text-white shadow-xs'
-                    : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80'
+                  selectedTheme === 'sage'
+                    ? 'bg-[#526B50] text-white shadow-xs'
+                    : 'bg-white text-[#303832] hover:bg-[#E5EBD8] border border-[#E5EBD8]'
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-amber-300"></span>
-                <span>Solar Glow</span>
+                <span className="w-2 h-2 rounded-full bg-[#F0F0E7]"></span>
+                <span>Deep Sage</span>
               </button>
             </div>
           </div>
 
           {/* Generated Image Preview */}
-          <div className="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-950 flex items-center justify-center aspect-square">
+          <div className="relative rounded-2xl overflow-hidden shadow-md border border-[#E5EBD8] bg-[#303832] flex items-center justify-center aspect-square">
             {dataUrl ? (
               <img
                 src={dataUrl}
@@ -539,7 +540,7 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
               />
             ) : (
               <div className="text-white text-xs flex items-center gap-2">
-                <Sparkles className="w-4 h-4 animate-spin text-emerald-400" />
+                <Sparkles className="w-4 h-4 animate-spin text-[#91A779]" />
                 <span>Generating snapshot image...</span>
               </div>
             )}
@@ -551,13 +552,13 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  className="absolute inset-0 bg-slate-950/75 backdrop-blur-xs flex flex-col items-center justify-center text-white gap-2 p-4 text-center"
+                  className="absolute inset-0 bg-[#303832]/85 backdrop-blur-xs flex flex-col items-center justify-center text-white gap-2 p-4 text-center"
                 >
-                  <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 rounded-full bg-[#526B50] text-white flex items-center justify-center shadow-lg">
                     <Check className="w-6 h-6" />
                   </div>
                   <div className="font-bold text-base">Saved to Device Gallery!</div>
-                  <div className="text-xs text-emerald-200">
+                  <div className="text-xs text-[#E5EBD8]">
                     High-resolution PNG image has been saved to your downloads / photos.
                   </div>
                 </motion.div>
@@ -567,7 +568,7 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
 
           {/* Share error notice if any */}
           {shareError && (
-            <div className="text-xs text-amber-700 bg-amber-50 p-2.5 rounded-xl border border-amber-200 flex items-center gap-2">
+            <div className="text-xs text-[#303832] bg-[#F0F0E7] p-2.5 rounded-xl border border-[#91A779]/50 flex items-center gap-2">
               <span>ℹ️</span>
               <span>{shareError}</span>
             </div>
@@ -575,29 +576,29 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
 
           {/* Key snapshot details highlight */}
           <div className="grid grid-cols-3 gap-2 text-center text-xs">
-            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="text-slate-400 text-[10px] uppercase font-bold">Carbon Saved</div>
-              <div className="font-black text-slate-800 text-sm">{metrics.totalCarbonSavedKg.toFixed(2)} kg</div>
+            <div className="p-2.5 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8]">
+              <div className="text-[#777E79] text-[10px] uppercase font-bold">Carbon Saved</div>
+              <div className="font-black text-[#303832] text-sm">{metrics.totalCarbonSavedKg.toFixed(2)} kg</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="text-slate-400 text-[10px] uppercase font-bold">Active Streak</div>
-              <div className="font-black text-amber-600 text-sm">{metrics.streakDays} Days 🔥</div>
+            <div className="p-2.5 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8]">
+              <div className="text-[#777E79] text-[10px] uppercase font-bold">Active Streak</div>
+              <div className="font-black text-[#526B50] text-sm">{metrics.streakDays} Days 🔥</div>
             </div>
-            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-              <div className="text-slate-400 text-[10px] uppercase font-bold">Items Sorted</div>
-              <div className="font-black text-emerald-700 text-sm">{metrics.correctlySorted || metrics.itemsScanned} ♻️</div>
+            <div className="p-2.5 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8]">
+              <div className="text-[#777E79] text-[10px] uppercase font-bold">Items Sorted</div>
+              <div className="font-black text-[#30483B] text-sm">{metrics.correctlySorted || metrics.itemsScanned} ♻️</div>
             </div>
           </div>
         </div>
 
         {/* Modal Action Buttons */}
-        <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-2.5">
+        <div className="px-6 py-4 bg-[#F0F0E7] border-t border-[#E5EBD8] flex flex-col sm:flex-row items-center gap-2.5">
           {/* Save to Local Gallery button */}
           <button
             type="button"
             id="btn-save-image-to-gallery"
             onClick={handleSaveToGallery}
-            className="w-full sm:flex-1 py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-700/20 transition-all flex items-center justify-center gap-2 active:scale-95"
+            className="w-full sm:flex-1 py-3 px-4 rounded-2xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-sm shadow-md shadow-[#30483B]/20 transition-all flex items-center justify-center gap-2 active:scale-95"
           >
             {isSaved ? <Check className="w-4 h-4" /> : <Download className="w-4 h-4" />}
             <span>{isSaved ? 'Saved to Gallery!' : 'Save Image to Gallery'}</span>
@@ -608,9 +609,9 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
             type="button"
             id="btn-share-device-native"
             onClick={handleShareDevice}
-            className="w-full sm:w-auto py-3 px-4 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-sm transition-all flex items-center justify-center gap-2 active:scale-95"
+            className="w-full sm:w-auto py-3 px-4 rounded-2xl bg-white hover:bg-[#E5EBD8] border border-[#E5EBD8] text-[#303832] font-bold text-sm transition-all flex items-center justify-center gap-2 active:scale-95"
           >
-            <Share2 className="w-4 h-4 text-emerald-600" />
+            <Share2 className="w-4 h-4 text-[#526B50]" />
             <span>Share</span>
           </button>
 
@@ -620,9 +621,9 @@ export const ShareAchievementModal: React.FC<ShareAchievementModalProps> = ({
             id="btn-copy-achievement-image"
             onClick={handleCopyImage}
             title="Copy image to clipboard"
-            className="w-full sm:w-auto py-3 px-3.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95"
+            className="w-full sm:w-auto py-3 px-3.5 rounded-2xl bg-white hover:bg-[#E5EBD8] border border-[#E5EBD8] text-[#303832] font-semibold text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95"
           >
-            {isCopied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+            {isCopied ? <Check className="w-4 h-4 text-[#526B50]" /> : <Copy className="w-4 h-4" />}
             <span className="sm:hidden">{isCopied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>

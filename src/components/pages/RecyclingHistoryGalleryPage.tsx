@@ -199,16 +199,16 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
       {/* 1. HEADER & CONTROLS */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-            <Layers className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50">
+            <Layers className="w-3.5 h-3.5 text-[#526B50]" />
             <span>Visual Sorting Archive</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-['Space_Grotesk',sans-serif]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif]">
             Recycling History Gallery
           </h1>
-          <p className="text-slate-500 text-sm max-w-2xl">
+          <p className="text-[#777E79] text-sm max-w-2xl">
             Revisit your scanned items, classification tags, and verified circular disposal instructions from previous sorting efforts.
           </p>
         </div>
@@ -218,7 +218,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
             type="button"
             id="btn-scan-more-history"
             onClick={() => setActiveTab('scan')}
-            className="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center gap-2 active:scale-95"
+            className="px-4 py-2.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs sm:text-sm transition-all shadow-xs flex items-center gap-2 active:scale-95"
           >
             <Camera className="w-4 h-4" />
             <span>Scan New Item</span>
@@ -228,10 +228,10 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
             type="button"
             id="btn-export-history-summary"
             onClick={handleExportSummary}
-            className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm border border-slate-200/90 transition-all shadow-xs flex items-center gap-1.5 active:scale-95"
+            className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#F0F0E7] text-[#303832] font-bold text-xs sm:text-sm border border-[#E5EBD8] transition-all shadow-xs flex items-center gap-1.5 active:scale-95"
             title="Copy scannable text report to clipboard"
           >
-            <Share2 className="w-4 h-4 text-slate-500" />
+            <Share2 className="w-4 h-4 text-[#526B50]" />
             <span>{copiedNotification ? 'Report Copied! ✓' : 'Export Log'}</span>
           </button>
 
@@ -240,7 +240,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
               type="button"
               id="btn-clear-history-dialog"
               onClick={() => setConfirmClearOpen(true)}
-              className="p-2.5 rounded-xl bg-white hover:bg-rose-50 text-slate-500 hover:text-rose-600 border border-slate-200/90 transition-all shadow-xs"
+              className="p-2.5 rounded-xl bg-white hover:bg-[#F0F0E7] text-[#777E79] hover:text-[#303832] border border-[#E5EBD8] transition-all shadow-xs"
               title="Clear gallery history"
             >
               <Trash2 className="w-4 h-4" />
@@ -250,9 +250,9 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
               type="button"
               id="btn-restore-history-defaults"
               onClick={onRestoreDefaults}
-              className="px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs border border-emerald-200 transition-all flex items-center gap-1.5"
+              className="px-3.5 py-2.5 rounded-xl bg-[#E5EBD8] hover:bg-[#91A779]/40 text-[#30483B] font-bold text-xs border border-[#91A779]/50 transition-all flex items-center gap-1.5"
             >
-              <RotateCcw className="w-4 h-4 text-emerald-700" />
+              <RotateCcw className="w-4 h-4 text-[#30483B]" />
               <span>Restore Samples</span>
             </button>
           )}
@@ -261,57 +261,57 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
 
       {/* 2. GALLERY SUMMARY STATS AT A GLANCE */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl shrink-0">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-[#E5EBD8] border border-[#91A779]/50 flex items-center justify-center text-xl shrink-0">
             📸
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#777E79]">
               Archived Scans
             </div>
-            <div className="text-xl sm:text-2xl font-black text-slate-900 font-['Space_Grotesk',sans-serif]">
+            <div className="text-xl sm:text-2xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
               {scans.length} Items
             </div>
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-xl shrink-0">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8] flex items-center justify-center text-xl shrink-0">
             🌱
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#777E79]">
               CO₂e Diverted
             </div>
-            <div className="text-xl sm:text-2xl font-black text-emerald-700 font-['Space_Grotesk',sans-serif]">
+            <div className="text-xl sm:text-2xl font-black text-[#30483B] font-['Space_Grotesk',sans-serif]">
               +{galleryMetrics.totalCarbon} kg
             </div>
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-xl shrink-0">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-[#E5EBD8] border border-[#91A779]/50 flex items-center justify-center text-xl shrink-0">
             🎯
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#777E79]">
               Avg AI Confidence
             </div>
-            <div className="text-xl sm:text-2xl font-black text-slate-900 font-['Space_Grotesk',sans-serif]">
+            <div className="text-xl sm:text-2xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
               {galleryMetrics.avgConfidence}%
             </div>
           </div>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-xl shrink-0">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8] flex items-center justify-center text-xl shrink-0">
             ♻️
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#777E79]">
               Top Recycled Stream
             </div>
-            <div className="text-xl sm:text-2xl font-black text-slate-900 font-['Space_Grotesk',sans-serif]">
+            <div className="text-xl sm:text-2xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
               {galleryMetrics.topCategory}
             </div>
           </div>
@@ -319,24 +319,24 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
       </div>
 
       {/* 3. SEARCH & CLASSIFICATION FILTER TOOLBAR */}
-      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-xs space-y-4">
+      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5EBD8] shadow-xs space-y-4">
         {/* Top Search Bar & Sort Dropdown */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#777E79] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               id="input-search-gallery"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search scanned items, materials, resin codes (e.g. PET 1, bottle, banana)..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200/90 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 bg-slate-50/50"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[#E5EBD8] text-sm text-[#303832] placeholder:text-[#777E79] focus:outline-none focus:ring-2 focus:ring-[#E5EBD8] focus:border-[#30483B] bg-[#F0F0E7]/60"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#777E79] hover:text-[#303832] p-0.5"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -345,31 +345,31 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
 
           <div className="flex items-center gap-2 shrink-0">
             {/* Bin Destination Filter */}
-            <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80 text-xs">
-              <span className="text-slate-400 font-medium hidden md:inline">Bin:</span>
+            <div className="flex items-center gap-1.5 bg-[#F0F0E7] px-3 py-2 rounded-xl border border-[#E5EBD8] text-xs">
+              <span className="text-[#777E79] font-medium hidden md:inline">Bin:</span>
               <select
                 id="select-filter-bin"
                 value={selectedBin}
                 onChange={(e) => setSelectedBin(e.target.value)}
-                className="bg-transparent text-slate-700 font-bold focus:outline-none cursor-pointer"
+                className="bg-transparent text-[#303832] font-bold focus:outline-none cursor-pointer"
               >
                 <option value="all">All Bins</option>
-                <option value="blue">🔵 Blue Bin (Recyclables)</option>
-                <option value="green">🟢 Green Bin (Organics)</option>
-                <option value="yellow">🟡 Yellow Bin (E-Waste)</option>
-                <option value="red">🔴 Red Bin (Hazardous)</option>
-                <option value="black">⚫ Black Bin (General)</option>
+                <option value="blue">Blue Bin (Recyclables)</option>
+                <option value="green">Green Bin (Organics)</option>
+                <option value="yellow">Yellow Bin (E-Waste)</option>
+                <option value="red">Red Bin (Hazardous)</option>
+                <option value="black">Black Bin (General)</option>
               </select>
             </div>
 
             {/* Sort Dropdown */}
-            <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80 text-xs">
-              <span className="text-slate-400 font-medium hidden md:inline">Sort:</span>
+            <div className="flex items-center gap-1.5 bg-[#F0F0E7] px-3 py-2 rounded-xl border border-[#E5EBD8] text-xs">
+              <span className="text-[#777E79] font-medium hidden md:inline">Sort:</span>
               <select
                 id="select-sort-history"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-transparent text-slate-700 font-bold focus:outline-none cursor-pointer"
+                className="bg-transparent text-[#303832] font-bold focus:outline-none cursor-pointer"
               >
                 <option value="newest">Newest Scans</option>
                 <option value="oldest">Oldest Scans</option>
@@ -379,13 +379,13 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
             </div>
 
             {/* View Mode Switcher */}
-            <div className="flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+            <div className="flex items-center p-1 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8]">
               <button
                 type="button"
                 id="btn-view-grid"
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded-lg text-xs font-bold transition-all ${
-                  viewMode === 'grid' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  viewMode === 'grid' ? 'bg-white text-[#30483B] shadow-xs' : 'text-[#777E79] hover:text-[#303832]'
                 }`}
                 title="Grid Card View"
               >
@@ -396,7 +396,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                 id="btn-view-compact"
                 onClick={() => setViewMode('compact')}
                 className={`p-1.5 rounded-lg text-xs font-bold transition-all ${
-                  viewMode === 'compact' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                  viewMode === 'compact' ? 'bg-white text-[#30483B] shadow-xs' : 'text-[#777E79] hover:text-[#303832]'
                 }`}
                 title="Compact Table View"
               >
@@ -407,8 +407,8 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
         </div>
 
         {/* Category Classification Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
-          <span className="text-xs font-bold text-slate-400 mr-1 flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[#E5EBD8]">
+          <span className="text-xs font-bold text-[#777E79] mr-1 flex items-center gap-1">
             <Filter className="w-3 h-3" />
             <span>Category:</span>
           </span>
@@ -430,15 +430,15 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                   isSelected
-                    ? 'bg-emerald-700 text-white shadow-xs'
-                    : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200/80'
+                    ? 'bg-[#30483B] text-white shadow-xs'
+                    : 'bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] border border-[#E5EBD8]'
                 }`}
               >
                 <span>{cat.icon}</span>
                 <span>{cat.label}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                    isSelected ? 'bg-emerald-800 text-emerald-100' : 'bg-slate-200 text-slate-700'
+                    isSelected ? 'bg-[#526B50] text-[#E5EBD8]' : 'bg-white text-[#30483B]'
                   }`}
                 >
                   {cat.count}
@@ -451,15 +451,15 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
 
       {/* 4. GALLERY ITEM LIST / GRID */}
       {filteredScans.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 text-center border border-slate-200/80 shadow-xs space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+        <div className="bg-white rounded-3xl p-12 text-center border border-[#E5EBD8] shadow-xs space-y-4">
+          <div className="w-16 h-16 rounded-2xl bg-[#E5EBD8] text-[#30483B] flex items-center justify-center mx-auto text-2xl">
             🔍
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-slate-900">
+            <h3 className="text-lg font-bold text-[#303832]">
               {scans.length === 0 ? 'No Scanned Items in Gallery' : 'No Items Match Your Filter'}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-[#777E79] max-w-md mx-auto">
               {scans.length === 0
                 ? 'Capture or upload photos of waste packaging to populate your visual history gallery and track segregation impact.'
                 : 'Try adjusting your search query, bin selection, or category pills to see archived scans.'}
@@ -472,7 +472,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                   type="button"
                   id="btn-empty-scan-now"
                   onClick={() => setActiveTab('scan')}
-                  className="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-95 flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs sm:text-sm shadow-xs transition-all active:scale-95 flex items-center gap-2"
                 >
                   <Camera className="w-4 h-4" />
                   <span>Start Scanning Waste</span>
@@ -481,9 +481,9 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                   type="button"
                   id="btn-empty-restore-samples"
                   onClick={onRestoreDefaults}
-                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm border border-slate-200/90 shadow-xs transition-all flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#F0F0E7] text-[#303832] font-bold text-xs sm:text-sm border border-[#E5EBD8] shadow-xs transition-all flex items-center gap-1.5"
                 >
-                  <RotateCcw className="w-4 h-4 text-emerald-600" />
+                  <RotateCcw className="w-4 h-4 text-[#526B50]" />
                   <span>Load Sample Scans</span>
                 </button>
               </>
@@ -495,7 +495,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                   setSelectedCategory('all');
                   setSelectedBin('all');
                 }}
-                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all"
+                className="px-4 py-2 rounded-xl bg-[#E5EBD8] hover:bg-[#91A779]/40 text-[#30483B] font-bold text-xs transition-all"
               >
                 Reset All Filters
               </button>
@@ -520,10 +520,10 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.2 }}
-                className="bg-white rounded-3xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group"
+                className="bg-white rounded-3xl border border-[#E5EBD8] shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden group"
               >
                 {/* Image Container with Visual Tags Overlay */}
-                <div className="relative aspect-4/3 bg-slate-100 overflow-hidden">
+                <div className="relative aspect-4/3 bg-[#F0F0E7] overflow-hidden">
                   {item.imageUrl ? (
                     <img
                       src={item.imageUrl}
@@ -538,11 +538,11 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                   ) : null}
 
                   {/* Fallback Graphic if Image fails or is missing */}
-                  <div className="absolute inset-0 -z-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-slate-50 to-slate-100">
+                  <div className="absolute inset-0 -z-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#F0F0E7] to-[#E5EBD8]">
                     <span className="text-3xl mb-1">
                       {isRecyclable ? '♻️' : isOrganic ? '🍌' : isEwaste ? '🔋' : isHazardous ? '⚠️' : '📦'}
                     </span>
-                    <span className="text-xs font-bold text-slate-500 max-w-[160px] truncate">
+                    <span className="text-xs font-bold text-[#777E79] max-w-[160px] truncate">
                       {item.detectedItem}
                     </span>
                   </div>
@@ -559,26 +559,26 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
 
                   {/* Top-Right Confidence Badge */}
                   <div className="absolute top-2.5 right-2.5 z-10">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.8 rounded-full bg-slate-900/80 text-white backdrop-blur-md text-[10px] font-bold shadow-xs">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.8 rounded-full bg-[#303832]/85 text-white backdrop-blur-md text-[10px] font-bold shadow-xs">
+                      <CheckCircle2 className="w-3 h-3 text-[#91A779]" />
                       <span>{item.confidence}%</span>
                     </span>
                   </div>
 
                   {/* Bottom-Left Timestamp Overlay */}
                   <div className="absolute bottom-2.5 left-2.5 z-10">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/90 text-slate-700 backdrop-blur-sm text-[10px] font-medium border border-slate-200/80 shadow-xs">
-                      <Clock className="w-3 h-3 text-slate-400" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/90 text-[#303832] backdrop-blur-sm text-[10px] font-medium border border-[#E5EBD8] shadow-xs">
+                      <Clock className="w-3 h-3 text-[#777E79]" />
                       <span>{formatDisplayTime(item.timestamp)}</span>
                     </span>
                   </div>
 
                   {/* Hover Quick View / Zoom Button */}
-                  <div className="absolute inset-0 bg-slate-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 z-20">
+                  <div className="absolute inset-0 bg-[#303832]/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 z-20">
                     <button
                       type="button"
                       onClick={() => setInspectedItem(item)}
-                      className="px-3.5 py-1.5 rounded-xl bg-white text-slate-900 font-bold text-xs shadow-md flex items-center gap-1.5 hover:bg-emerald-50 hover:text-emerald-800 transition-all active:scale-95"
+                      className="px-3.5 py-1.5 rounded-xl bg-white text-[#303832] font-bold text-xs shadow-md flex items-center gap-1.5 hover:bg-[#E5EBD8] hover:text-[#30483B] transition-all active:scale-95"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Quick Inspect</span>
@@ -587,7 +587,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                       <button
                         type="button"
                         onClick={() => setZoomedImage(item.imageUrl!)}
-                        className="p-1.5 rounded-xl bg-white/90 text-slate-800 shadow-md hover:bg-white transition-all active:scale-95"
+                        className="p-1.5 rounded-xl bg-white/90 text-[#303832] shadow-md hover:bg-white transition-all active:scale-95"
                         title="Enlarge Photo"
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
@@ -601,10 +601,10 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                   <div className="space-y-2">
                     {/* Item Title & Material */}
                     <div>
-                      <h3 className="font-extrabold text-base text-slate-900 line-clamp-1 group-hover:text-emerald-700 transition-colors">
+                      <h3 className="font-extrabold text-base text-[#303832] line-clamp-1 group-hover:text-[#30483B] transition-colors">
                         {item.detectedItem}
                       </h3>
-                      <p className="text-xs text-slate-500 font-medium line-clamp-1">
+                      <p className="text-xs text-[#777E79] font-medium line-clamp-1">
                         {item.material}
                       </p>
                     </div>
@@ -613,27 +613,27 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
                       {/* Bin Destination Tag */}
                       {item.binColor && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[10px] font-bold border border-slate-200">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] text-[10px] font-bold border border-[#E5EBD8]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#526B50]"></span>
                           <span className="truncate max-w-[130px]">{item.binColor.split('(')[0]}</span>
                         </span>
                       )}
 
                       {/* Recyclability Status Tag */}
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] font-semibold border border-emerald-200/80">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#E5EBD8] text-[#30483B] text-[10px] font-semibold border border-[#91A779]/50">
                         {item.recyclability?.split('(')[0] || 'Segregate Properly'}
                       </span>
 
                       {/* Recycling Resin Code */}
                       {item.recyclingCode && (
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-mono font-bold border border-slate-200">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] text-[10px] font-mono font-bold border border-[#E5EBD8]">
                           {item.recyclingCode}
                         </span>
                       )}
 
                       {/* Carbon Saved Tag */}
                       {item.carbonSavedKg !== undefined && (
-                        <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 text-[10px] font-bold border border-teal-200/80">
+                        <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-[#E5EBD8]/70 text-[#30483B] text-[10px] font-bold border border-[#91A779]/50">
                           <span>🌱</span>
                           <span>+{item.carbonSavedKg} kg CO₂e</span>
                         </span>
@@ -641,36 +641,36 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
 
                       {/* Special Handling / Hazard Tag */}
                       {item.specialHandlingRequired && (
-                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-800 text-[10px] font-bold border border-rose-200">
-                          <AlertTriangle className="w-2.5 h-2.5 text-rose-600" />
+                        <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-[#303832] text-[#F0F0E7] text-[10px] font-bold border border-[#303832]">
+                          <AlertTriangle className="w-2.5 h-2.5 text-[#91A779]" />
                           <span>Hazardous Drop-off</span>
                         </span>
                       )}
                     </div>
 
                     {/* Disposal Instruction Snippet */}
-                    <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed pt-1">
+                    <p className="text-xs text-[#777E79] line-clamp-2 leading-relaxed pt-1">
                       {item.recommendedDisposal || item.disposalInstructions}
                     </p>
                   </div>
 
                   {/* Revisit Actions Footer */}
-                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-[#E5EBD8] flex items-center justify-between gap-2">
                     <button
                       type="button"
                       id={`btn-revisit-${item.id}`}
                       onClick={() => onSelectScan(item)}
-                      className="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-xs transition-all flex items-center justify-center gap-1.5 active:scale-95 border border-emerald-200/80"
+                      className="flex-1 py-2 px-3 rounded-xl bg-[#E5EBD8] hover:bg-[#91A779]/40 text-[#30483B] font-bold text-xs transition-all flex items-center justify-center gap-1.5 active:scale-95 border border-[#91A779]/50"
                       title="Open full detailed analysis result"
                     >
                       <span>Revisit Analysis</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-emerald-700" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#30483B]" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => onDeleteScan(item.id)}
-                      className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                      className="p-2 rounded-xl text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7] transition-colors"
                       title="Remove from history"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -683,10 +683,10 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
         </div>
       ) : (
         /* COMPACT TABLE / LIST VIEW */
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-3xl border border-[#E5EBD8] shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200/80 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
+              <thead className="bg-[#F0F0E7] border-b border-[#E5EBD8] text-[#777E79] font-bold uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3.5 px-4">Item & Image</th>
                   <th className="py-3.5 px-4">Category & Material</th>
@@ -697,17 +697,17 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#E5EBD8]">
                 {filteredScans.map((item) => {
                   const badgeClasses = getCategoryBadgeClasses(item.category);
                   return (
-                    <tr key={item.id} className="hover:bg-slate-50/70 transition-colors">
+                    <tr key={item.id} className="hover:bg-[#F0F0E7]/60 transition-colors">
                       {/* Item & Image Thumbnail */}
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-3">
                           <div
                             onClick={() => item.imageUrl && setZoomedImage(item.imageUrl)}
-                            className="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden border border-slate-200/80 shrink-0 cursor-pointer relative group"
+                            className="w-12 h-12 rounded-xl bg-[#F0F0E7] overflow-hidden border border-[#E5EBD8] shrink-0 cursor-pointer relative group"
                           >
                             {item.imageUrl ? (
                               <img
@@ -723,10 +723,10 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                             )}
                           </div>
                           <div>
-                            <div className="font-extrabold text-sm text-slate-900">
+                            <div className="font-extrabold text-sm text-[#303832]">
                               {item.detectedItem}
                             </div>
-                            <div className="text-slate-500 text-[11px]">{item.material}</div>
+                            <div className="text-[#777E79] text-[11px]">{item.material}</div>
                           </div>
                         </div>
                       </td>
@@ -741,11 +741,11 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                       {/* Tags */}
                       <td className="py-3 px-4">
                         <div className="flex flex-wrap items-center gap-1">
-                          <span className="px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[10px] font-semibold border border-emerald-200">
+                          <span className="px-1.5 py-0.5 rounded-md bg-[#E5EBD8] text-[#30483B] text-[10px] font-semibold border border-[#91A779]/50">
                             {item.confidence}% Confidence
                           </span>
                           {item.recyclingCode && (
-                            <span className="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-mono font-bold">
+                            <span className="px-1.5 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] text-[10px] font-mono font-bold border border-[#E5EBD8]">
                               {item.recyclingCode}
                             </span>
                           )}
@@ -754,21 +754,21 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
 
                       {/* Disposal Destination */}
                       <td className="py-3 px-4 max-w-[200px]">
-                        <div className="font-semibold text-slate-800 text-xs truncate">
+                        <div className="font-semibold text-[#303832] text-xs truncate">
                           {item.binColor || 'Standard Bin'}
                         </div>
-                        <div className="text-[11px] text-slate-500 truncate">
+                        <div className="text-[11px] text-[#777E79] truncate">
                           {item.whereToSegregate || item.recommendedDisposal}
                         </div>
                       </td>
 
                       {/* Carbon Diverted */}
-                      <td className="py-3 px-4 font-mono font-bold text-emerald-700">
+                      <td className="py-3 px-4 font-mono font-bold text-[#30483B]">
                         +{item.carbonSavedKg || 0} kg
                       </td>
 
                       {/* Timestamp */}
-                      <td className="py-3 px-4 text-slate-500 text-[11px]">
+                      <td className="py-3 px-4 text-[#777E79] text-[11px]">
                         {formatDisplayTime(item.timestamp)}
                       </td>
 
@@ -778,14 +778,14 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                           <button
                             type="button"
                             onClick={() => onSelectScan(item)}
-                            className="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs transition-all active:scale-95"
+                            className="px-2.5 py-1.5 rounded-lg bg-[#E5EBD8] hover:bg-[#91A779]/40 text-[#30483B] font-bold text-xs transition-all active:scale-95"
                           >
                             Revisit
                           </button>
                           <button
                             type="button"
                             onClick={() => setInspectedItem(item)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
+                            className="p-1.5 rounded-lg text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]"
                             title="Inspect details"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -793,7 +793,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                           <button
                             type="button"
                             onClick={() => onDeleteScan(item.id)}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"
+                            className="p-1.5 rounded-lg text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]"
                             title="Delete"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -818,24 +818,24 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setInspectedItem(null)}
-              className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#303832]/65 backdrop-blur-xs"
             />
 
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
-              className="relative w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
+              className="relative w-full max-w-2xl bg-white rounded-3xl border border-[#E5EBD8] shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col"
             >
               {/* Modal Header */}
-              <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+              <div className="p-4 sm:p-5 border-b border-[#E5EBD8] flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🌿</span>
                   <div>
-                    <h3 className="font-extrabold text-base text-slate-900">
+                    <h3 className="font-extrabold text-base text-[#303832]">
                       {inspectedItem.detectedItem}
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-[#777E79]">
                       Scanned on {new Date(inspectedItem.timestamp).toLocaleDateString()}
                     </p>
                   </div>
@@ -843,7 +843,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                 <button
                   type="button"
                   onClick={() => setInspectedItem(null)}
-                  className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 bg-slate-100"
+                  className="p-1.5 rounded-full text-[#777E79] hover:text-[#303832] bg-[#F0F0E7]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -854,7 +854,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                 {/* Photo & Main Classification Summary */}
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                   {inspectedItem.imageUrl && (
-                    <div className="sm:col-span-5 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 aspect-4/3 relative group cursor-pointer"
+                    <div className="sm:col-span-5 rounded-2xl overflow-hidden bg-[#F0F0E7] border border-[#E5EBD8] aspect-4/3 relative group cursor-pointer"
                       onClick={() => setZoomedImage(inspectedItem.imageUrl!)}
                     >
                       <img
@@ -863,7 +863,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
-                      <div className="absolute inset-0 bg-slate-900/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1">
+                      <div className="absolute inset-0 bg-[#303832]/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1">
                         <Maximize2 className="w-4 h-4" />
                         <span>Enlarge Photo</span>
                       </div>
@@ -872,33 +872,33 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
 
                   <div className={inspectedItem.imageUrl ? 'sm:col-span-7 space-y-3' : 'sm:col-span-12 space-y-3'}>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
+                      <span className="px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50">
                         {inspectedItem.categoryLabel}
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                      <span className="px-2.5 py-1 rounded-full bg-[#F0F0E7] text-[#303832] text-xs font-semibold border border-[#E5EBD8]">
                         {inspectedItem.confidence}% Confidence
                       </span>
                       {inspectedItem.recyclingCode && (
-                        <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 text-xs font-mono font-bold border border-blue-200">
+                        <span className="px-2 py-0.5 rounded-md bg-[#30483B] text-[#E5EBD8] text-xs font-mono font-bold">
                           {inspectedItem.recyclingCode}
                         </span>
                       )}
                     </div>
 
                     <div className="space-y-1">
-                      <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                      <div className="text-xs font-bold text-[#777E79] uppercase tracking-wider">
                         Material Composition
                       </div>
-                      <div className="text-sm font-semibold text-slate-800">
+                      <div className="text-sm font-semibold text-[#303832]">
                         {inspectedItem.material}
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                      <div className="text-xs font-bold text-[#777E79] uppercase tracking-wider">
                         Target Segregation Bin
                       </div>
-                      <div className="text-sm font-extrabold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200/80">
+                      <div className="text-sm font-extrabold text-[#30483B] bg-[#E5EBD8] px-3 py-1.5 rounded-xl border border-[#91A779]/50">
                         {inspectedItem.binColor || 'Standard Recycling'}
                       </div>
                     </div>
@@ -907,15 +907,15 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
 
                 {/* Segregation Steps Checklist */}
                 {inspectedItem.segregationSteps && inspectedItem.segregationSteps.length > 0 && (
-                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-                    <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <div className="p-4 rounded-2xl bg-[#F0F0E7] border border-[#E5EBD8] space-y-2.5">
+                    <h4 className="text-xs font-extrabold text-[#303832] uppercase tracking-wider flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#526B50]" />
                       <span>Recommended Preparation & Sorting Steps</span>
                     </h4>
-                    <div className="space-y-1.5 text-xs text-slate-700">
+                    <div className="space-y-1.5 text-xs text-[#303832]">
                       {inspectedItem.segregationSteps.map((step, idx) => (
                         <div key={idx} className="flex items-start gap-2">
-                          <span className="w-4 h-4 rounded-full bg-emerald-200 text-emerald-900 font-bold flex items-center justify-center text-[10px] shrink-0 mt-0.5">
+                          <span className="w-4 h-4 rounded-full bg-[#30483B] text-white font-bold flex items-center justify-center text-[10px] shrink-0 mt-0.5">
                             {idx + 1}
                           </span>
                           <span className="leading-relaxed">{step}</span>
@@ -928,26 +928,26 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                 {/* Why this result & Eco Tip */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   {inspectedItem.whyThisResult && (
-                    <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
-                      <div className="font-bold text-slate-700">AI Visual Reasoning</div>
-                      <p className="text-slate-600 leading-relaxed">{inspectedItem.whyThisResult}</p>
+                    <div className="p-3.5 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8] space-y-1">
+                      <div className="font-bold text-[#303832]">AI Visual Reasoning</div>
+                      <p className="text-[#777E79] leading-relaxed">{inspectedItem.whyThisResult}</p>
                     </div>
                   )}
 
                   {inspectedItem.ecoTip && (
-                    <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200/80 space-y-1">
-                      <div className="font-bold text-emerald-900 flex items-center gap-1">
-                        <Leaf className="w-3 h-3 text-emerald-600" />
+                    <div className="p-3.5 rounded-xl bg-[#E5EBD8]/70 border border-[#91A779]/50 space-y-1">
+                      <div className="font-bold text-[#30483B] flex items-center gap-1">
+                        <Leaf className="w-3 h-3 text-[#526B50]" />
                         <span>Circular Eco Tip</span>
                       </div>
-                      <p className="text-emerald-900/80 leading-relaxed">{inspectedItem.ecoTip}</p>
+                      <p className="text-[#303832] leading-relaxed">{inspectedItem.ecoTip}</p>
                     </div>
                   )}
                 </div>
               </div>
 
               {/* Modal Footer Actions */}
-              <div className="p-4 sm:p-5 border-t border-slate-100 bg-slate-50/50 flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 border-t border-[#E5EBD8] bg-[#F0F0E7]/60 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -960,9 +960,9 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                         setActiveTab('chat');
                       }
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs border border-slate-200 shadow-xs flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#E5EBD8] text-[#303832] font-bold text-xs border border-[#E5EBD8] shadow-xs flex items-center gap-1.5"
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
+                    <MessageSquare className="w-3.5 h-3.5 text-[#526B50]" />
                     <span>Ask AI About Item</span>
                   </button>
 
@@ -973,9 +973,9 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                         setInspectedItem(null);
                         setActiveTab('centers');
                       }}
-                      className="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold text-xs border border-blue-200 flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-xl bg-[#E5EBD8] hover:bg-[#91A779]/40 text-[#30483B] font-bold text-xs border border-[#91A779]/50 flex items-center gap-1.5"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-blue-600" />
+                      <MapPin className="w-3.5 h-3.5 text-[#526B50]" />
                       <span>Find Drop-off Center</span>
                     </button>
                   )}
@@ -989,7 +989,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                     setInspectedItem(null);
                     onSelectScan(item);
                   }}
-                  className="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs flex items-center gap-1.5 active:scale-95"
+                  className="px-5 py-2 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs shadow-xs flex items-center gap-1.5 active:scale-95"
                 >
                   <span>Revisit Full Analysis</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1003,13 +1003,13 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
       {/* 6. PHOTO ZOOM LIGHTBOX MODAL */}
       <AnimatePresence>
         {zoomedImage && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#303832]/85 backdrop-blur-md">
             <div className="relative max-w-3xl max-h-[85vh] w-full flex flex-col items-center">
               <button
                 type="button"
                 id="btn-close-zoom-lightbox"
                 onClick={() => setZoomedImage(null)}
-                className="absolute -top-10 right-0 text-white hover:text-emerald-400 font-bold text-sm flex items-center gap-1 p-1"
+                className="absolute -top-10 right-0 text-white hover:text-[#91A779] font-bold text-sm flex items-center gap-1 p-1"
               >
                 <X className="w-5 h-5" />
                 <span>Close</span>
@@ -1028,19 +1028,19 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
       {/* 7. CONFIRM CLEAR MODAL */}
       <AnimatePresence>
         {confirmClearOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#303832]/60 backdrop-blur-xs">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xl max-w-md w-full space-y-4"
+              className="bg-white rounded-3xl p-6 border border-[#E5EBD8] shadow-xl max-w-md w-full space-y-4"
             >
-              <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center">
+              <div className="w-12 h-12 rounded-2xl bg-[#303832] text-[#F0F0E7] flex items-center justify-center">
                 <Trash2 className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-bold text-lg text-slate-900">Clear Recycling History?</h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <h3 className="font-bold text-lg text-[#303832]">Clear Recycling History?</h3>
+                <p className="text-xs text-[#777E79] leading-relaxed">
                   This will remove all {scans.length} archived scans from your local device storage. You can restore the curated sample scans at any time.
                 </p>
               </div>
@@ -1048,7 +1048,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                 <button
                   type="button"
                   onClick={() => setConfirmClearOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#777E79] hover:bg-[#F0F0E7] hover:text-[#303832]"
                 >
                   Cancel
                 </button>
@@ -1059,7 +1059,7 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
                     onClearHistory();
                     setConfirmClearOpen(false);
                   }}
-                  className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs active:scale-95"
+                  className="px-4 py-2 rounded-xl bg-[#303832] hover:bg-[#30483B] text-white text-xs font-bold shadow-xs active:scale-95"
                 >
                   Clear History
                 </button>

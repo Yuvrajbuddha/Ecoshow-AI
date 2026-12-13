@@ -78,16 +78,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-start justify-center bg-slate-950/45 p-4 pt-[12vh] backdrop-blur-sm" onMouseDown={onClose}>
+    <div className="fixed inset-0 z-[70] flex items-start justify-center bg-[#303832]/50 p-4 pt-[12vh] backdrop-blur-sm" onMouseDown={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label="EcoSort command palette"
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark-panel"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-[#E5EBD8] bg-white shadow-2xl dark-panel"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-slate-100 px-4">
-          <Search className="w-5 h-5 text-emerald-600" />
+        <div className="flex items-center gap-3 border-b border-[#E5EBD8] px-4">
+          <Search className="w-5 h-5 text-[#526B50]" />
           <input
             autoFocus
             value={query}
@@ -96,10 +96,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               setSelectedIndex(0);
             }}
             placeholder="Search pages, actions, and guidance..."
-            className="h-14 min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400"
+            className="h-14 min-w-0 flex-1 bg-transparent text-sm text-[#303832] outline-none placeholder:text-[#777E79]"
           />
-          <kbd className="hidden rounded-md border border-slate-200 px-2 py-1 text-[10px] font-bold text-slate-400 sm:inline-flex">ESC</kbd>
-          <button type="button" onClick={onClose} className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close command palette">
+          <kbd className="hidden rounded-md border border-[#E5EBD8] bg-[#F0F0E7] px-2 py-1 text-[10px] font-bold text-[#777E79] sm:inline-flex">ESC</kbd>
+          <button type="button" onClick={onClose} className="rounded-lg p-2 text-[#777E79] hover:bg-[#F0F0E7] hover:text-[#303832]" aria-label="Close command palette">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -114,29 +114,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 onClose();
               }}
               className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${
-                selectedIndex === index ? 'bg-emerald-50 text-emerald-950' : 'text-slate-700 hover:bg-slate-50'
+                selectedIndex === index ? 'bg-[#E5EBD8] text-[#30483B]' : 'text-[#303832] hover:bg-[#F0F0E7]'
               }`}
             >
-              <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${selectedIndex === index ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
+              <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${selectedIndex === index ? 'bg-[#30483B] text-white' : 'bg-[#F0F0E7] text-[#526B50]'}`}>
                 {command.icon}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold">{command.label}</span>
-                <span className="block truncate text-xs text-slate-500">{command.description}</span>
+                <span className="block truncate text-xs text-[#777E79]">{command.description}</span>
               </span>
-              {activeTab === command.tab && <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Open</span>}
+              {activeTab === command.tab && <span className="text-[10px] font-bold uppercase tracking-wider text-[#526B50]">Open</span>}
             </button>
           )) : (
             <div className="px-4 py-10 text-center">
-              <Command className="mx-auto mb-2 h-5 w-5 text-slate-300" />
-              <p className="text-sm font-semibold text-slate-700">No matching actions</p>
-              <p className="mt-1 text-xs text-slate-500">Try “scan”, “impact”, or “recycling”.</p>
+              <Command className="mx-auto mb-2 h-5 w-5 text-[#91A779]" />
+              <p className="text-sm font-semibold text-[#303832]">No matching actions</p>
+              <p className="mt-1 text-xs text-[#777E79]">Try “scan”, “impact”, or “recycling”.</p>
             </div>
           )}
         </div>
-        <div className="flex items-center gap-4 border-t border-slate-100 px-4 py-3 text-[10px] font-semibold text-slate-400">
-          <span><kbd className="mr-1 rounded border border-slate-200 px-1">↑↓</kbd> Navigate</span>
-          <span><kbd className="mr-1 rounded border border-slate-200 px-1">↵</kbd> Open</span>
+        <div className="flex items-center gap-4 border-t border-[#E5EBD8] px-4 py-3 text-[10px] font-semibold text-[#777E79]">
+          <span><kbd className="mr-1 rounded border border-[#E5EBD8] bg-[#F0F0E7] px-1">↑↓</kbd> Navigate</span>
+          <span><kbd className="mr-1 rounded border border-[#E5EBD8] bg-[#F0F0E7] px-1">↵</kbd> Open</span>
           <span className="ml-auto">EcoSort command center</span>
         </div>
       </div>

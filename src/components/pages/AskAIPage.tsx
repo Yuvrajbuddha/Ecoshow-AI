@@ -2,21 +2,17 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChatMessage } from '../../types';
 import { aiService } from '../../services/AIService';
 import { optimizeImageForAI } from '../../lib/imageOptimizer';
-import { 
-  MessageSquare, 
-  Send, 
-  Image as ImageIcon, 
-  Sparkles, 
-  Bot, 
-  User, 
-  Database, 
-  Info, 
-  X, 
-  RefreshCw,
+import {
+  Send,
+  Image as ImageIcon,
+  Bot,
+  User,
+  Database,
+  Info,
+  X,
   HelpCircle,
-  ShieldAlert,
   ChevronRight,
-  Layers
+  Layers,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -123,15 +119,15 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
       {/* Header & RAG Architecture Pill */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-2xl">🌿</span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17211D] tracking-[-0.035em]">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] tracking-[-0.035em]">
               Ask EcoSort AI
             </h1>
           </div>
-          <p className="text-slate-500 text-sm">
+          <p className="text-[#777E79] text-sm">
             Your personal waste-sorting and circular economy assistant.
           </p>
         </div>
@@ -140,9 +136,9 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
         <button
           id="btn-toggle-rag-info"
           onClick={() => setShowRagDrawer(!showRagDrawer)}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-[#E5EBD8] text-[#303832] text-xs font-semibold border border-[#E5EBD8] transition-colors"
         >
-          <Layers className="w-3.5 h-3.5 text-emerald-600" />
+          <Layers className="w-3.5 h-3.5 text-[#526B50]" />
           <span>RAG Pipeline</span>
           <ChevronRight
             className={`w-3.5 h-3.5 transition-transform ${showRagDrawer ? 'rotate-90' : ''}`}
@@ -159,45 +155,45 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
             exit={{ opacity: 0, height: 0 }}
             className="overflow-hidden"
           >
-            <div className="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 space-y-3 text-xs">
+            <div className="bg-[#30483B] text-white rounded-2xl p-5 border border-[#526B50] space-y-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-emerald-400 flex items-center gap-1.5 uppercase tracking-wider">
+                <span className="font-bold text-[#91A779] flex items-center gap-1.5 uppercase tracking-wider">
                   <Database className="w-3.5 h-3.5" />
                   RAG Architecture & Knowledge Pipeline
                 </span>
-                <span className="text-slate-400">Context Grounded AI</span>
+                <span className="text-[#E5EBD8]">Context Grounded AI</span>
               </div>
 
               {/* Step diagram */}
               <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center py-2">
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-                  <div className="font-bold text-slate-200">1. Question</div>
-                  <div className="text-[10px] text-slate-400">User Input</div>
+                <div className="p-2 rounded-lg bg-white/8 border border-[#91A779]/25">
+                  <div className="font-bold text-white">1. Question</div>
+                  <div className="text-[10px] text-[#E5EBD8]/80">User Input</div>
                 </div>
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-                  <div className="font-bold text-slate-200">2. Query</div>
-                  <div className="text-[10px] text-slate-400">Processing</div>
+                <div className="p-2 rounded-lg bg-white/8 border border-[#91A779]/25">
+                  <div className="font-bold text-white">2. Query</div>
+                  <div className="text-[10px] text-[#E5EBD8]/80">Processing</div>
                 </div>
-                <div className="p-2 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-200">
+                <div className="p-2 rounded-lg bg-[#526B50] border border-[#91A779]/60 text-white">
                   <div className="font-bold">3. Knowledge</div>
-                  <div className="text-[10px]">Vector / Docs</div>
+                  <div className="text-[10px] text-[#E5EBD8]">Vector / Docs</div>
                 </div>
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-                  <div className="font-bold text-slate-200">4. Retrieve</div>
-                  <div className="text-[10px] text-slate-400">Relevant Context</div>
+                <div className="p-2 rounded-lg bg-white/8 border border-[#91A779]/25">
+                  <div className="font-bold text-white">4. Retrieve</div>
+                  <div className="text-[10px] text-[#E5EBD8]/80">Relevant Context</div>
                 </div>
-                <div className="p-2 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-200">
+                <div className="p-2 rounded-lg bg-[#526B50] border border-[#91A779]/60 text-white">
                   <div className="font-bold">5. Model</div>
-                  <div className="text-[10px]">Gemini 3.7 Flash</div>
+                  <div className="text-[10px] text-[#E5EBD8]">EcoSort Engine</div>
                 </div>
-                <div className="p-2 rounded-lg bg-white/5 border border-white/10">
-                  <div className="font-bold text-slate-200">6. Answer</div>
-                  <div className="text-[10px] text-slate-400">Transparent Result</div>
+                <div className="p-2 rounded-lg bg-white/8 border border-[#91A779]/25">
+                  <div className="font-bold text-white">6. Answer</div>
+                  <div className="text-[10px] text-[#E5EBD8]/80">Transparent Result</div>
                 </div>
               </div>
 
-              <div className="text-slate-400 flex items-center gap-2 pt-1 border-t border-white/10 text-[11px]">
-                <Info className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <div className="text-[#E5EBD8]/90 flex items-center gap-2 pt-1 border-t border-white/15 text-[11px]">
+                <Info className="w-3.5 h-3.5 text-[#91A779] shrink-0" />
                 <span>
                   Grounds answers in verified municipal guidelines, resin standards, and hazardous precautions.
                 </span>
@@ -209,8 +205,8 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
 
       {/* Quick Question Buttons */}
       <div className="space-y-1.5">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-          <HelpCircle className="w-3.5 h-3.5 text-emerald-600" />
+        <span className="text-xs font-bold uppercase tracking-wider text-[#777E79] flex items-center gap-1.5">
+          <HelpCircle className="w-3.5 h-3.5 text-[#526B50]" />
           Common Sorting Inquiries
         </span>
         <div className="flex flex-wrap gap-2">
@@ -219,7 +215,7 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
               key={idx}
               id={`quick-question-${idx}`}
               onClick={() => handleSendMessage(q)}
-              className="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 text-xs font-medium border border-slate-200 hover:border-emerald-300 shadow-xs transition-all active:scale-95"
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EBD8] text-[#303832] hover:text-[#30483B] text-xs font-medium border border-[#E5EBD8] hover:border-[#91A779] shadow-xs transition-all active:scale-95"
             >
               {q}
             </button>
@@ -240,8 +236,8 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
             <div
               className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-sm shadow-xs ${
                 msg.sender === 'user'
-                  ? 'bg-slate-900 text-white'
-                  : 'bg-gradient-to-br from-emerald-600 to-emerald-800 text-white'
+                  ? 'bg-[#30483B] text-white'
+                  : 'bg-[#526B50] text-white'
               }`}
             >
               {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -251,8 +247,8 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
             <div
               className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 text-sm leading-relaxed space-y-2 ${
                 msg.sender === 'user'
-                  ? 'bg-slate-900 text-white rounded-tr-xs shadow-xs'
-                  : 'bg-slate-50 border border-slate-200/70 text-slate-800 rounded-tl-xs shadow-xs'
+                  ? 'bg-[#30483B] text-white rounded-tr-xs shadow-xs'
+                  : 'bg-[#F0F0E7] border border-[#E5EBD8] text-[#303832] rounded-tl-xs shadow-xs'
               }`}
             >
               {/* Image attachment if user uploaded */}
@@ -271,12 +267,12 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
 
               {/* RAG sources pill if present */}
               {msg.ragSources && msg.ragSources.length > 0 && (
-                <div className="pt-2 border-t border-slate-200/60 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-                  <span className="font-semibold text-emerald-700">Source:</span>
+                <div className="pt-2 border-t border-[#E5EBD8] flex flex-wrap items-center gap-1.5 text-[11px] text-[#777E79]">
+                  <span className="font-semibold text-[#526B50]">Source:</span>
                   {msg.ragSources.map((source, sIdx) => (
                     <span
                       key={sIdx}
-                      className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200/60 font-medium"
+                      className="px-2 py-0.5 rounded-md bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/40 font-medium"
                     >
                       {source}
                     </span>
@@ -286,7 +282,7 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
 
               <div
                 className={`text-[10px] text-right font-medium ${
-                  msg.sender === 'user' ? 'text-slate-400' : 'text-slate-400'
+                  msg.sender === 'user' ? 'text-[#E5EBD8]/75' : 'text-[#777E79]'
                 }`}
               >
                 {msg.timestamp}
@@ -298,14 +294,14 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
         {/* Thinking Indicator */}
         {isSending && (
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-xl bg-[#526B50] text-white flex items-center justify-center shrink-0 shadow-xs">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-xs text-slate-600 flex items-center gap-3 shadow-xs">
+            <div className="bg-[#F0F0E7] border border-[#E5EBD8] rounded-2xl p-4 text-xs text-[#777E79] flex items-center gap-3 shadow-xs">
               <div className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '0ms' }} />
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '150ms' }} />
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '300ms' }} />
+                <span className="w-2 h-2 rounded-full bg-[#526B50] animate-bounce" style={{ animationDelay: '0ms' }} />
+                <span className="w-2 h-2 rounded-full bg-[#91A779] animate-bounce" style={{ animationDelay: '150ms' }} />
+                <span className="w-2 h-2 rounded-full bg-[#30483B] animate-bounce" style={{ animationDelay: '300ms' }} />
               </div>
               <span className="font-medium">EcoSort AI is researching verified guidelines...</span>
             </div>
@@ -317,20 +313,20 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
 
       {/* Image Preview attachment box before sending */}
       {selectedImage && (
-        <div className="p-3 bg-emerald-50 rounded-2xl border border-emerald-200 flex items-center justify-between">
+        <div className="p-3 bg-[#E5EBD8] rounded-2xl border border-[#91A779]/50 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img
               src={selectedImage}
               alt="Ready to analyze"
-              className="w-12 h-12 rounded-xl object-cover border border-emerald-300"
+              className="w-12 h-12 rounded-xl object-cover border border-[#91A779]"
             />
-            <span className="text-xs font-semibold text-emerald-900">
+            <span className="text-xs font-semibold text-[#30483B]">
               Image attached for multimodal analysis
             </span>
           </div>
           <button
             onClick={() => setSelectedImage(null)}
-            className="p-1 rounded-full text-slate-400 hover:text-slate-600 bg-white"
+            className="p-1 rounded-full text-[#777E79] hover:text-[#303832] bg-white"
           >
             <X className="w-4 h-4" />
           </button>
@@ -343,7 +339,7 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
           e.preventDefault();
           handleSendMessage();
         }}
-        className="relative flex items-center gap-2 bg-white p-2 rounded-2xl border border-slate-300 shadow-xs focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100 transition-all"
+        className="relative flex items-center gap-2 bg-white p-2 rounded-2xl border border-[#E5EBD8] shadow-xs focus-within:border-[#526B50] focus-within:ring-2 focus-within:ring-[#E5EBD8] transition-all"
       >
         <input
           ref={fileInputRef}
@@ -358,7 +354,7 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
           type="button"
           id="btn-attach-image"
           onClick={() => fileInputRef.current?.click()}
-          className="p-2.5 rounded-xl text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 transition-colors shrink-0"
+          className="p-2.5 rounded-xl text-[#777E79] hover:text-[#30483B] hover:bg-[#E5EBD8] transition-colors shrink-0"
           title="Attach waste photo"
         >
           <ImageIcon className="w-5 h-5" />
@@ -370,14 +366,14 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           placeholder="Ask about any waste or material (e.g., polystyrene, styrofoam, paint cans)..."
-          className="flex-1 bg-transparent text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none px-2 py-1.5"
+          className="flex-1 bg-transparent text-sm text-[#303832] placeholder:text-[#777E79] focus:outline-none px-2 py-1.5"
         />
 
         <button
           type="submit"
           id="btn-send-chat"
           disabled={(!inputText.trim() && !selectedImage) || isSending}
-          className="p-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-200 disabled:text-slate-400 text-white shadow-xs transition-all shrink-0 active:scale-95"
+          className="p-2.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] disabled:bg-[#E5EBD8] disabled:text-[#777E79] text-white shadow-xs transition-all shrink-0 active:scale-95"
         >
           <Send className="w-4 h-4" />
         </button>

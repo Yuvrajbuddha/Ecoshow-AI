@@ -93,7 +93,7 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
   const topTenPercentBar = Math.min(100, (benchmark.topTenPercentAverageKg / maxScaleKg) * 100);
 
   return (
-    <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-6 relative overflow-hidden">
+    <div className="bg-white rounded-3xl p-6 border border-[#E5EBD8] shadow-xs space-y-6 relative overflow-hidden">
       {/* Toast Notification */}
       <AnimatePresence>
         {kudosToast && (
@@ -101,7 +101,7 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute top-4 right-6 z-30 bg-slate-900 text-white px-3.5 py-2 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 border border-slate-700"
+            className="absolute top-4 right-6 z-30 bg-[#303832] text-white px-3.5 py-2 rounded-2xl shadow-lg text-xs font-bold flex items-center gap-2 border border-[#526B50]"
           >
             <span>👏</span>
             <span>{kudosToast}</span>
@@ -110,22 +110,22 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
       </AnimatePresence>
 
       {/* Header & District Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E5EBD8]">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 mb-1">
-            <Users className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50 mb-1">
+            <Users className="w-3.5 h-3.5 text-[#526B50]" />
             <span>Community Circles</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-['Space_Grotesk',sans-serif] flex items-center gap-2">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif] flex items-center gap-2">
             <span>Local Sustainability Leaderboard</span>
           </h2>
-          <p className="text-slate-500 text-xs sm:text-sm">
+          <p className="text-[#777E79] text-xs sm:text-sm">
             Compare your carbon reduction progress with verified local averages and celebrate friendly community wins.
           </p>
         </div>
 
         {/* District Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 bg-slate-100 p-1 rounded-2xl">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 bg-[#F0F0E7] p-1 rounded-2xl border border-[#E5EBD8]">
           {districtOptions.map((dist) => (
             <button
               key={dist.id}
@@ -133,8 +133,8 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
               onClick={() => setSelectedDistrict(dist.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
                 selectedDistrict === dist.id
-                  ? 'bg-white text-emerald-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#30483B] shadow-xs'
+                  : 'text-[#777E79] hover:text-[#303832]'
               }`}
             >
               {dist.label}
@@ -146,25 +146,25 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
       {/* ========================================================================= */}
       {/* 1. COMMUNITY AVERAGE COMPARISON CARD                                      */}
       {/* ========================================================================= */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-slate-50 via-emerald-50/40 to-teal-50/50 border border-emerald-200/80 space-y-4">
+      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-[#F0F0E7] via-[#E5EBD8]/60 to-[#E5EBD8]/80 border border-[#91A779]/50 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1">
-              <Leaf className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#30483B] flex items-center gap-1">
+              <Leaf className="w-3.5 h-3.5 text-[#526B50]" />
               Neighborhood Benchmark Analysis
             </span>
-            <div className="text-xl sm:text-2xl font-black text-slate-900 font-['Space_Grotesk',sans-serif]">
+            <div className="text-xl sm:text-2xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
               {isAboveAvg ? (
-                <span className="text-emerald-800">
+                <span className="text-[#30483B]">
                   +{percentFromAvg}% Ahead of {benchmark.districtName} Average! 🌱
                 </span>
               ) : (
-                <span className="text-slate-800">
+                <span className="text-[#303832]">
                   Just {Math.abs(diffFromAvg).toFixed(1)} kg from {benchmark.districtName} Average!
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-[#526B50]">
               {isAboveAvg
                 ? `You've diverted ${diffFromAvg.toFixed(1)} kg more CO₂e than the average active neighbor this month.`
                 : `You are making steady progress! Keep segregating organic and recyclable streams to reach your district target.`}
@@ -173,23 +173,23 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
 
           {/* Quick Stat Badges */}
           <div className="flex items-center gap-3 shrink-0">
-            <div className="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-center min-w-[100px]">
-              <div className="text-[10px] uppercase font-bold text-slate-400">Your Impact</div>
-              <div className="text-lg font-black text-emerald-700 font-mono">
+            <div className="p-3 rounded-2xl bg-white border border-[#E5EBD8] shadow-2xs text-center min-w-[100px]">
+              <div className="text-[10px] uppercase font-bold text-[#777E79]">Your Impact</div>
+              <div className="text-lg font-black text-[#30483B] font-mono">
                 {userCarbon.toFixed(1)} <span className="text-xs font-normal">kg</span>
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-center min-w-[100px]">
-              <div className="text-[10px] uppercase font-bold text-slate-400">Local Average</div>
-              <div className="text-lg font-black text-slate-700 font-mono">
+            <div className="p-3 rounded-2xl bg-white border border-[#E5EBD8] shadow-2xs text-center min-w-[100px]">
+              <div className="text-[10px] uppercase font-bold text-[#777E79]">Local Average</div>
+              <div className="text-lg font-black text-[#303832] font-mono">
                 {benchmark.averageCarbonSavedKg.toFixed(1)} <span className="text-xs font-normal">kg</span>
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-white border border-slate-200/80 shadow-2xs text-center min-w-[100px]">
-              <div className="text-[10px] uppercase font-bold text-slate-400">Top 10% Avg</div>
-              <div className="text-lg font-black text-amber-600 font-mono">
+            <div className="p-3 rounded-2xl bg-white border border-[#E5EBD8] shadow-2xs text-center min-w-[100px]">
+              <div className="text-[10px] uppercase font-bold text-[#777E79]">Top 10% Avg</div>
+              <div className="text-lg font-black text-[#526B50] font-mono">
                 {benchmark.topTenPercentAverageKg.toFixed(1)} <span className="text-xs font-normal">kg</span>
               </div>
             </div>
@@ -198,65 +198,65 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
 
         {/* Horizontal Comparative Scale Bar */}
         <div className="space-y-2 pt-2">
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-500">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#526B50]">
             <span>0 kg CO₂e</span>
-            <span className="text-slate-400">Progress Comparison Scale</span>
+            <span className="text-[#777E79]">Progress Comparison Scale</span>
             <span>{maxScaleKg.toFixed(0)} kg CO₂e</span>
           </div>
 
-          <div className="relative h-6 w-full bg-slate-200 rounded-full overflow-hidden p-1 flex items-center">
+          <div className="relative h-6 w-full bg-white/90 border border-[#E5EBD8] rounded-full overflow-hidden p-1 flex items-center">
             {/* User bar */}
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${userPercentBar}%` }}
               transition={{ duration: 0.8, ease: 'easeOut' }}
-              className="h-full bg-gradient-to-r from-emerald-600 to-teal-500 rounded-full shadow-xs relative"
+              className="h-full bg-gradient-to-r from-[#30483B] to-[#91A779] rounded-full shadow-xs relative"
             />
 
             {/* Local Average Marker Line */}
             <div
               style={{ left: `${avgPercentBar}%` }}
-              className="absolute top-0 bottom-0 w-0.5 bg-blue-600 z-10"
+              className="absolute top-0 bottom-0 w-0.5 bg-[#303832] z-10"
               title={`Local Average: ${benchmark.averageCarbonSavedKg} kg`}
             />
 
             {/* Top 10% Marker Line */}
             <div
               style={{ left: `${topTenPercentBar}%` }}
-              className="absolute top-0 bottom-0 w-0.5 bg-amber-500 z-10"
+              className="absolute top-0 bottom-0 w-0.5 bg-[#526B50] z-10"
               title={`Top 10% Average: ${benchmark.topTenPercentAverageKg} kg`}
             />
           </div>
 
           {/* Scale Legend Markers */}
-          <div className="flex flex-wrap items-center justify-between text-[11px] text-slate-600 pt-1">
-            <div className="flex items-center gap-1.5 font-bold text-emerald-800">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block" />
+          <div className="flex flex-wrap items-center justify-between text-[11px] text-[#526B50] pt-1">
+            <div className="flex items-center gap-1.5 font-bold text-[#30483B]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#30483B] inline-block" />
               <span>You: {userCarbon.toFixed(1)} kg ({currentUserEntry.rank ? `Rank #${currentUserEntry.rank}` : 'Top Tier'})</span>
             </div>
 
-            <div className="flex items-center gap-1.5 font-medium text-blue-700">
-              <span className="w-2 h-2 rounded-xs bg-blue-600 inline-block" />
+            <div className="flex items-center gap-1.5 font-medium text-[#303832]">
+              <span className="w-2 h-2 rounded-xs bg-[#303832] inline-block" />
               <span>District Avg: {benchmark.averageCarbonSavedKg.toFixed(1)} kg</span>
             </div>
 
-            <div className="flex items-center gap-1.5 font-medium text-amber-700">
-              <span className="w-2 h-2 rounded-xs bg-amber-500 inline-block" />
+            <div className="flex items-center gap-1.5 font-medium text-[#526B50]">
+              <span className="w-2 h-2 rounded-xs bg-[#526B50] inline-block" />
               <span>Top 10% Goal: {benchmark.topTenPercentAverageKg.toFixed(1)} kg</span>
             </div>
           </div>
         </div>
 
         {/* Collective District Impact Banner */}
-        <div className="p-3 rounded-2xl bg-white/80 border border-emerald-200 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="p-3 rounded-2xl bg-white/85 border border-[#E5EBD8] text-xs text-[#303832] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-emerald-600 shrink-0" />
+            <Users className="w-4 h-4 text-[#526B50] shrink-0" />
             <span>
               <strong>Collective District Impact:</strong> {benchmark.activeRecyclersCount} neighbors have collectively avoided{' '}
-              <strong className="text-emerald-800">{benchmark.collectiveTotalKg} kg CO₂e</strong> this month!
+              <strong className="text-[#30483B]">{benchmark.collectiveTotalKg} kg CO₂e</strong> this month!
             </span>
           </div>
-          <div className="text-[11px] font-bold text-emerald-700 whitespace-nowrap">
+          <div className="text-[11px] font-bold text-[#526B50] whitespace-nowrap">
             {Math.round((benchmark.collectiveTotalKg / benchmark.monthlyGoalKg) * 100)}% of monthly district target
           </div>
         </div>
@@ -267,16 +267,16 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
       {/* ========================================================================= */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-base text-slate-900 flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-amber-500" />
+          <h3 className="font-bold text-base text-[#303832] flex items-center gap-2">
+            <Trophy className="w-4 h-4 text-[#526B50]" />
             <span>Community Circular Champions</span>
           </h3>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-[#777E79]">
             Updated today • Encouraging zero-waste habits
           </span>
         </div>
 
-        <div className="divide-y divide-slate-100 border border-slate-200/80 rounded-3xl overflow-hidden bg-white shadow-2xs">
+        <div className="divide-y divide-[#E5EBD8] border border-[#E5EBD8] rounded-3xl overflow-hidden bg-white shadow-2xs">
           {entries.map((entry) => {
             const isUser = entry.isCurrentUser;
             const rankIcon = 
@@ -289,14 +289,14 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
                 key={entry.id}
                 className={`p-4 transition-all flex items-center justify-between gap-3 ${
                   isUser
-                    ? 'bg-emerald-50/80 hover:bg-emerald-50 border-l-4 border-l-emerald-600 font-medium'
-                    : 'hover:bg-slate-50/70'
+                    ? 'bg-[#E5EBD8]/70 hover:bg-[#E5EBD8]/90 border-l-4 border-l-[#30483B] font-medium'
+                    : 'hover:bg-[#F0F0E7]/70'
                 }`}
               >
                 {/* Left: Rank & Avatar & Info */}
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                   {/* Rank Badge */}
-                  <div className="w-8 text-center shrink-0 font-bold text-sm text-slate-600 font-mono">
+                  <div className="w-8 text-center shrink-0 font-bold text-sm text-[#526B50] font-mono">
                     {rankIcon}
                   </div>
 
@@ -310,26 +310,26 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
                   {/* User Meta */}
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className={`font-bold text-sm truncate ${isUser ? 'text-emerald-950 font-black' : 'text-slate-900'}`}>
+                      <span className={`font-bold text-sm truncate ${isUser ? 'text-[#30483B] font-black' : 'text-[#303832]'}`}>
                         {entry.name}
                       </span>
                       {isUser && (
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900">
+                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#30483B] text-white">
                           You
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 pt-0.5">
-                      <span className="text-emerald-700 font-medium bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-100">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#777E79] pt-0.5">
+                      <span className="text-[#30483B] font-medium bg-[#E5EBD8] px-2 py-0.5 rounded-md border border-[#91A779]/40">
                         {entry.badgeTitle}
                       </span>
                       <span className="hidden sm:inline-block">•</span>
                       <span className="hidden sm:inline-flex items-center gap-1">
-                        <Flame className="w-3 h-3 text-amber-500" />
+                        <Flame className="w-3 h-3 text-[#526B50]" />
                         {entry.streakDays}d streak
                       </span>
                       <span className="hidden md:inline-block">•</span>
-                      <span className="hidden md:inline-block text-slate-400">
+                      <span className="hidden md:inline-block text-[#777E79]">
                         {entry.itemsSorted} items sorted
                       </span>
                     </div>
@@ -339,11 +339,11 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
                 {/* Right: Carbon Saved & Kudos Button */}
                 <div className="flex items-center gap-3 sm:gap-5 shrink-0 text-right">
                   <div>
-                    <div className="font-mono text-base font-black text-slate-900">
+                    <div className="font-mono text-base font-black text-[#303832]">
                       {entry.carbonSavedKg.toFixed(1)}{' '}
-                      <span className="text-xs font-normal text-slate-500">kg CO₂e</span>
+                      <span className="text-xs font-normal text-[#777E79]">kg CO₂e</span>
                     </div>
-                    <div className="text-[10px] text-slate-400">
+                    <div className="text-[10px] text-[#777E79]">
                       avoided emissions
                     </div>
                   </div>
@@ -352,7 +352,7 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
                   <button
                     type="button"
                     onClick={() => handleGiveKudos(entry)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-900 border border-slate-200 transition-all active:scale-90"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] hover:text-[#30483B] border border-[#E5EBD8] transition-all active:scale-90"
                     title={`Send a high-five to ${entry.name}`}
                   >
                     <span>👏</span>
@@ -366,8 +366,8 @@ export const CommunityLeaderboard: React.FC<CommunityLeaderboardProps> = ({ metr
       </div>
 
       {/* Community Privacy & Ethics Note */}
-      <div className="flex items-center gap-2 text-[11px] text-slate-400 pt-2 border-t border-slate-100">
-        <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+      <div className="flex items-center gap-2 text-[11px] text-[#777E79] pt-2 border-t border-[#E5EBD8]">
+        <ShieldCheck className="w-4 h-4 text-[#526B50] shrink-0" />
         <span>
           Community statistics are aggregated anonymously with active opt-in. Rankings are designed for peer encouragement and collective ecological diversion, not commercial scoring.
         </span>

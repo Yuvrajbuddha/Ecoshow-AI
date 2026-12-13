@@ -235,11 +235,11 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
 
   // Pie chart data
   const pieData = [
-    { name: 'Recyclable', value: metrics.categoryBreakdown.recyclable, color: '#10B981', icon: '♻️' },
-    { name: 'Organic', value: metrics.categoryBreakdown.organic, color: '#F59E0B', icon: '🍌' },
-    { name: 'E-Waste', value: metrics.categoryBreakdown.ewaste, color: '#3B82F6', icon: '🔋' },
-    { name: 'Hazardous', value: metrics.categoryBreakdown.hazardous, color: '#EF4444', icon: '⚠️' },
-    { name: 'Other / General', value: metrics.categoryBreakdown.general + metrics.categoryBreakdown.context_dependent, color: '#64748B', icon: '🗑️' },
+    { name: 'Recyclable', value: metrics.categoryBreakdown.recyclable, color: '#30483B', icon: '♻️' },
+    { name: 'Organic', value: metrics.categoryBreakdown.organic, color: '#91A779', icon: '🍌' },
+    { name: 'E-Waste', value: metrics.categoryBreakdown.ewaste, color: '#526B50', icon: '🔋' },
+    { name: 'Hazardous', value: metrics.categoryBreakdown.hazardous, color: '#303832', icon: '⚠️' },
+    { name: 'Other / General', value: metrics.categoryBreakdown.general + metrics.categoryBreakdown.context_dependent, color: '#777E79', icon: '🗑️' },
   ];
 
   return (
@@ -251,18 +251,18 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
             initial={{ opacity: 0, y: -16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.96 }}
-            className="fixed top-20 right-4 z-50 max-w-md bg-emerald-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-emerald-700 flex items-start gap-3 text-sm"
+            className="fixed top-20 right-4 z-50 max-w-md bg-[#30483B] text-white px-4 py-3 rounded-2xl shadow-xl border border-[#526B50] flex items-start gap-3 text-sm"
           >
-            <div className="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+            <div className="w-7 h-7 rounded-xl bg-[#526B50] text-[#E5EBD8] flex items-center justify-center shrink-0 mt-0.5">
               <Check className="w-4 h-4" />
             </div>
             <div className="flex-1">
-              <div className="font-bold text-emerald-100">Report Downloaded Successfully</div>
-              <div className="text-xs text-emerald-200/90 mt-0.5">{downloadNotification}</div>
+              <div className="font-bold text-white">Report Downloaded Successfully</div>
+              <div className="text-xs text-[#E5EBD8] mt-0.5">{downloadNotification}</div>
             </div>
             <button
               onClick={() => setDownloadNotification(null)}
-              className="text-emerald-300 hover:text-white text-xs font-bold px-1"
+              className="text-[#91A779] hover:text-white text-xs font-bold px-1"
             >
               ✕
             </button>
@@ -271,16 +271,16 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
       </AnimatePresence>
 
       {/* Header & Streak Badge & Download Impact Report Button */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 mb-1">
-            <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50 mb-1">
+            <TrendingUp className="w-3.5 h-3.5 text-[#526B50]" />
             <span>Environmental Impact Analytics</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17211D] tracking-[-0.035em]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] tracking-[-0.035em]">
             Your Sustainability Journey
           </h1>
-          <p className="text-slate-500 text-sm">
+          <p className="text-[#777E79] text-sm">
             Real-time tracking of waste diverted, circular segregation compliance, and ecological streak.
           </p>
         </div>
@@ -291,9 +291,9 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
             type="button"
             id="btn-quick-log-waste"
             onClick={() => setIsQuickLogModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-4 py-3 rounded-2xl font-bold text-sm border border-emerald-300 transition-all active:scale-95 shadow-xs"
+            className="inline-flex items-center gap-2 bg-[#E5EBD8] hover:bg-[#91A779]/40 text-[#30483B] px-4 py-3 rounded-2xl font-bold text-sm border border-[#91A779]/50 transition-all active:scale-95 shadow-xs"
           >
-            <PlusCircle className="w-4 h-4 text-emerald-600" />
+            <PlusCircle className="w-4 h-4 text-[#526B50]" />
             <span>Quick Log Item</span>
           </button>
 
@@ -302,9 +302,9 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
             type="button"
             id="btn-share-achievement-header"
             onClick={() => setIsShareModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 active:scale-95 text-white px-4 py-3 rounded-2xl font-bold text-sm shadow-md shadow-amber-600/20 transition-all border border-amber-400/40"
+            className="inline-flex items-center gap-2 bg-[#526B50] hover:bg-[#30483B] active:scale-95 text-white px-4 py-3 rounded-2xl font-bold text-sm shadow-md shadow-[#30483B]/15 transition-all border border-[#526B50]"
           >
-            <Award className="w-4 h-4" />
+            <Award className="w-4 h-4 text-[#E5EBD8]" />
             <span>Share Achievement</span>
           </button>
 
@@ -313,9 +313,9 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
             type="button"
             id="btn-print-certificate-header"
             onClick={() => setIsCertificateModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-3 rounded-2xl font-bold text-sm shadow-md shadow-slate-900/10 transition-all active:scale-95 border border-slate-700"
+            className="inline-flex items-center gap-2 bg-[#303832] hover:bg-[#30483B] text-white px-4 py-3 rounded-2xl font-bold text-sm shadow-md shadow-[#303832]/15 transition-all active:scale-95 border border-[#303832]"
           >
-            <Printer className="w-4 h-4 text-emerald-400" />
+            <Printer className="w-4 h-4 text-[#91A779]" />
             <span>Print Certificate</span>
           </button>
 
@@ -325,7 +325,7 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
               type="button"
               id="btn-download-impact-report"
               onClick={() => setIsExportMenuOpen((prev) => !prev)}
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white px-4 py-3 rounded-2xl font-bold text-sm shadow-md shadow-emerald-700/20 transition-all border border-emerald-500"
+              className="inline-flex items-center gap-2 bg-[#30483B] hover:bg-[#526B50] active:scale-95 text-white px-4 py-3 rounded-2xl font-bold text-sm shadow-md shadow-[#30483B]/20 transition-all border border-[#30483B]"
               aria-expanded={isExportMenuOpen}
               aria-haspopup="true"
             >
@@ -342,11 +342,11 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.15 }}
-                  className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-3 z-30 space-y-1.5"
+                  className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-[#E5EBD8] p-3 z-30 space-y-1.5"
                 >
-                  <div className="px-3 py-2 border-b border-slate-100">
-                    <div className="text-xs font-bold text-slate-800">Export Personal Sustainability Records</div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">
+                  <div className="px-3 py-2 border-b border-[#E5EBD8]">
+                    <div className="text-xs font-bold text-[#303832]">Export Personal Sustainability Records</div>
+                    <div className="text-[11px] text-[#777E79] mt-0.5">
                       Includes total {metrics.totalCarbonSavedKg.toFixed(2)} kg CO₂e saved & {recentScans.length} item records
                     </div>
                   </div>
@@ -356,17 +356,17 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
                     type="button"
                     id="btn-export-csv"
                     onClick={handleDownloadCsv}
-                    className="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200/80 transition-colors flex items-start gap-3 group"
+                    className="w-full text-left p-2.5 rounded-xl hover:bg-[#F0F0E7] border border-transparent hover:border-[#E5EBD8] transition-colors flex items-start gap-3 group"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-[#E5EBD8] text-[#30483B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       <FileSpreadsheet className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="font-bold text-xs text-slate-900 flex items-center gap-1.5">
+                      <div className="font-bold text-xs text-[#303832] flex items-center gap-1.5">
                         <span>CSV Spreadsheet (.csv)</span>
-                        <span className="text-[10px] px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded font-medium">Recommended</span>
+                        <span className="text-[10px] px-1.5 py-0.2 bg-[#E5EBD8] text-[#30483B] rounded font-medium">Recommended</span>
                       </div>
-                      <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
+                      <div className="text-[11px] text-[#777E79] leading-tight mt-0.5">
                         Open in Excel, Google Sheets, or Numbers. Includes summary metrics and tabular history.
                       </div>
                     </div>
@@ -377,16 +377,16 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
                     type="button"
                     id="btn-export-json"
                     onClick={handleDownloadJson}
-                    className="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200/80 transition-colors flex items-start gap-3 group"
+                    className="w-full text-left p-2.5 rounded-xl hover:bg-[#F0F0E7] border border-transparent hover:border-[#E5EBD8] transition-colors flex items-start gap-3 group"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-[#F0F0E7] text-[#526B50] border border-[#E5EBD8] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       <FileJson className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="font-bold text-xs text-slate-900">
+                      <div className="font-bold text-xs text-[#303832]">
                         JSON Data File (.json)
                       </div>
-                      <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
+                      <div className="text-[11px] text-[#777E79] leading-tight mt-0.5">
                         Structured machine-readable data with full analytics and raw scan attributes.
                       </div>
                     </div>
@@ -400,23 +400,23 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
                       setIsExportMenuOpen(false);
                       setIsCertificateModalOpen(true);
                     }}
-                    className="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-200/80 transition-colors flex items-start gap-3 group"
+                    className="w-full text-left p-2.5 rounded-xl hover:bg-[#F0F0E7] border border-transparent hover:border-[#E5EBD8] transition-colors flex items-start gap-3 group"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-[#30483B] text-[#E5EBD8] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       <Printer className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="font-bold text-xs text-slate-900">
+                      <div className="font-bold text-xs text-[#303832]">
                         Official Certificate (Print / PDF)
                       </div>
-                      <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
+                      <div className="text-[11px] text-[#777E79] leading-tight mt-0.5">
                         Customized milestone certificate with official verified stamp.
                       </div>
                     </div>
                   </button>
 
-                  <div className="px-3 pt-1 text-[10px] text-slate-400 border-t border-slate-100 flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                  <div className="px-3 pt-1 text-[10px] text-[#777E79] border-t border-[#E5EBD8] flex items-center gap-1">
+                    <ShieldCheck className="w-3 h-3 text-[#526B50]" />
                     <span>Private & client-side generated. No personal data shared.</span>
                   </div>
                 </motion.div>
@@ -425,12 +425,12 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
           </div>
 
           {/* Gamified Eco Streak Banner */}
-          <div className="flex items-center gap-3 bg-gradient-to-r from-amber-500 to-amber-600 text-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-md shadow-amber-600/20 shrink-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/20 flex items-center justify-center">
-              <Flame className="w-5 h-5 sm:w-6 sm:h-6 text-white fill-white animate-bounce" />
+          <div className="flex items-center gap-3 bg-[#30483B] text-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-md shadow-[#30483B]/15 border border-[#526B50] shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#526B50] flex items-center justify-center">
+              <Flame className="w-5 h-5 sm:w-6 sm:h-6 text-[#E5EBD8] fill-[#91A779] animate-bounce" />
             </div>
             <div>
-              <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-100">
+              <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#91A779]">
                 Active Streak
               </div>
               <div className="text-base sm:text-lg font-black font-['Space_Grotesk',sans-serif]">
@@ -447,16 +447,16 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-2"
+          className="p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs space-y-2"
         >
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center justify-between text-[#777E79] text-xs font-bold uppercase tracking-wider">
             <span>Items Sorted</span>
-            <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700">♻️</span>
+            <span className="p-1.5 rounded-lg bg-[#E5EBD8] text-[#30483B]">♻️</span>
           </div>
-          <div className="text-3xl font-black text-slate-900 font-['Space_Grotesk',sans-serif]">
+          <div className="text-3xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
             {metrics.correctlySorted || metrics.itemsScanned}
           </div>
-          <div className="text-xs text-emerald-600 font-medium flex items-center gap-1">
+          <div className="text-xs text-[#526B50] font-medium flex items-center gap-1">
             <span>↑ Verified sustainable disposal</span>
           </div>
         </motion.div>
@@ -466,17 +466,17 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05 }}
-          className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-2"
+          className="p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs space-y-2"
         >
-          <div className="flex items-center justify-between text-teal-800 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center justify-between text-[#30483B] text-xs font-bold uppercase tracking-wider">
             <span>CO₂ Saved (kg)</span>
-            <Leaf className="w-4 h-4 text-teal-600" />
+            <Leaf className="w-4 h-4 text-[#526B50]" />
           </div>
-          <div className="text-3xl font-black text-slate-900 font-['Space_Grotesk',sans-serif]">
+          <div className="text-3xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
             {metrics.totalCarbonSavedKg.toFixed(1)}{' '}
-            <span className="text-base font-normal text-slate-400">kg CO₂e</span>
+            <span className="text-base font-normal text-[#777E79]">kg CO₂e</span>
           </div>
-          <div className="text-xs text-teal-600 font-medium">
+          <div className="text-xs text-[#526B50] font-medium">
             Avoided landfill emissions
           </div>
         </motion.div>
@@ -486,18 +486,18 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-2"
+          className="p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs space-y-2"
         >
-          <div className="flex items-center justify-between text-slate-500 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center justify-between text-[#777E79] text-xs font-bold uppercase tracking-wider">
             <span>Accuracy Rate</span>
-            <span className="p-1.5 rounded-lg bg-blue-50 text-blue-700">🎯</span>
+            <span className="p-1.5 rounded-lg bg-[#F0F0E7] text-[#30483B] border border-[#E5EBD8]">🎯</span>
           </div>
-          <div className="text-3xl font-black text-slate-900 font-['Space_Grotesk',sans-serif]">
+          <div className="text-3xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
             {metrics.itemsScanned > 0
               ? `${Math.min(98, Math.round((metrics.correctlySorted / Math.max(1, metrics.itemsScanned)) * 100))}%`
               : '96%'}
           </div>
-          <div className="text-xs text-blue-600 font-medium">
+          <div className="text-xs text-[#526B50] font-medium">
             Stream segregation precision
           </div>
         </motion.div>
@@ -507,16 +507,16 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="p-5 rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-950 text-white shadow-md space-y-2"
+          className="p-5 rounded-2xl bg-gradient-to-br from-[#30483B] to-[#303832] text-white shadow-md space-y-2 border border-[#526B50]/60"
         >
-          <div className="flex items-center justify-between text-amber-300 text-xs font-bold uppercase tracking-wider">
+          <div className="flex items-center justify-between text-[#91A779] text-xs font-bold uppercase tracking-wider">
             <span>Current Streak</span>
-            <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
+            <Flame className="w-4 h-4 text-[#E5EBD8] fill-[#91A779]" />
           </div>
           <div className="text-3xl font-black text-white font-['Space_Grotesk',sans-serif]">
-            {metrics.streakDays} <span className="text-base font-normal text-emerald-300">Days</span>
+            {metrics.streakDays} <span className="text-base font-normal text-[#91A779]">Days</span>
           </div>
-          <div className="text-[11px] text-emerald-200 font-normal">
+          <div className="text-[11px] text-[#E5EBD8] font-normal">
             Active daily sorting habit
           </div>
         </motion.div>
@@ -528,10 +528,10 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
         <div className="lg:col-span-7 premium-card p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-base text-slate-900">Weekly Waste Activity</h3>
-              <p className="text-xs text-slate-500">Scans vs Verified Sorted Items</p>
+              <h3 className="font-bold text-base text-[#303832]">Weekly Waste Activity</h3>
+              <p className="text-xs text-[#777E79]">Scans vs Verified Sorted Items</p>
             </div>
-            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/50">
               Last 7 Days
             </span>
           </div>
@@ -541,15 +541,15 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
               <AreaChart data={metrics.weeklyActivity}>
                 <defs>
                   <linearGradient id="colorScans" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10B981" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="#526B50" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#526B50" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" stroke="#94A3B8" fontSize={12} tickLine={false} />
-                <YAxis stroke="#94A3B8" fontSize={12} tickLine={false} axisLine={false} />
+                <XAxis dataKey="day" stroke="#777E79" fontSize={12} tickLine={false} />
+                <YAxis stroke="#777E79" fontSize={12} tickLine={false} axisLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0F172A',
+                    backgroundColor: '#303832',
                     borderRadius: '12px',
                     color: '#fff',
                     fontSize: '12px',
@@ -559,7 +559,7 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
                 <Area
                   type="monotone"
                   dataKey="scans"
-                  stroke="#10B981"
+                  stroke="#30483B"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorScans)"
@@ -568,7 +568,7 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
                 <Area
                   type="monotone"
                   dataKey="sorted"
-                  stroke="#3B82F6"
+                  stroke="#91A779"
                   strokeWidth={2}
                   strokeDasharray="4 4"
                   fill="none"
@@ -583,8 +583,8 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
         <div className="lg:col-span-5 premium-card p-6 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-base text-slate-900">Waste Stream Breakdown</h3>
-              <p className="text-xs text-slate-500">Distribution by classified material</p>
+              <h3 className="font-bold text-base text-[#303832]">Waste Stream Breakdown</h3>
+              <p className="text-xs text-[#777E79]">Distribution by classified material</p>
             </div>
           </div>
 
@@ -606,7 +606,7 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0F172A',
+                    backgroundColor: '#303832',
                     borderRadius: '12px',
                     color: '#fff',
                     fontSize: '12px',
@@ -618,17 +618,17 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
           </div>
 
           {/* Custom scannable stats list matching prompt specifications */}
-          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs">
+          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#E5EBD8] text-xs">
             {pieData.map((item) => (
               <div
                 key={item.name}
-                className="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100"
+                className="flex items-center justify-between p-2 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8]"
               >
-                <span className="flex items-center gap-1.5 font-medium text-slate-700">
+                <span className="flex items-center gap-1.5 font-medium text-[#303832]">
                   <span>{item.icon}</span>
                   <span>{item.name}</span>
                 </span>
-                <span className="font-bold font-mono text-slate-900">{item.value}</span>
+                <span className="font-bold font-mono text-[#30483B]">{item.value}</span>
               </div>
             ))}
           </div>
@@ -660,11 +660,11 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
       <div className="premium-card p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <h3 className="font-bold text-lg text-slate-900 flex items-center gap-2">
-              <Award className="w-5 h-5 text-emerald-600" />
+            <h3 className="font-bold text-lg text-[#303832] flex items-center gap-2">
+              <Award className="w-5 h-5 text-[#526B50]" />
               <span>Eco Achievements & Badges</span>
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#777E79]">
               Earn rewards and level up your circular sustainability rank.
             </p>
           </div>
@@ -673,12 +673,12 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
               type="button"
               id="btn-share-achievement-badges"
               onClick={() => setIsShareModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl border border-emerald-200 transition-all active:scale-95"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#30483B] hover:bg-[#91A779]/35 bg-[#E5EBD8] px-3 py-1.5 rounded-xl border border-[#91A779]/50 transition-all active:scale-95"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>Share Achievement Card</span>
             </button>
-            <div className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
+            <div className="text-xs font-bold text-[#30483B] bg-[#F0F0E7] px-3 py-1.5 rounded-full border border-[#E5EBD8]">
               {metrics.ecoPoints} Eco Points
             </div>
           </div>
@@ -690,34 +690,34 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
               key={badge.id}
               className={`p-4 rounded-2xl border transition-all ${
                 badge.unlocked
-                  ? 'bg-emerald-50/40 border-emerald-200 text-slate-900 shadow-xs'
-                  : 'bg-slate-50/80 border-slate-200 text-slate-400 opacity-60'
+                  ? 'bg-[#E5EBD8]/55 border-[#91A779]/60 text-[#303832] shadow-xs'
+                  : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#777E79] opacity-75'
               }`}
             >
               <div className="flex items-center justify-between mb-3">
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    badge.unlocked ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-200 text-slate-400'
+                    badge.unlocked ? 'bg-[#30483B] text-white shadow-xs' : 'bg-[#E5EBD8] text-[#777E79]'
                   }`}
                 >
                   <Award className="w-5 h-5" />
                 </div>
                 {badge.unlocked ? (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#30483B] text-[#E5EBD8]">
                     Unlocked
                   </span>
                 ) : (
-                  <span className="text-[10px] font-medium text-slate-400">Locked</span>
+                  <span className="text-[10px] font-medium text-[#777E79]">Locked</span>
                 )}
               </div>
 
-              <h4 className="font-bold text-sm text-slate-900 mb-1">{badge.title}</h4>
-              <p className="text-xs text-slate-600 leading-relaxed mb-3">{badge.description}</p>
+              <h4 className="font-bold text-sm text-[#303832] mb-1">{badge.title}</h4>
+              <p className="text-xs text-[#777E79] leading-relaxed mb-3">{badge.description}</p>
 
               {/* Progress bar */}
-              <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+              <div className="w-full bg-[#E5EBD8] rounded-full h-1.5 overflow-hidden">
                 <div
-                  className="bg-emerald-600 h-full rounded-full"
+                  className="bg-[#526B50] h-full rounded-full"
                   style={{ width: `${Math.min(100, (badge.progress / badge.maxProgress) * 100)}%` }}
                 />
               </div>
@@ -727,18 +727,18 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
       </div>
 
       {/* RECENT SCANS LOG & GALLERY SHORTCUT */}
-      <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
+      <div className="bg-white rounded-3xl p-6 border border-[#E5EBD8] shadow-xs space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-slate-600" />
-            <h3 className="font-bold text-base text-slate-900">Recent Scans & History</h3>
+            <Clock className="w-5 h-5 text-[#526B50]" />
+            <h3 className="font-bold text-base text-[#303832]">Recent Scans & History</h3>
           </div>
           {onNavigateTab && (
             <button
               type="button"
               id="btn-goto-history-gallery"
               onClick={() => onNavigateTab('history')}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl border border-emerald-200/80 transition-all active:scale-95"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#30483B] hover:bg-[#91A779]/35 bg-[#E5EBD8] px-3 py-1.5 rounded-xl border border-[#91A779]/50 transition-all active:scale-95"
             >
               <Layers className="w-3.5 h-3.5" />
               <span>Open Visual History Gallery ({recentScans.length} items)</span>
@@ -747,15 +747,15 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
           )}
         </div>
 
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#E5EBD8]">
           {(recentScans.length > 0 ? recentScans.slice(0, 5) : []).map((item) => (
             <div
               key={item.id}
               onClick={() => onSelectScan && onSelectScan(item)}
-              className="py-3 flex items-center justify-between gap-3 group cursor-pointer hover:bg-slate-50/80 px-2 rounded-xl transition-colors"
+              className="py-3 flex items-center justify-between gap-3 group cursor-pointer hover:bg-[#F0F0E7]/70 px-2 rounded-xl transition-colors"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-11 h-11 rounded-xl bg-slate-100 overflow-hidden border border-slate-200/80 shrink-0 flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-[#F0F0E7] overflow-hidden border border-[#E5EBD8] shrink-0 flex items-center justify-center">
                   {item.imageUrl ? (
                     <img
                       src={item.imageUrl}
@@ -770,15 +770,15 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="font-bold text-sm text-slate-900 truncate group-hover:text-emerald-700 transition-colors">
+                  <div className="font-bold text-sm text-[#303832] truncate group-hover:text-[#30483B] transition-colors">
                     {item.detectedItem}
                   </div>
-                  <div className="text-xs text-slate-500 truncate flex items-center gap-1.5">
+                  <div className="text-xs text-[#777E79] truncate flex items-center gap-1.5">
                     <span>{item.material}</span>
                     <span>•</span>
-                    <span className="font-semibold text-emerald-700">{item.categoryLabel || item.category}</span>
+                    <span className="font-semibold text-[#526B50]">{item.categoryLabel || item.category}</span>
                     {item.recyclingCode && (
-                      <span className="px-1 py-0.2 bg-slate-100 rounded text-[10px] font-mono text-slate-600">
+                      <span className="px-1 py-0.2 bg-[#F0F0E7] rounded text-[10px] font-mono text-[#303832] border border-[#E5EBD8]">
                         {item.recyclingCode}
                       </span>
                     )}
@@ -787,10 +787,10 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
               </div>
 
               <div className="text-right shrink-0">
-                <div className="text-xs font-bold text-emerald-700 font-mono">
+                <div className="text-xs font-bold text-[#30483B] font-mono">
                   +{item.carbonSavedKg || 0.1} kg CO₂
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-[10px] text-[#777E79]">
                   {item.confidence}% Match
                 </div>
               </div>
@@ -798,16 +798,16 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
           ))}
 
           {recentScans.length === 0 && (
-            <div className="py-6 text-center text-xs text-slate-500">
+            <div className="py-6 text-center text-xs text-[#777E79]">
               No scans recorded yet. Use the camera or upload packaging to build your history!
             </div>
           )}
         </div>
 
         {/* Quick Export bar inside Recent Scans card */}
-        <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <div className="text-slate-500 flex items-center gap-1.5">
-            <Download className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="pt-3 border-t border-[#E5EBD8] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div className="text-[#777E79] flex items-center gap-1.5">
+            <Download className="w-3.5 h-3.5 text-[#526B50]" />
             <span>Export complete personal records:</span>
           </div>
           <div className="flex items-center gap-2">
@@ -815,18 +815,18 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
               type="button"
               id="btn-quick-export-csv"
               onClick={handleDownloadCsv}
-              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors flex items-center gap-1.5 active:scale-95"
+              className="px-3 py-1.5 rounded-lg bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] font-semibold transition-colors flex items-center gap-1.5 active:scale-95 border border-[#E5EBD8]"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#30483B]" />
               <span>Export CSV</span>
             </button>
             <button
               type="button"
               id="btn-quick-export-json"
               onClick={handleDownloadJson}
-              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition-colors flex items-center gap-1.5 active:scale-95"
+              className="px-3 py-1.5 rounded-lg bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] font-semibold transition-colors flex items-center gap-1.5 active:scale-95 border border-[#E5EBD8]"
             >
-              <FileJson className="w-3.5 h-3.5 text-blue-600" />
+              <FileJson className="w-3.5 h-3.5 text-[#526B50]" />
               <span>Export JSON</span>
             </button>
           </div>

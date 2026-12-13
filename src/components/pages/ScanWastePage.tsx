@@ -460,14 +460,14 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
       canvas.height = 300;
       const ctx = canvas.getContext('2d');
       if (ctx) {
-        ctx.fillStyle = '#ECFDF5';
+        ctx.fillStyle = '#E5EBD8';
         ctx.fillRect(0, 0, 400, 300);
-        ctx.fillStyle = '#065F46';
+        ctx.fillStyle = '#30483B';
         ctx.font = 'bold 22px Plus Jakarta Sans, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(sample.detectedItem, 200, 150);
         ctx.font = '14px Plus Jakarta Sans, sans-serif';
-        ctx.fillStyle = '#059669';
+        ctx.fillStyle = '#526B50';
         ctx.fillText(sample.categoryLabel, 200, 180);
       }
       const dataUrl = canvas.toDataURL('image/jpeg');
@@ -871,20 +871,20 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-8">
       {/* Header */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-          <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50">
+          <Sparkles className="w-3.5 h-3.5 text-[#526B50]" />
           <span>Multimodal EcoSort AI</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#17211D] tracking-[-0.04em]">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#303832] tracking-[-0.04em]">
           What are you throwing away?
         </h1>
-        <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+        <p className="text-[#777E79] text-sm sm:text-base max-w-xl mx-auto">
           Choose your input method below to get instant waste category, bin recommendation, recyclability, and certified disposal instructions.
         </p>
 
         {/* PRIMARY MULTIMODAL MODE SELECTOR: Upload Image | Enter Text | Upload Document */}
         <div className="pt-2 flex justify-center">
-          <div className="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 shadow-inner max-w-full overflow-x-auto">
+          <div className="inline-flex p-1.5 rounded-2xl bg-[#E5EBD8]/70 border border-[#91A779]/35 shadow-inner max-w-full overflow-x-auto">
             <button
               type="button"
               id="tab-upload-image"
@@ -895,11 +895,11 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
               }}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
                 inputMode === 'image'
-                  ? 'bg-white text-emerald-950 shadow-sm ring-1 ring-slate-200/80'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#30483B] shadow-sm ring-1 ring-[#91A779]/40'
+                  : 'text-[#777E79] hover:text-[#303832]'
               }`}
             >
-              <Camera className="w-4 h-4 text-emerald-600" />
+              <Camera className="w-4 h-4 text-[#526B50]" />
               <span>Upload Image</span>
             </button>
 
@@ -912,14 +912,14 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
               }}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
                 inputMode === 'text'
-                  ? 'bg-white text-emerald-950 shadow-sm ring-1 ring-slate-200/80'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#30483B] shadow-sm ring-1 ring-[#91A779]/40'
+                  : 'text-[#777E79] hover:text-[#303832]'
               }`}
             >
-              <Type className="w-4 h-4 text-emerald-600" />
+              <Type className="w-4 h-4 text-[#526B50]" />
               <span>Enter Text / Voice</span>
               {isRecordingVoice && (
-                <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-[#30483B] animate-pulse" />
               )}
             </button>
 
@@ -933,11 +933,11 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
               }}
               className={`flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
                 inputMode === 'document'
-                  ? 'bg-white text-emerald-950 shadow-sm ring-1 ring-slate-200/80'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#30483B] shadow-sm ring-1 ring-[#91A779]/40'
+                  : 'text-[#777E79] hover:text-[#303832]'
               }`}
             >
-              <FileText className="w-4 h-4 text-emerald-600" />
+              <FileText className="w-4 h-4 text-[#526B50]" />
               <span>Upload Document</span>
             </button>
           </div>
@@ -949,18 +949,18 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
         <motion.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm shadow-xs"
+          className="p-4 rounded-2xl bg-[#E5EBD8] border border-[#91A779] text-[#303832] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-sm shadow-xs"
         >
           <div className="flex items-start gap-3 flex-1">
-            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <AlertCircle className="w-5 h-5 text-[#30483B] shrink-0 mt-0.5" />
             <div className="space-y-2 flex-1">
-              <p className="font-medium text-amber-950 leading-snug">{errorMessage}</p>
+              <p className="font-medium text-[#303832] leading-snug">{errorMessage}</p>
               {cameraBlocked && inputMode === 'image' && (
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   <button
                     type="button"
                     onClick={() => cameraCaptureInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs transition-all active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-bold shadow-xs transition-all active:scale-95"
                   >
                     <Camera className="w-3.5 h-3.5" />
                     <span>Snap / Pick Photo</span>
@@ -968,9 +968,9 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100/70 text-amber-900 border border-amber-300 text-xs font-semibold transition-all active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#F0F0E7] text-[#303832] border border-[#91A779]/50 text-xs font-semibold transition-all active:scale-95"
                   >
-                    <Upload className="w-3.5 h-3.5 text-amber-700" />
+                    <Upload className="w-3.5 h-3.5 text-[#526B50]" />
                     <span>Upload Image File</span>
                   </button>
                 </div>
@@ -982,7 +982,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
               setErrorMessage(null);
               setCameraBlocked(false);
             }}
-            className="text-amber-600 hover:text-amber-800 self-start sm:self-center p-1 rounded-lg hover:bg-amber-100 transition-colors"
+            className="text-[#526B50] hover:text-[#303832] self-start sm:self-center p-1 rounded-lg hover:bg-white/60 transition-colors"
             title="Dismiss notice"
           >
             <X className="w-4 h-4" />
@@ -992,23 +992,23 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
 
       {/* Camera Stream Overlay Modal */}
       {cameraActive && (
-        <div className="fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4">
-          <div className="relative w-full max-w-lg bg-black rounded-3xl overflow-hidden border border-slate-700 shadow-2xl flex flex-col items-center">
+        <div className="fixed inset-0 z-50 bg-[#303832]/90 flex items-center justify-center p-4">
+          <div className="relative w-full max-w-lg bg-[#303832] rounded-3xl overflow-hidden border border-[#91A779]/35 shadow-2xl flex flex-col items-center">
             <div className="absolute top-4 inset-x-4 z-10 flex items-center justify-between text-white">
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#303832]/75 backdrop-blur-md">
                 Live Waste Camera
               </span>
               <div className="flex items-center gap-2">
                 <button
                   onClick={toggleCameraFacing}
-                  className="p-2 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md transition-colors"
+                  className="p-2 rounded-full bg-[#303832]/75 hover:bg-[#30483B] text-white backdrop-blur-md transition-colors"
                   title="Flip Camera"
                 >
                   <FlipHorizontal className="w-5 h-5" />
                 </button>
                 <button
                   onClick={stopCamera}
-                  className="p-2 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md transition-colors"
+                  className="p-2 rounded-full bg-[#303832]/75 hover:bg-[#30483B] text-white backdrop-blur-md transition-colors"
                   title="Close Camera"
                 >
                   <X className="w-5 h-5" />
@@ -1016,25 +1016,25 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
               </div>
             </div>
 
-            <div className="relative w-full aspect-4/3 bg-slate-900 flex items-center justify-center overflow-hidden">
+            <div className="relative w-full aspect-4/3 bg-[#303832] flex items-center justify-center overflow-hidden">
               <video
                 ref={videoRef}
                 autoPlay
                 playsInline
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-8 border-2 border-emerald-400/70 border-dashed rounded-2xl pointer-events-none flex items-center justify-center">
-                <div className="text-emerald-300 text-xs font-bold bg-black/60 px-3 py-1 rounded-full backdrop-blur-xs">
+              <div className="absolute inset-8 border-2 border-[#91A779]/80 border-dashed rounded-2xl pointer-events-none flex items-center justify-center">
+                <div className="text-[#E5EBD8] text-xs font-bold bg-[#303832]/75 px-3 py-1 rounded-full backdrop-blur-xs">
                   Center Item in Frame
                 </div>
               </div>
             </div>
 
-            <div className="p-6 bg-slate-900 w-full flex items-center justify-center">
+            <div className="p-6 bg-[#30483B] w-full flex items-center justify-center">
               <button
                 id="camera-shutter-btn"
                 onClick={capturePhoto}
-                className="w-16 h-16 rounded-full border-4 border-white bg-emerald-500 hover:bg-emerald-400 active:scale-90 transition-transform shadow-lg shadow-emerald-500/30 flex items-center justify-center"
+                className="w-16 h-16 rounded-full border-4 border-white bg-[#526B50] hover:bg-[#91A779] active:scale-90 transition-transform shadow-lg shadow-[#303832]/40 flex items-center justify-center"
               >
                 <div className="w-12 h-12 rounded-full bg-white/20" />
               </button>
@@ -1053,76 +1053,76 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
-              className="bg-white rounded-3xl p-6 sm:p-10 border border-emerald-200/80 shadow-xl shadow-emerald-950/5 text-center space-y-6"
+              className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E5EBD8] shadow-xl shadow-[#303832]/5 text-center space-y-6"
             >
               {/* Context Preview according to active modality */}
               {activeAnalysisMode === 'image' && selectedImage && (
-                <div className="relative max-w-xs sm:max-w-sm mx-auto aspect-4/3 rounded-2xl overflow-hidden border-2 border-emerald-500/80 shadow-md bg-slate-900">
+                <div className="relative max-w-xs sm:max-w-sm mx-auto aspect-4/3 rounded-2xl overflow-hidden border-2 border-[#526B50] shadow-md bg-[#303832]">
                   <img
                     src={selectedImage}
                     alt="Waste Item to Analyze"
                     className="w-full h-full object-cover"
                   />
                   <motion.div
-                    className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_15px_#10b981]"
+                    className="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-[#91A779] to-transparent shadow-[0_0_15px_#91A779]"
                     animate={{ top: ['0%', '100%', '0%'] }}
                     transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
                   />
-                  <div className="absolute inset-0 bg-emerald-500/10 pointer-events-none" />
-                  <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-bold text-emerald-300 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-emerald-400 animate-spin" />
+                  <div className="absolute inset-0 bg-[#30483B]/15 pointer-events-none" />
+                  <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-[#303832]/80 backdrop-blur-md text-[11px] font-bold text-[#E5EBD8] flex items-center gap-1">
+                    <Sparkles className="w-3 h-3 text-[#91A779] animate-spin" />
                     <span>Vision AI Active</span>
                   </div>
                 </div>
               )}
 
               {activeAnalysisMode === 'text' && (
-                <div className="max-w-md mx-auto p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-left space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-emerald-800">
+                <div className="max-w-md mx-auto p-4 rounded-2xl bg-[#E5EBD8]/70 border border-[#91A779]/50 text-left space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#30483B]">
                     <span className="flex items-center gap-1.5">
                       <Type className="w-3.5 h-3.5" />
                       Analyzing Text Description
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-200/70 text-emerald-900 text-[10px]">
+                    <span className="px-2 py-0.5 rounded-full bg-[#30483B] text-[#E5EBD8] text-[10px]">
                       NLP Classifier
                     </span>
                   </div>
-                  <p className="text-xs text-slate-800 font-medium italic line-clamp-3 bg-white p-3 rounded-xl border border-emerald-100">
+                  <p className="text-xs text-[#303832] font-medium italic line-clamp-3 bg-white p-3 rounded-xl border border-[#E5EBD8]">
                     "{textContent}"
                   </p>
                 </div>
               )}
 
               {activeAnalysisMode === 'document' && selectedDocFile && (
-                <div className="max-w-md mx-auto p-4 rounded-2xl bg-blue-50/60 border border-blue-200 text-left space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-blue-800">
+                <div className="max-w-md mx-auto p-4 rounded-2xl bg-[#E5EBD8]/70 border border-[#91A779]/50 text-left space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#30483B]">
                     <span className="flex items-center gap-1.5">
                       <FileText className="w-3.5 h-3.5" />
                       Parsing Document
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-blue-200/70 text-blue-900 text-[10px]">
+                    <span className="px-2 py-0.5 rounded-full bg-[#526B50] text-white text-[10px]">
                       PDF Extract
                     </span>
                   </div>
-                  <div className="p-3 bg-white rounded-xl border border-blue-100 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 font-bold text-xs">
+                  <div className="p-3 bg-white rounded-xl border border-[#E5EBD8] flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-lg bg-[#30483B] text-[#E5EBD8] flex items-center justify-center shrink-0 font-bold text-xs">
                       PDF
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-slate-900 truncate">{selectedDocFile.name}</p>
-                      <p className="text-[11px] text-slate-500">{Math.round(selectedDocFile.size / 1024)} KB • Spec Document</p>
+                      <p className="text-xs font-bold text-[#303832] truncate">{selectedDocFile.name}</p>
+                      <p className="text-[11px] text-[#777E79]">{Math.round(selectedDocFile.size / 1024)} KB • Spec Document</p>
                     </div>
                   </div>
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-['Space_Grotesk',sans-serif]">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#303832] font-['Space_Grotesk',sans-serif]">
                   {activeAnalysisMode === 'image' && 'Analyzing item in photo...'}
                   {activeAnalysisMode === 'text' && 'Understanding waste description...'}
                   {activeAnalysisMode === 'document' && 'Extracting waste specifications...'}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+                <p className="text-xs sm:text-sm text-[#777E79] max-w-md mx-auto">
                   {activeAnalysisMode === 'image' && 'Multimodal vision model inspecting shape, material texture, and stream classification'}
                   {activeAnalysisMode === 'text' && 'Semantic language model determining composition, packaging rules, and proper bin stream'}
                   {activeAnalysisMode === 'document' && 'Document understanding engine reviewing safety data sheets and recycling standards'}
@@ -1130,9 +1130,9 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
               </div>
 
               {/* Progress Bar */}
-              <div className="w-full max-w-md mx-auto bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div className="w-full max-w-md mx-auto bg-[#E5EBD8] rounded-full h-2 overflow-hidden">
                 <motion.div
-                  className="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full"
+                  className="bg-gradient-to-r from-[#30483B] to-[#91A779] h-full rounded-full"
                   initial={{ width: '10%' }}
                   animate={{ width: `${((analysisStep + 1) / steps.length) * 100}%` }}
                   transition={{ duration: 0.4 }}
@@ -1151,10 +1151,10 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                       animate={{ opacity: 1, x: 0 }}
                       className={`p-3 rounded-xl border flex items-center gap-3 transition-all ${
                         isDone
-                          ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
+                          ? 'bg-[#E5EBD8]/80 border-[#91A779]/60 text-[#30483B]'
                           : isCurrent
-                          ? 'bg-white border-emerald-400 text-slate-900 shadow-xs ring-2 ring-emerald-100'
-                          : 'bg-slate-50 border-slate-200/60 text-slate-400 opacity-60'
+                          ? 'bg-white border-[#526B50] text-[#303832] shadow-xs ring-2 ring-[#E5EBD8]'
+                          : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#777E79] opacity-60'
                       }`}
                     >
                       <span className="text-base">{step.icon}</span>
@@ -1162,11 +1162,11 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         {step.title}
                       </span>
                       {isDone ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#526B50] shrink-0" />
                       ) : isCurrent ? (
-                        <RefreshCw className="w-3.5 h-3.5 text-emerald-600 animate-spin shrink-0" />
+                        <RefreshCw className="w-3.5 h-3.5 text-[#526B50] animate-spin shrink-0" />
                       ) : (
-                        <div className="w-3.5 h-3.5 rounded-full border border-slate-300 shrink-0" />
+                        <div className="w-3.5 h-3.5 rounded-full border border-[#91A779]/50 shrink-0" />
                       )}
                     </motion.div>
                   );
@@ -1180,7 +1180,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                     setIsAnalyzing(false);
                     setSelectedImage(null);
                   }}
-                  className="text-xs text-slate-500 hover:text-slate-700 underline"
+                  className="text-xs text-[#777E79] hover:text-[#303832] underline"
                 >
                   Cancel analysis
                 </button>
@@ -1202,9 +1202,9 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                   ) : (
                     <>
                       {/* Banner Prompting QR Scanner for Packaged Goods */}
-                      <div className="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-                        <div className="flex items-center gap-2.5 text-emerald-950">
-                          <QrCode className="w-4 h-4 text-emerald-700 shrink-0" />
+                      <div className="p-3.5 rounded-2xl bg-[#E5EBD8]/75 border border-[#91A779]/45 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                        <div className="flex items-center gap-2.5 text-[#303832]">
+                          <QrCode className="w-4 h-4 text-[#30483B] shrink-0" />
                           <span>
                             Have a product packaging barcode or QR code? Use the <strong>Product Label QR Scanner</strong> for certified manufacturer instructions.
                           </span>
@@ -1213,7 +1213,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           type="button"
                           id="btn-switch-to-qr-banner"
                           onClick={() => setScanMethod('qr')}
-                          className="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shrink-0 transition-all shadow-xs active:scale-95"
+                          className="px-3.5 py-1.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs shrink-0 transition-all shadow-xs active:scale-95"
                         >
                           Switch to QR Scanner
                         </button>
@@ -1226,8 +1226,8 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         onDrop={handleDrop}
                         className={`rounded-3xl border-2 border-dashed p-8 sm:p-14 text-center transition-all bg-white shadow-sm ${
                           isDragging
-                            ? 'border-emerald-500 bg-emerald-50/40 ring-4 ring-emerald-100 scale-[1.01]'
-                            : 'border-slate-300/80 hover:border-emerald-400 hover:bg-emerald-50/10'
+                            ? 'border-[#30483B] bg-[#E5EBD8]/50 ring-4 ring-[#E5EBD8] scale-[1.01]'
+                            : 'border-[#91A779]/60 hover:border-[#526B50] hover:bg-[#F0F0E7]/40'
                         }`}
                       >
                         <input
@@ -1249,15 +1249,15 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         />
 
                         <div className="max-w-md mx-auto space-y-6">
-                          <div className="w-20 h-20 mx-auto rounded-3xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 flex items-center justify-center shadow-xs">
+                          <div className="w-20 h-20 mx-auto rounded-3xl bg-[#E5EBD8] border border-[#91A779]/50 text-[#30483B] flex items-center justify-center shadow-xs">
                             <Camera className="w-10 h-10" />
                           </div>
 
                           <div className="space-y-1.5">
-                            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-['Space_Grotesk',sans-serif]">
+                            <h3 className="text-xl sm:text-2xl font-bold text-[#303832] font-['Space_Grotesk',sans-serif]">
                               Drop your waste image here
                             </h3>
-                            <p className="text-slate-500 text-sm">
+                            <p className="text-[#777E79] text-sm">
                               Drag & drop a waste photo, snap with your camera, or select a file
                             </p>
                           </div>
@@ -1270,7 +1270,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                               value={userHint}
                               onChange={(e) => setUserHint(e.target.value)}
                               placeholder="Optional item hint (e.g. wood plank, battery, sauce bottle)"
-                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-hidden text-slate-800 placeholder-slate-400 text-center transition-all shadow-2xs"
+                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#E5EBD8] bg-[#F0F0E7] focus:bg-white focus:border-[#526B50] focus:outline-hidden text-[#303832] placeholder-[#777E79] text-center transition-all shadow-2xs"
                             />
                           </div>
 
@@ -1279,41 +1279,41 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                             <button
                               id="btn-take-photo"
                               onClick={startCamera}
-                              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md shadow-emerald-700/20 transition-all flex items-center justify-center gap-2 active:scale-95"
+                              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-sm shadow-md shadow-[#30483B]/20 transition-all flex items-center justify-center gap-2 active:scale-95"
                             >
                               <Camera className="w-4 h-4" />
                               <span>Take a Photo</span>
                             </button>
 
-                            <span className="text-xs text-slate-400 font-medium">or</span>
+                            <span className="text-xs text-[#777E79] font-medium">or</span>
 
                             <button
                               id="btn-upload-image"
                               onClick={() => fileInputRef.current?.click()}
-                              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-semibold text-sm border border-slate-200 transition-all flex items-center justify-center gap-2 active:scale-95"
+                              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] font-semibold text-sm border border-[#E5EBD8] transition-all flex items-center justify-center gap-2 active:scale-95"
                             >
-                              <Upload className="w-4 h-4 text-slate-600" />
+                              <Upload className="w-4 h-4 text-[#526B50]" />
                               <span>Upload Image</span>
                             </button>
                           </div>
 
-                          <div className="text-xs text-slate-400 font-medium flex items-center justify-center gap-2">
+                          <div className="text-xs text-[#777E79] font-medium flex items-center justify-center gap-2">
                             <span>Supported formats:</span>
-                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px]">JPG</span>
-                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px]">PNG</span>
-                            <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px]">WEBP</span>
+                            <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">JPG</span>
+                            <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">PNG</span>
+                            <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">WEBP</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Quick Test Samples */}
-                      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+                      <div className="bg-white rounded-2xl border border-[#E5EBD8] p-5 shadow-xs space-y-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                          <span className="text-xs font-bold uppercase tracking-wider text-[#777E79] flex items-center gap-1.5">
+                            <Sparkles className="w-3.5 h-3.5 text-[#526B50]" />
                             Try Common Sample Items
                           </span>
-                          <span className="text-xs text-slate-400">Click for instant analysis</span>
+                          <span className="text-xs text-[#777E79]">Click for instant analysis</span>
                         </div>
 
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
@@ -1328,15 +1328,15 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                             <button
                               key={item.id}
                               onClick={() => handleSampleClick(item.id)}
-                              className="p-2.5 rounded-xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 text-left transition-all group"
+                              className="p-2.5 rounded-xl border border-[#E5EBD8] hover:border-[#91A779] hover:bg-[#E5EBD8]/50 text-left transition-all group"
                             >
                               <div className="text-xl mb-1 group-hover:scale-110 transition-transform">
                                 {item.icon}
                               </div>
-                              <div className="font-bold text-xs text-slate-800 group-hover:text-emerald-800">
+                              <div className="font-bold text-xs text-[#303832] group-hover:text-[#30483B]">
                                 {item.name}
                               </div>
-                              <div className="text-[10px] text-slate-400">{item.label}</div>
+                              <div className="text-[10px] text-[#777E79]">{item.label}</div>
                             </button>
                           ))}
                         </div>
@@ -1350,17 +1350,17 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                   MODE 2: ENTER TEXT / VOICE DICTATION
                  ───────────────────────────────────────────────────────────── */}
               {inputMode === 'text' && (
-                <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div className="bg-white rounded-3xl border border-[#E5EBD8] p-6 sm:p-10 shadow-sm space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 rounded-2xl bg-[#E5EBD8] text-[#30483B] flex items-center justify-center shrink-0">
                         <Type className="w-6 h-6" />
                       </div>
                       <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-['Space_Grotesk',sans-serif]">
+                        <h2 className="text-lg sm:text-xl font-bold text-[#303832] font-['Space_Grotesk',sans-serif]">
                           Describe Your Waste Item
                         </h2>
-                        <p className="text-xs sm:text-sm text-slate-500">
+                        <p className="text-xs sm:text-sm text-[#777E79]">
                           Type or speak into your microphone to describe what you are throwing away
                         </p>
                       </div>
@@ -1374,17 +1374,17 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           id="btn-start-voice-recording"
                           onClick={startVoiceRecording}
                           disabled={isTranscribingVoice}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200/90 text-xs font-bold shadow-2xs transition-all active:scale-95 disabled:opacity-50"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#E5EBD8] hover:bg-[#91A779]/40 text-[#30483B] border border-[#91A779]/50 text-xs font-bold shadow-2xs transition-all active:scale-95 disabled:opacity-50"
                           title="Record description using microphone"
                         >
                           {isTranscribingVoice ? (
                             <>
-                              <Loader2 className="w-4 h-4 animate-spin text-emerald-700" />
+                              <Loader2 className="w-4 h-4 animate-spin text-[#526B50]" />
                               <span>Transcribing Voice...</span>
                             </>
                           ) : (
                             <>
-                              <Mic className="w-4 h-4 text-emerald-700" />
+                              <Mic className="w-4 h-4 text-[#526B50]" />
                               <span>Record with Mic</span>
                             </>
                           )}
@@ -1394,7 +1394,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           type="button"
                           id="btn-stop-voice-recording"
                           onClick={() => stopVoiceRecording(true)}
-                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md shadow-rose-600/20 transition-all active:scale-95 animate-pulse"
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#303832] hover:bg-[#30483B] text-white text-xs font-bold shadow-md shadow-[#303832]/20 transition-all active:scale-95 animate-pulse"
                         >
                           <MicOff className="w-4 h-4" />
                           <span>Stop Recording ({formatSeconds(recordingSeconds)})</span>
@@ -1412,21 +1412,21 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         exit={{ opacity: 0, height: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-50/90 via-teal-50/70 to-emerald-50/90 border border-emerald-200 shadow-inner space-y-3">
+                        <div className="p-4 rounded-2xl bg-[#E5EBD8]/75 border border-[#91A779]/60 shadow-inner space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="flex items-center gap-3">
                               <span className="relative flex h-3.5 w-3.5">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-rose-500"></span>
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#526B50] opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#30483B]"></span>
                               </span>
-                              <span className="text-xs font-bold uppercase tracking-wider text-rose-700">
+                              <span className="text-xs font-bold uppercase tracking-wider text-[#30483B]">
                                 Microphone Active • {formatSeconds(recordingSeconds)}
                               </span>
                             </div>
 
                             {/* Sound Wave Frequency Visualizer */}
-                            <div className="flex items-center gap-1 h-5 px-3 py-1 bg-white/80 rounded-full border border-emerald-200/60 shadow-2xs">
-                              <Radio className="w-3 h-3 text-emerald-600 mr-1 animate-pulse" />
+                            <div className="flex items-center gap-1 h-5 px-3 py-1 bg-white/90 rounded-full border border-[#91A779]/40 shadow-2xs">
+                              <Radio className="w-3 h-3 text-[#526B50] mr-1 animate-pulse" />
                               {[35, 70, 100, 55, 85, 45, 75].map((baseHeight, idx) => {
                                 const dynamicHeight = Math.max(
                                   18,
@@ -1435,7 +1435,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                                 return (
                                   <span
                                     key={idx}
-                                    className="w-1 bg-emerald-600 rounded-full transition-all duration-75"
+                                    className="w-1 bg-[#526B50] rounded-full transition-all duration-75"
                                     style={{ height: `${dynamicHeight}%` }}
                                   />
                                 );
@@ -1448,7 +1448,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                                 type="button"
                                 id="btn-voice-done"
                                 onClick={() => stopVoiceRecording(true)}
-                                className="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition-all active:scale-95"
+                                className="px-3 py-1.5 rounded-lg bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition-all active:scale-95"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Done</span>
@@ -1457,7 +1457,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                                 type="button"
                                 id="btn-voice-cancel"
                                 onClick={() => stopVoiceRecording(false)}
-                                className="px-2.5 py-1.5 rounded-lg bg-white/80 hover:bg-slate-100 text-slate-600 text-xs font-semibold flex items-center gap-1 border border-slate-200 transition-all"
+                                className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#F0F0E7] text-[#777E79] text-xs font-semibold flex items-center gap-1 border border-[#E5EBD8] transition-all"
                                 title="Cancel recording without saving"
                               >
                                 <X className="w-3.5 h-3.5" />
@@ -1467,13 +1467,13 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           </div>
 
                           {/* Live Speech Recognition Transcript Preview */}
-                          <div className="text-xs bg-white/95 p-3 rounded-xl border border-emerald-100/90 text-slate-700">
+                          <div className="text-xs bg-white p-3 rounded-xl border border-[#E5EBD8] text-[#303832]">
                             {interimVoiceText ? (
-                              <span className="text-emerald-950 font-medium">
-                                "{interimVoiceText}" <span className="animate-pulse text-emerald-600 font-bold">|</span>
+                              <span className="text-[#30483B] font-medium">
+                                "{interimVoiceText}" <span className="animate-pulse text-[#526B50] font-bold">|</span>
                               </span>
                             ) : (
-                              <span className="text-slate-500 italic">
+                              <span className="text-[#777E79] italic">
                                 🎙️ Listening... Speak naturally to describe the waste item, packaging, or material.
                               </span>
                             )}
@@ -1485,23 +1485,23 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
 
                   {/* Transcribing Spinner Banner */}
                   {isTranscribingVoice && (
-                    <div className="flex items-center gap-2.5 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-medium">
-                      <Loader2 className="w-4 h-4 animate-spin text-emerald-700 shrink-0" />
+                    <div className="flex items-center gap-2.5 p-3 bg-[#E5EBD8] border border-[#91A779]/50 text-[#30483B] rounded-xl text-xs font-medium">
+                      <Loader2 className="w-4 h-4 animate-spin text-[#526B50] shrink-0" />
                       <span>Transcribing recorded voice into description...</span>
                     </div>
                   )}
 
                   {/* Success Message Banner */}
                   {voiceSuccessMessage && (
-                    <div className="flex items-center justify-between p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-medium">
+                    <div className="flex items-center justify-between p-3 bg-[#E5EBD8] border border-[#91A779]/50 text-[#30483B] rounded-xl text-xs font-medium">
                       <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-[#526B50] shrink-0" />
                         <span>{voiceSuccessMessage}</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => setVoiceSuccessMessage(null)}
-                        className="text-emerald-600 hover:text-emerald-900 p-0.5"
+                        className="text-[#526B50] hover:text-[#303832] p-0.5"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -1510,18 +1510,18 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
 
                   {/* Mic Error Banner */}
                   {micPermissionError && (
-                    <div className="flex items-start justify-between p-3.5 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl text-xs">
+                    <div className="flex items-start justify-between p-3.5 bg-[#F0F0E7] border border-[#303832]/30 text-[#303832] rounded-2xl text-xs">
                       <div className="flex items-start gap-2.5">
-                        <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                        <AlertCircle className="w-4 h-4 text-[#30483B] shrink-0 mt-0.5" />
                         <div>
-                          <span className="font-semibold block text-rose-900">Microphone Notice</span>
-                          <span>{micPermissionError}</span>
+                          <span className="font-semibold block text-[#303832]">Microphone Notice</span>
+                          <span className="text-[#777E79]">{micPermissionError}</span>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => setMicPermissionError(null)}
-                        className="text-rose-500 hover:text-rose-800 p-1"
+                        className="text-[#777E79] hover:text-[#303832] p-1"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -1530,8 +1530,8 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
 
                   <form onSubmit={handleTextAnalysisSubmit} className="space-y-4">
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
-                        <label htmlFor="input-waste-text" className="font-semibold text-slate-700">
+                      <div className="flex items-center justify-between text-xs text-[#777E79] font-medium">
+                        <label htmlFor="input-waste-text" className="font-semibold text-[#303832]">
                           Item Description
                         </label>
                         <div className="flex items-center gap-3">
@@ -1539,7 +1539,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                             <button
                               type="button"
                               onClick={() => setTextContent('')}
-                              className="text-xs text-slate-400 hover:text-slate-600 transition-colors"
+                              className="text-xs text-[#777E79] hover:text-[#303832] transition-colors"
                             >
                               Clear
                             </button>
@@ -1556,7 +1556,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           value={textContent}
                           onChange={(e) => setTextContent(e.target.value)}
                           placeholder="e.g., A cracked ceramic coffee mug with blue glaze, an empty cardboard milk carton with a plastic screw cap, or speak using the microphone..."
-                          className="w-full text-sm p-4 pr-12 rounded-2xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-emerald-500 focus:outline-hidden text-slate-800 placeholder-slate-400 transition-all shadow-2xs leading-relaxed"
+                          className="w-full text-sm p-4 pr-12 rounded-2xl border border-[#E5EBD8] bg-[#F0F0E7]/60 focus:bg-white focus:border-[#526B50] focus:outline-hidden text-[#303832] placeholder-[#777E79] transition-all shadow-2xs leading-relaxed"
                         />
                         <button
                           type="button"
@@ -1572,8 +1572,8 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           title={isRecordingVoice ? 'Stop voice recording' : 'Click to speak with microphone'}
                           className={`absolute right-3 bottom-3 p-2 rounded-xl border transition-all ${
                             isRecordingVoice
-                              ? 'bg-rose-500 text-white border-rose-600 animate-pulse shadow-md'
-                              : 'bg-white text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 border-slate-200 shadow-2xs'
+                              ? 'bg-[#303832] text-white border-[#303832] animate-pulse shadow-md'
+                              : 'bg-white text-[#777E79] hover:text-[#30483B] hover:bg-[#E5EBD8] border-[#E5EBD8] shadow-2xs'
                           }`}
                         >
                           {isRecordingVoice ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -1583,7 +1583,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
 
                     {/* Preset Prompt Suggestions */}
                     <div className="space-y-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#777E79] block">
                         Or click an example description to test:
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -1592,7 +1592,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                             key={idx}
                             type="button"
                             onClick={() => setTextContent(promptText)}
-                            className="text-xs px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200/80 hover:border-emerald-300 text-slate-700 transition-all text-left"
+                            className="text-xs px-3 py-1.5 rounded-xl bg-[#F0F0E7] hover:bg-[#E5EBD8] hover:text-[#30483B] border border-[#E5EBD8] hover:border-[#91A779] text-[#303832] transition-all text-left"
                           >
                             {promptText}
                           </button>
@@ -1602,15 +1602,15 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
 
                     {/* Submit Action */}
                     <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-                      <div className="text-xs text-slate-500 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <div className="text-xs text-[#777E79] flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#526B50] shrink-0" />
                         <span>EcoSort AI will classify the stream, recyclability, and assign the proper bin.</span>
                       </div>
                       <button
                         type="submit"
                         id="btn-analyze-text"
                         disabled={!textContent.trim() || isRecordingVoice || isTranscribingVoice}
-                        className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md shadow-emerald-700/20 transition-all flex items-center justify-center gap-2 active:scale-95"
+                        className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-[#30483B] hover:bg-[#526B50] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm shadow-md shadow-[#30483B]/20 transition-all flex items-center justify-center gap-2 active:scale-95"
                       >
                         <Send className="w-4 h-4" />
                         <span>Analyze Description</span>
@@ -1625,16 +1625,16 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                  ───────────────────────────────────────────────────────────── */}
               {inputMode === 'document' && (
                 <div className="space-y-6">
-                  <div className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm space-y-6">
-                    <div className="flex items-center gap-3 pb-2 border-b border-slate-100">
-                      <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+                  <div className="bg-white rounded-3xl border border-[#E5EBD8] p-6 sm:p-10 shadow-sm space-y-6">
+                    <div className="flex items-center gap-3 pb-2 border-b border-[#E5EBD8]">
+                      <div className="w-12 h-12 rounded-2xl bg-[#E5EBD8] text-[#30483B] flex items-center justify-center shrink-0">
                         <FileText className="w-6 h-6" />
                       </div>
                       <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-['Space_Grotesk',sans-serif]">
+                        <h2 className="text-lg sm:text-xl font-bold text-[#303832] font-['Space_Grotesk',sans-serif]">
                           Upload Waste Document or Spec Sheet
                         </h2>
-                        <p className="text-xs sm:text-sm text-slate-500">
+                        <p className="text-xs sm:text-sm text-[#777E79]">
                           Upload packaging spec sheets, Safety Data Sheets (SDS/MSDS), or recycling certificates (PDF, TXT, DOC)
                         </p>
                       </div>
@@ -1651,17 +1651,17 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
 
                     {/* Document Drop / Preview Zone */}
                     {selectedDocFile ? (
-                      <div className="p-6 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-4">
+                      <div className="p-6 rounded-2xl bg-[#E5EBD8]/70 border border-[#91A779]/60 space-y-4">
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-12 h-12 rounded-xl bg-blue-600 text-white font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
+                            <div className="w-12 h-12 rounded-xl bg-[#30483B] text-white font-black text-sm flex items-center justify-center shrink-0 shadow-sm">
                               PDF
                             </div>
                             <div className="min-w-0">
-                              <h4 className="text-sm font-bold text-blue-950 truncate">
+                              <h4 className="text-sm font-bold text-[#303832] truncate">
                                 {selectedDocFile.name}
                               </h4>
-                              <p className="text-xs text-blue-700">
+                              <p className="text-xs text-[#526B50]">
                                 {Math.round(selectedDocFile.size / 1024)} KB • Ready for extraction
                               </p>
                             </div>
@@ -1669,7 +1669,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           <button
                             type="button"
                             onClick={() => setSelectedDocFile(null)}
-                            className="p-1.5 rounded-lg text-blue-600 hover:text-blue-900 hover:bg-blue-100 transition-colors"
+                            className="p-1.5 rounded-lg text-[#526B50] hover:text-[#303832] hover:bg-white/70 transition-colors"
                             title="Remove document"
                           >
                             <X className="w-4 h-4" />
@@ -1677,7 +1677,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         </div>
 
                         {selectedDocFile.excerpt && (
-                          <div className="p-3 bg-white rounded-xl border border-blue-100 text-xs text-slate-700 font-mono line-clamp-3 leading-relaxed">
+                          <div className="p-3 bg-white rounded-xl border border-[#E5EBD8] text-xs text-[#303832] font-mono line-clamp-3 leading-relaxed">
                             {selectedDocFile.excerpt}
                           </div>
                         )}
@@ -1686,7 +1686,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           <button
                             type="button"
                             onClick={() => docFileInputRef.current?.click()}
-                            className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-blue-200 bg-white hover:bg-blue-50 text-blue-900 text-xs font-semibold"
+                            className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[#91A779]/50 bg-white hover:bg-[#F0F0E7] text-[#303832] text-xs font-semibold"
                           >
                             Choose Different File
                           </button>
@@ -1694,7 +1694,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                             type="button"
                             id="btn-analyze-document"
                             onClick={handleDocAnalysisSubmit}
-                            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-md shadow-blue-700/20 transition-all flex items-center justify-center gap-2 active:scale-95"
+                            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-bold shadow-md shadow-[#30483B]/20 transition-all flex items-center justify-center gap-2 active:scale-95"
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>Analyze Waste Document</span>
@@ -1714,26 +1714,26 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         }}
                         className={`rounded-3xl border-2 border-dashed p-8 sm:p-12 text-center cursor-pointer transition-all bg-white ${
                           docDragging
-                            ? 'border-blue-500 bg-blue-50/50 ring-4 ring-blue-100'
-                            : 'border-slate-300 hover:border-blue-400 hover:bg-blue-50/20'
+                            ? 'border-[#30483B] bg-[#E5EBD8]/50 ring-4 ring-[#E5EBD8]'
+                            : 'border-[#91A779]/60 hover:border-[#526B50] hover:bg-[#F0F0E7]/40'
                         }`}
                       >
                         <div className="max-w-sm mx-auto space-y-3">
-                          <div className="w-16 h-16 mx-auto rounded-2xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
+                          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#E5EBD8] border border-[#91A779]/50 text-[#30483B] flex items-center justify-center">
                             <FileUp className="w-8 h-8" />
                           </div>
                           <div>
-                            <p className="text-base font-bold text-slate-900">
+                            <p className="text-base font-bold text-[#303832]">
                               Drop your waste document or PDF here
                             </p>
-                            <p className="text-xs text-slate-500 mt-1">
+                            <p className="text-xs text-[#777E79] mt-1">
                               Supports PDF, TXT, DOC, or specification sheets up to 25MB
                             </p>
                           </div>
                           <button
                             type="button"
                             id="btn-browse-docs"
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs shadow-xs transition-all"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs shadow-xs transition-all"
                           >
                             <Upload className="w-3.5 h-3.5" />
                             <span>Browse Document File</span>
@@ -1744,13 +1744,13 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                   </div>
 
                   {/* Sample Documents for 1-Click Multimodal Testing */}
-                  <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs space-y-3">
+                  <div className="bg-white rounded-2xl border border-[#E5EBD8] p-5 shadow-xs space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                        <FileCode className="w-3.5 h-3.5 text-blue-600" />
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#777E79] flex items-center gap-1.5">
+                        <FileCode className="w-3.5 h-3.5 text-[#526B50]" />
                         Test with Sample Waste Documents
                       </span>
-                      <span className="text-xs text-slate-400">One-click instant document loading</span>
+                      <span className="text-xs text-[#777E79]">One-click instant document loading</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1758,21 +1758,21 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         <div
                           key={doc.id}
                           onClick={() => handleSampleDocClick(doc)}
-                          className="p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 cursor-pointer transition-all space-y-1.5 text-left group"
+                          className="p-3.5 rounded-xl border border-[#E5EBD8] hover:border-[#91A779] hover:bg-[#E5EBD8]/40 cursor-pointer transition-all space-y-1.5 text-left group"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">
+                            <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-[#E5EBD8] text-[#30483B]">
                               {doc.type}
                             </span>
-                            <span className="text-[11px] font-mono text-slate-400">{doc.sizeText}</span>
+                            <span className="text-[11px] font-mono text-[#777E79]">{doc.sizeText}</span>
                           </div>
-                          <h4 className="text-xs font-bold text-slate-900 group-hover:text-blue-900 leading-snug">
+                          <h4 className="text-xs font-bold text-[#303832] group-hover:text-[#30483B] leading-snug">
                             {doc.title}
                           </h4>
-                          <p className="text-[11px] text-slate-500 line-clamp-2">
+                          <p className="text-[11px] text-[#777E79] line-clamp-2">
                             {doc.description}
                           </p>
-                          <div className="pt-1 text-[11px] font-semibold text-blue-600 flex items-center gap-1">
+                          <div className="pt-1 text-[11px] font-semibold text-[#526B50] flex items-center gap-1">
                             <span>Load Document</span>
                             <span>→</span>
                           </div>
@@ -1788,27 +1788,27 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
       </div>
 
       {/* QUICK TIPS CARD */}
-      <div className="bg-emerald-50/60 rounded-2xl border border-emerald-200/80 p-5 space-y-3">
-        <div className="flex items-center gap-2 text-emerald-900 font-bold text-sm">
-          <Lightbulb className="w-4 h-4 text-emerald-700" />
+      <div className="bg-[#E5EBD8]/70 rounded-2xl border border-[#91A779]/45 p-5 space-y-3">
+        <div className="flex items-center gap-2 text-[#30483B] font-bold text-sm">
+          <Lightbulb className="w-4 h-4 text-[#526B50]" />
           <span>Multimodal AI Recognition Best Practices</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-slate-700">
-          <div className="flex items-start gap-2 bg-white/70 p-2.5 rounded-xl border border-emerald-100">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-[#303832]">
+          <div className="flex items-start gap-2 bg-white/85 p-2.5 rounded-xl border border-[#E5EBD8]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#526B50] mt-0.5 shrink-0" />
             <span>
               <strong>Photos:</strong> Capture clear lighting, showing labels, caps, and material resin symbols (#1 - #7).
             </span>
           </div>
-          <div className="flex items-start gap-2 bg-white/70 p-2.5 rounded-xl border border-emerald-100">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+          <div className="flex items-start gap-2 bg-white/85 p-2.5 rounded-xl border border-[#E5EBD8]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#526B50] mt-0.5 shrink-0" />
             <span>
               <strong>Text Descriptions:</strong> Mention contaminants (e.g. food grease, oil residue) and components.
             </span>
           </div>
-          <div className="flex items-start gap-2 bg-white/70 p-2.5 rounded-xl border border-emerald-100">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+          <div className="flex items-start gap-2 bg-white/85 p-2.5 rounded-xl border border-[#E5EBD8]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#526B50] mt-0.5 shrink-0" />
             <span>
               <strong>Documents & PDFs:</strong> Upload technical data sheets or SDS Section 13 for industrial compliance.
             </span>

@@ -126,25 +126,25 @@ export const DisposalCentersPage: React.FC = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="fixed top-20 right-4 z-50 bg-emerald-950 text-emerald-100 px-4 py-3 rounded-2xl shadow-xl border border-emerald-500/50 flex items-center gap-2.5 text-xs font-medium"
+            className="fixed top-20 right-4 z-50 bg-[#303832] text-[#F0F0E7] px-4 py-3 rounded-2xl shadow-xl border border-[#526B50] flex items-center gap-2.5 text-xs font-medium"
           >
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#91A779] shrink-0" />
             <span>{eventToast}</span>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 mb-1">
-            <MapPin className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50 mb-1">
+            <MapPin className="w-3.5 h-3.5 text-[#526B50]" />
             <span>Drop-off & Circular Events Directory</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#17211D] tracking-[-0.035em]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] tracking-[-0.035em]">
             Where Can I Dispose This?
           </h1>
-          <p className="text-slate-500 text-sm">
+          <p className="text-[#777E79] text-sm">
             Locate authorized municipal drop-offs, certified e-waste depots, and community recycling drives.
           </p>
         </div>
@@ -155,16 +155,16 @@ export const DisposalCentersPage: React.FC = () => {
             type="button"
             id="location-selector-btn"
             onClick={() => setLocSelectorOpen(!locSelectorOpen)}
-            className="flex items-center gap-2 text-xs text-slate-700 bg-white hover:bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 shadow-xs transition-all group"
+            className="flex items-center gap-2 text-xs text-[#303832] bg-white hover:bg-[#F0F0E7] px-3.5 py-2.5 rounded-2xl border border-[#E5EBD8] shadow-xs transition-all group"
           >
-            <Navigation className="w-4 h-4 text-emerald-600 animate-pulse shrink-0" />
+            <Navigation className="w-4 h-4 text-[#526B50] animate-pulse shrink-0" />
             <div className="text-left">
-              <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+              <div className="text-[10px] text-[#777E79] font-semibold uppercase tracking-wider">
                 Simulated Location
               </div>
-              <div className="font-bold text-slate-800 flex items-center gap-1">
+              <div className="font-bold text-[#303832] flex items-center gap-1">
                 <span>{currentLocation.name}</span>
-                <ChevronDown className="w-3 h-3 text-slate-400 group-hover:text-slate-600 transition-transform" />
+                <ChevronDown className="w-3 h-3 text-[#777E79] group-hover:text-[#303832] transition-transform" />
               </div>
             </div>
           </button>
@@ -176,9 +176,9 @@ export const DisposalCentersPage: React.FC = () => {
                 initial={{ opacity: 0, y: 8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                className="absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-40 space-y-1"
+                className="absolute right-0 top-full mt-2 w-72 bg-white rounded-2xl shadow-xl border border-[#E5EBD8] p-2 z-40 space-y-1"
               >
-                <div className="px-3 py-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <div className="px-3 py-1.5 text-[11px] font-bold text-[#777E79] uppercase tracking-wider">
                   Simulate Location
                 </div>
                 {SIMULATED_LOCATIONS.map((loc) => {
@@ -196,16 +196,16 @@ export const DisposalCentersPage: React.FC = () => {
                       }}
                       className={`w-full text-left p-2.5 rounded-xl text-xs transition-all flex items-center justify-between ${
                         isSelected
-                          ? 'bg-emerald-50 text-emerald-900 font-bold border border-emerald-200'
-                          : 'text-slate-600 hover:bg-slate-50'
+                          ? 'bg-[#E5EBD8] text-[#30483B] font-bold border border-[#91A779]/50'
+                          : 'text-[#777E79] hover:bg-[#F0F0E7]'
                       }`}
                     >
                       <div>
-                        <div className="font-bold text-slate-900">{loc.name}</div>
-                        <div className="text-[10px] text-slate-500">{loc.neighborhood}</div>
+                        <div className="font-bold text-[#303832]">{loc.name}</div>
+                        <div className="text-[10px] text-[#777E79]">{loc.neighborhood}</div>
                       </div>
                       <div className="text-right shrink-0">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F0F0E7] text-[#30483B] border border-[#E5EBD8]">
                           {locEventsCount} event{locEventsCount !== 1 ? 's' : ''}
                         </span>
                       </div>
@@ -230,22 +230,22 @@ export const DisposalCentersPage: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               id="recycling-event-banner"
-              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0a291f] via-[#0f392b] to-[#124233] text-white p-5 sm:p-6 shadow-md border border-emerald-500/30"
+              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#30483B] via-[#303832] to-[#30483B] text-white p-5 sm:p-6 shadow-md border border-[#526B50]"
             >
               {/* Background Geometric Rings */}
-              <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full border border-emerald-400/10 pointer-events-none" />
-              <div className="absolute -right-6 -top-6 w-44 h-44 rounded-full border border-emerald-400/15 pointer-events-none" />
+              <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full border border-[#91A779]/15 pointer-events-none" />
+              <div className="absolute -right-6 -top-6 w-44 h-44 rounded-full border border-[#91A779]/20 pointer-events-none" />
 
               <div className="relative z-10 space-y-4">
                 {/* Top Alert Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-700/40">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
                   <div className="flex items-center gap-2">
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 text-xs font-extrabold tracking-wide">
-                      <BellRing className="w-3.5 h-3.5 text-emerald-400 animate-bounce" />
+                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#526B50]/60 text-[#E5EBD8] border border-[#91A779]/40 text-xs font-extrabold tracking-wide">
+                      <BellRing className="w-3.5 h-3.5 text-[#91A779] animate-bounce" />
                       <span>NEARBY EVENT ALERT</span>
                     </div>
 
-                    <span className="hidden sm:inline-block text-xs text-emerald-200 font-medium">
+                    <span className="hidden sm:inline-block text-xs text-[#E5EBD8] font-medium">
                       Based on simulated GPS in <strong className="text-white">{currentLocation.neighborhood}</strong>
                     </span>
                   </div>
@@ -256,7 +256,7 @@ export const DisposalCentersPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setActiveEventIndex((prev) => (prev + 1) % nearbyEvents.length)}
-                        className="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-emerald-200 border border-white/10 transition-colors"
+                        className="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-bold text-[#E5EBD8] border border-white/10 transition-colors"
                       >
                         Event {activeEventIndex + 1} of {nearbyEvents.length} ↻
                       </button>
@@ -266,7 +266,7 @@ export const DisposalCentersPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setIsBannerDismissed(true)}
-                      className="p-1 rounded-full text-emerald-300 hover:text-white hover:bg-white/10 transition-colors"
+                      className="p-1 rounded-full text-[#91A779] hover:text-white hover:bg-white/10 transition-colors"
                       title="Minimize Alert"
                     >
                       <X className="w-4 h-4" />
@@ -278,14 +278,14 @@ export const DisposalCentersPage: React.FC = () => {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-2 max-w-3xl">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                      <span className="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-[#91A779] text-[#303832]">
                         {currentEvent.daysUntilText}
                       </span>
-                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-800/80 text-emerald-200 border border-emerald-700/50">
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#526B50] text-[#E5EBD8] border border-[#91A779]/30">
                         {currentEvent.badge}
                       </span>
-                      <span className="text-xs text-emerald-300/80 flex items-center gap-1 font-mono">
-                        <MapPin className="w-3 h-3 text-emerald-400" />
+                      <span className="text-xs text-[#E5EBD8]/85 flex items-center gap-1 font-mono">
+                        <MapPin className="w-3 h-3 text-[#91A779]" />
                         {currentEvent.distanceKm} km away
                       </span>
                     </div>
@@ -294,27 +294,27 @@ export const DisposalCentersPage: React.FC = () => {
                       {currentEvent.title}
                     </h2>
 
-                    <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#E5EBD8]/90 leading-relaxed">
                       {currentEvent.tagline}
                     </p>
 
                     {/* Date, Location, Organizer Pills */}
-                    <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-emerald-200/90">
-                      <div className="flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-xl border border-white/5">
-                        <CalendarDays className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-[#E5EBD8]">
+                      <div className="flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-xl border border-white/10">
+                        <CalendarDays className="w-3.5 h-3.5 text-[#91A779] shrink-0" />
                         <span>{currentEvent.dateStr} • {currentEvent.timeStr}</span>
                       </div>
 
-                      <div className="flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-xl border border-white/5">
-                        <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                      <div className="flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-xl border border-white/10">
+                        <MapPin className="w-3.5 h-3.5 text-[#91A779] shrink-0" />
                         <span>{currentEvent.locationName}</span>
                       </div>
                     </div>
 
                     {/* Participant Incentive Perk */}
                     {currentEvent.specialPerk && (
-                      <div className="flex items-center gap-2 text-xs text-amber-200 bg-amber-950/40 p-2.5 rounded-xl border border-amber-500/30 font-medium">
-                        <Gift className="w-4 h-4 text-amber-400 shrink-0" />
+                      <div className="flex items-center gap-2 text-xs text-[#E5EBD8] bg-[#526B50]/40 p-2.5 rounded-xl border border-[#91A779]/35 font-medium">
+                        <Gift className="w-4 h-4 text-[#91A779] shrink-0" />
                         <span>{currentEvent.specialPerk}</span>
                       </div>
                     )}
@@ -326,9 +326,9 @@ export const DisposalCentersPage: React.FC = () => {
                       type="button"
                       id="view-event-details-btn"
                       onClick={() => setSelectedEventModal(currentEvent)}
-                      className="flex-1 lg:flex-initial px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-95 whitespace-nowrap"
+                      className="flex-1 lg:flex-initial px-5 py-3 rounded-2xl bg-[#E5EBD8] hover:bg-white text-[#303832] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-95 whitespace-nowrap"
                     >
-                      <Sparkles className="w-4 h-4 text-slate-950" />
+                      <Sparkles className="w-4 h-4 text-[#30483B]" />
                       <span>View Event & Route</span>
                     </button>
 
@@ -338,18 +338,18 @@ export const DisposalCentersPage: React.FC = () => {
                       onClick={() => handleToggleReminder(currentEvent.id, currentEvent.title)}
                       className={`flex-1 lg:flex-initial px-4 py-2.5 rounded-2xl border text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                         reminderEventIds.includes(currentEvent.id)
-                          ? 'bg-emerald-800 text-emerald-200 border-emerald-500/50'
+                          ? 'bg-[#526B50] text-white border-[#91A779]'
                           : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
                       }`}
                     >
                       {reminderEventIds.includes(currentEvent.id) ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-emerald-300" />
+                          <Check className="w-3.5 h-3.5 text-[#E5EBD8]" />
                           <span>Reminder Active</span>
                         </>
                       ) : (
                         <>
-                          <BellRing className="w-3.5 h-3.5 text-emerald-300" />
+                          <BellRing className="w-3.5 h-3.5 text-[#91A779]" />
                           <span>Add to Reminders</span>
                         </>
                       )}
@@ -358,12 +358,12 @@ export const DisposalCentersPage: React.FC = () => {
                 </div>
 
                 {/* Accepted Materials Chips Preview */}
-                <div className="pt-2 border-t border-emerald-700/30 flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="text-[11px] font-bold text-emerald-300">Accepted Items:</span>
+                <div className="pt-2 border-t border-white/10 flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="text-[11px] font-bold text-[#91A779]">Accepted Items:</span>
                   {currentEvent.acceptedItems.map((item, idx) => (
                     <span
                       key={idx}
-                      className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/10 text-emerald-100 border border-white/5"
+                      className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/10 text-[#F0F0E7] border border-white/10"
                     >
                       ✓ {item}
                     </span>
@@ -373,9 +373,9 @@ export const DisposalCentersPage: React.FC = () => {
             </motion.div>
           ) : (
             /* Minimized Banner State */
-            <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2 text-emerald-900 font-medium">
-                <BellRing className="w-4 h-4 text-emerald-600 shrink-0 animate-pulse" />
+            <div className="p-3.5 rounded-2xl bg-[#E5EBD8] border border-[#91A779]/50 flex items-center justify-between gap-3 text-xs">
+              <div className="flex items-center gap-2 text-[#30483B] font-medium">
+                <BellRing className="w-4 h-4 text-[#526B50] shrink-0 animate-pulse" />
                 <span>
                   <strong>Nearby Event:</strong> {currentEvent.title} ({currentEvent.distanceKm} km away • {currentEvent.dateStr})
                 </span>
@@ -384,14 +384,14 @@ export const DisposalCentersPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsBannerDismissed(false)}
-                  className="px-3 py-1 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-[11px] transition-colors"
+                  className="px-3 py-1 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-[11px] transition-colors"
                 >
                   Show Alert
                 </button>
                 <button
                   type="button"
                   onClick={() => setSelectedEventModal(currentEvent)}
-                  className="px-3 py-1 rounded-xl bg-white hover:bg-slate-100 text-slate-700 font-semibold text-[11px] border border-slate-200"
+                  className="px-3 py-1 rounded-xl bg-white hover:bg-[#F0F0E7] text-[#303832] font-semibold text-[11px] border border-[#E5EBD8]"
                 >
                   View Details
                 </button>
@@ -405,14 +405,14 @@ export const DisposalCentersPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row gap-3">
         {/* Search Bar */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#777E79] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             id="center-search-input"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by facility name, address, or material (e.g., batteries, paint, glass)..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition-all"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-[#91A779]/50 text-sm text-[#303832] placeholder:text-[#777E79] focus:outline-none focus:border-[#30483B] focus:ring-2 focus:ring-[#E5EBD8] transition-all"
           />
         </div>
 
@@ -424,8 +424,8 @@ export const DisposalCentersPage: React.FC = () => {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-all ${
                 selectedCategory === cat.id
-                  ? 'bg-emerald-700 text-white border-emerald-700 shadow-xs'
-                  : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                  ? 'bg-[#30483B] text-white border-[#30483B] shadow-xs'
+                  : 'bg-white text-[#777E79] border-[#E5EBD8] hover:bg-[#F0F0E7] hover:text-[#303832]'
               }`}
             >
               {cat.label}
@@ -437,35 +437,35 @@ export const DisposalCentersPage: React.FC = () => {
       {/* MAP & LIST GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Interactive Map Component */}
-        <div className="lg:col-span-7 bg-slate-900 rounded-3xl p-4 sm:p-6 text-white border border-slate-800 relative overflow-hidden flex flex-col justify-between min-h-[440px]">
+        <div className="lg:col-span-7 bg-[#30483B] rounded-3xl p-4 sm:p-6 text-white border border-[#526B50] relative overflow-hidden flex flex-col justify-between min-h-[440px]">
           {/* Map Controls */}
           <div className="flex items-center justify-between z-10">
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#303832]/85 backdrop-blur-md text-[#E5EBD8] border border-[#91A779]/40 flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#91A779] animate-ping" />
               GIS Proximity Map: {currentLocation.name}
             </span>
 
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-[#E5EBD8]/80">
               {filteredCenters.length} Centers Found
             </span>
           </div>
 
           {/* Stylized SVG Map Layer */}
-          <div className="relative my-4 w-full h-72 bg-slate-950/80 rounded-2xl border border-slate-800 overflow-hidden flex items-center justify-center">
+          <div className="relative my-4 w-full h-72 bg-[#303832] rounded-2xl border border-[#526B50]/60 overflow-hidden flex items-center justify-center">
             {/* Map Roads & Contours */}
-            <svg className="w-full h-full opacity-35" viewBox="0 0 600 300">
-              <path d="M0,150 Q150,50 300,150 T600,150" stroke="#10B981" strokeWidth="4" fill="none" />
-              <path d="M150,0 Q300,200 450,0" stroke="#3B82F6" strokeWidth="3" fill="none" />
-              <path d="M50,280 L550,20" stroke="#64748B" strokeWidth="2" strokeDasharray="6 6" />
-              <circle cx="300" cy="150" r="80" stroke="#10B981" strokeWidth="1" strokeDasharray="3 3" fill="none" />
-              <circle cx="300" cy="150" r="140" stroke="#10B981" strokeWidth="1" strokeDasharray="3 3" fill="none" />
-              <circle cx="300" cy="150" r="200" stroke="#10B981" strokeWidth="1" strokeDasharray="4 4" fill="none" />
+            <svg className="w-full h-full opacity-40" viewBox="0 0 600 300">
+              <path d="M0,150 Q150,50 300,150 T600,150" stroke="#91A779" strokeWidth="4" fill="none" />
+              <path d="M150,0 Q300,200 450,0" stroke="#526B50" strokeWidth="3" fill="none" />
+              <path d="M50,280 L550,20" stroke="#777E79" strokeWidth="2" strokeDasharray="6 6" />
+              <circle cx="300" cy="150" r="80" stroke="#91A779" strokeWidth="1" strokeDasharray="3 3" fill="none" />
+              <circle cx="300" cy="150" r="140" stroke="#91A779" strokeWidth="1" strokeDasharray="3 3" fill="none" />
+              <circle cx="300" cy="150" r="200" stroke="#91A779" strokeWidth="1" strokeDasharray="4 4" fill="none" />
             </svg>
 
             {/* User Simulated Location Marker (Center) */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
-              <div className="w-4 h-4 rounded-full bg-blue-500 border-2 border-white animate-pulse shadow-lg ring-4 ring-blue-500/20" />
-              <span className="text-[10px] font-bold bg-blue-900/90 text-blue-100 px-2.5 py-0.5 rounded-full mt-1 border border-blue-400 shadow-md">
+              <div className="w-4 h-4 rounded-full bg-[#E5EBD8] border-2 border-[#30483B] animate-pulse shadow-lg ring-4 ring-[#91A779]/30" />
+              <span className="text-[10px] font-bold bg-[#30483B]/95 text-[#F0F0E7] px-2.5 py-0.5 rounded-full mt-1 border border-[#91A779]/60 shadow-md">
                 You are here ({currentLocation.name.split(' ')[0]})
               </span>
             </div>
@@ -484,10 +484,10 @@ export const DisposalCentersPage: React.FC = () => {
                 title={`Event: ${currentEvent.title}`}
               >
                 <div className="relative flex flex-col items-center">
-                  <div className="w-9 h-9 rounded-full bg-amber-500 group-hover:bg-amber-400 text-slate-950 flex items-center justify-center shadow-xl border-2 border-white transition-transform group-hover:scale-125 animate-pulse">
-                    <Star className="w-4 h-4 fill-slate-950" />
+                  <div className="w-9 h-9 rounded-full bg-[#91A779] group-hover:bg-[#E5EBD8] text-[#303832] flex items-center justify-center shadow-xl border-2 border-white transition-transform group-hover:scale-125 animate-pulse">
+                    <Star className="w-4 h-4 fill-[#303832]" />
                   </div>
-                  <span className="text-[10px] font-black bg-amber-400 text-slate-950 px-2 py-0.5 rounded-md border border-amber-300 mt-1 whitespace-nowrap shadow-lg flex items-center gap-1">
+                  <span className="text-[10px] font-black bg-[#E5EBD8] text-[#303832] px-2 py-0.5 rounded-md border border-[#91A779] mt-1 whitespace-nowrap shadow-lg flex items-center gap-1">
                     <span>⚡ EVENT</span>
                     <span>({currentEvent.distanceKm}km)</span>
                   </span>
@@ -514,10 +514,10 @@ export const DisposalCentersPage: React.FC = () => {
                   title={center.name}
                 >
                   <div className="relative flex flex-col items-center">
-                    <div className="w-7 h-7 rounded-full bg-emerald-500 group-hover:bg-emerald-400 text-white flex items-center justify-center shadow-lg border-2 border-white transition-transform group-hover:scale-110">
+                    <div className="w-7 h-7 rounded-full bg-[#526B50] group-hover:bg-[#91A779] text-white flex items-center justify-center shadow-lg border-2 border-white transition-transform group-hover:scale-110">
                       <MapPin className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[10px] font-bold bg-slate-900/90 text-white px-2 py-0.5 rounded-md border border-slate-700 mt-1 whitespace-nowrap shadow-md group-hover:border-emerald-400">
+                    <span className="text-[10px] font-bold bg-[#303832]/95 text-[#F0F0E7] px-2 py-0.5 rounded-md border border-[#526B50] mt-1 whitespace-nowrap shadow-md group-hover:border-[#91A779]">
                       {center.name.split(' ')[0]} ({center.distanceKm}km)
                     </span>
                   </div>
@@ -527,14 +527,14 @@ export const DisposalCentersPage: React.FC = () => {
           </div>
 
           {/* Map bottom note */}
-          <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800">
+          <div className="flex items-center justify-between text-xs text-[#E5EBD8]/80 pt-2 border-t border-white/10">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              Gold Marker = Active Community Event
+              <span className="w-2 h-2 rounded-full bg-[#91A779]" />
+              Olive Marker = Active Community Event
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              Green Marker = Permanent Drop-off
+              <span className="w-2 h-2 rounded-full bg-[#526B50] ring-1 ring-[#E5EBD8]" />
+              Sage Marker = Permanent Drop-off
             </span>
           </div>
         </div>
@@ -545,24 +545,24 @@ export const DisposalCentersPage: React.FC = () => {
           {currentEvent && (
             <div 
               onClick={() => setSelectedEventModal(currentEvent)}
-              className="p-4 rounded-3xl bg-gradient-to-r from-amber-50 to-emerald-50 border border-amber-200/90 shadow-xs hover:border-amber-400 transition-all cursor-pointer space-y-2 group"
+              className="p-4 rounded-3xl bg-[#E5EBD8] border border-[#91A779]/60 shadow-xs hover:border-[#30483B] transition-all cursor-pointer space-y-2 group"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 flex items-center gap-1">
-                  <Star className="w-3 h-3 fill-slate-950" />
+                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#30483B] text-[#E5EBD8] flex items-center gap-1">
+                  <Star className="w-3 h-3 fill-[#91A779] text-[#91A779]" />
                   Upcoming Event
                 </span>
-                <span className="text-xs font-bold text-amber-900 font-mono">
+                <span className="text-xs font-bold text-[#30483B] font-mono">
                   {currentEvent.distanceKm} km away
                 </span>
               </div>
-              <h3 className="font-bold text-sm text-slate-900 group-hover:text-emerald-800 transition-colors">
+              <h3 className="font-bold text-sm text-[#303832] group-hover:text-[#30483B] transition-colors">
                 {currentEvent.title}
               </h3>
-              <p className="text-xs text-slate-600 line-clamp-1">
+              <p className="text-xs text-[#777E79] line-clamp-1">
                 {currentEvent.locationName} • {currentEvent.dateStr}
               </p>
-              <div className="text-[11px] text-emerald-800 font-bold flex items-center gap-1 pt-1 border-t border-amber-200/50">
+              <div className="text-[11px] text-[#30483B] font-bold flex items-center gap-1 pt-1 border-t border-[#91A779]/40">
                 <span>View Event Details</span>
                 <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </div>
@@ -570,10 +570,10 @@ export const DisposalCentersPage: React.FC = () => {
           )}
 
           {filteredCenters.length === 0 ? (
-            <div className="p-8 text-center bg-white rounded-3xl border border-slate-200 space-y-2">
+            <div className="p-8 text-center bg-white rounded-3xl border border-[#E5EBD8] space-y-2">
               <div className="text-3xl">📍</div>
-              <h3 className="font-bold text-slate-800">No matching disposal centers found</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="font-bold text-[#303832]">No matching disposal centers found</h3>
+              <p className="text-xs text-[#777E79]">
                 Try searching for a different item or switch the category filter to "All Centers".
               </p>
             </div>
@@ -583,7 +583,7 @@ export const DisposalCentersPage: React.FC = () => {
               return (
                 <div
                   key={center.id}
-                  className="p-5 rounded-3xl bg-white border border-slate-200/80 hover:border-emerald-300 hover:shadow-md transition-all space-y-3"
+                  className="p-5 rounded-3xl bg-white border border-[#E5EBD8] hover:border-[#91A779] hover:shadow-md transition-all space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-1">
@@ -593,19 +593,19 @@ export const DisposalCentersPage: React.FC = () => {
                         >
                           {center.categoryLabel}
                         </span>
-                        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-bold text-[#30483B] bg-[#E5EBD8] px-2 py-0.5 rounded-full">
                           {center.status}
                         </span>
                       </div>
-                      <h3 className="font-bold text-base text-slate-900">{center.name}</h3>
-                      <p className="text-xs text-slate-500">{center.address}</p>
+                      <h3 className="font-bold text-base text-[#303832]">{center.name}</h3>
+                      <p className="text-xs text-[#777E79]">{center.address}</p>
                     </div>
 
                     <div className="text-right shrink-0">
-                      <span className="font-mono text-sm font-extrabold text-slate-900">
+                      <span className="font-mono text-sm font-extrabold text-[#303832]">
                         {center.distanceKm} km
                       </span>
-                      <div className="text-[10px] text-slate-400">away</div>
+                      <div className="text-[10px] text-[#777E79]">away</div>
                     </div>
                   </div>
 
@@ -614,7 +614,7 @@ export const DisposalCentersPage: React.FC = () => {
                     {center.acceptedMaterials.map((mat, mIdx) => (
                       <span
                         key={mIdx}
-                        className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700"
+                        className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] border border-[#E5EBD8]"
                       >
                         {mat}
                       </span>
@@ -622,8 +622,8 @@ export const DisposalCentersPage: React.FC = () => {
                   </div>
 
                   {/* Card Actions */}
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-                    <div className="flex items-center gap-1 text-slate-500">
+                  <div className="flex items-center justify-between pt-2 border-t border-[#E5EBD8] text-xs">
+                    <div className="flex items-center gap-1 text-[#777E79]">
                       <Clock className="w-3.5 h-3.5" />
                       <span>{center.openingHours}</span>
                     </div>
@@ -631,7 +631,7 @@ export const DisposalCentersPage: React.FC = () => {
                     <button
                       id={`btn-directions-${center.id}`}
                       onClick={() => openDirections(center)}
-                      className="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 active:scale-95"
+                      className="px-3.5 py-1.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 active:scale-95"
                     >
                       <Navigation className="w-3 h-3" />
                       <span>Get Directions</span>
@@ -649,64 +649,64 @@ export const DisposalCentersPage: React.FC = () => {
       {/* ========================================================================= */}
       <AnimatePresence>
         {selectedEventModal && (
-          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-[#303832]/65 backdrop-blur-xs flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white rounded-3xl p-6 border border-slate-200 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+              className="w-full max-w-lg bg-white rounded-3xl p-6 border border-[#E5EBD8] shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
             >
               {/* Modal Header */}
-              <div className="flex items-start justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-start justify-between pb-3 border-b border-[#E5EBD8]">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                    <span className="text-[11px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#30483B] text-[#E5EBD8]">
                       {selectedEventModal.daysUntilText}
                     </span>
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E5EBD8] text-[#30483B]">
                       {selectedEventModal.badge}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 pt-1">
+                  <h3 className="text-xl font-bold text-[#303832] pt-1">
                     {selectedEventModal.title}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedEventModal(null)}
-                  className="p-1.5 rounded-full text-slate-400 hover:text-slate-600 bg-slate-100"
+                  className="p-1.5 rounded-full text-[#777E79] hover:text-[#303832] bg-[#F0F0E7]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Event Description */}
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#777E79] leading-relaxed">
                 {selectedEventModal.tagline}
               </p>
 
               {/* Info Matrix */}
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs text-slate-700">
+              <div className="p-4 rounded-2xl bg-[#F0F0E7] border border-[#E5EBD8] space-y-2.5 text-xs text-[#303832]">
                 <div className="flex items-center gap-2">
-                  <CalendarDays className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CalendarDays className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>
                     <strong>Date & Time:</strong> {selectedEventModal.dateStr} ({selectedEventModal.timeStr})
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>
                     <strong>Venue:</strong> {selectedEventModal.locationName}, {selectedEventModal.address}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Navigation className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <Navigation className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>
                     <strong>Proximity:</strong> {selectedEventModal.distanceKm} km from {currentLocation.name}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <Info className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>
                     <strong>Organized by:</strong> {selectedEventModal.organizer}
                   </span>
@@ -715,11 +715,11 @@ export const DisposalCentersPage: React.FC = () => {
 
               {/* Accepted Items List */}
               <div className="space-y-2">
-                <div className="text-xs font-bold text-slate-900">Accepted Materials:</div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
+                <div className="text-xs font-bold text-[#303832]">Accepted Materials:</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#303832]">
                   {selectedEventModal.acceptedItems.map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-100">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <div key={idx} className="flex items-center gap-1.5 bg-[#F0F0E7] px-2.5 py-1.5 rounded-xl border border-[#E5EBD8]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#526B50] shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -727,34 +727,34 @@ export const DisposalCentersPage: React.FC = () => {
               </div>
 
               {/* Preparation Guidance */}
-              <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 space-y-1">
-                <div className="font-bold flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 text-amber-600" />
+              <div className="p-3.5 rounded-2xl bg-[#E5EBD8]/70 border border-[#91A779]/60 text-xs text-[#303832] space-y-1">
+                <div className="font-bold flex items-center gap-1.5 text-[#30483B]">
+                  <AlertCircle className="w-4 h-4 text-[#526B50]" />
                   <span>Preparation Instructions:</span>
                 </div>
-                <p className="leading-relaxed pl-5">
+                <p className="leading-relaxed pl-5 text-[#303832]">
                   {selectedEventModal.guidanceNote}
                 </p>
               </div>
 
               {/* Perk Notice */}
               {selectedEventModal.specialPerk && (
-                <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-medium flex items-center gap-2">
-                  <Gift className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="p-3 rounded-2xl bg-[#30483B] text-[#E5EBD8] text-xs font-medium flex items-center gap-2">
+                  <Gift className="w-4 h-4 text-[#91A779] shrink-0" />
                   <span>{selectedEventModal.specialPerk}</span>
                 </div>
               )}
 
               {/* Modal Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-100">
+              <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-[#E5EBD8]">
                 <button
                   type="button"
                   onClick={() => handleCopyEventAddress(selectedEventModal)}
-                  className="flex-1 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center justify-center gap-2 active:scale-95"
+                  className="flex-1 py-3 rounded-2xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
                   {copiedEventAddress ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-300" />
+                      <Check className="w-4 h-4 text-[#91A779]" />
                       <span>Address Copied!</span>
                     </>
                   ) : (
@@ -770,8 +770,8 @@ export const DisposalCentersPage: React.FC = () => {
                   onClick={() => handleToggleReminder(selectedEventModal.id, selectedEventModal.title)}
                   className={`px-4 py-3 rounded-2xl border text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ${
                     reminderEventIds.includes(selectedEventModal.id)
-                      ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
+                      ? 'bg-[#E5EBD8] text-[#30483B] border-[#91A779]'
+                      : 'bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] border-[#E5EBD8]'
                   }`}
                 >
                   <BellRing className="w-4 h-4" />
@@ -790,50 +790,50 @@ export const DisposalCentersPage: React.FC = () => {
       {/* ========================================================================= */}
       <AnimatePresence>
         {directionsModalOpen && selectedCenter && (
-          <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-[#303832]/65 backdrop-blur-xs flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md bg-white rounded-3xl p-6 border border-slate-200 shadow-2xl space-y-4"
+              className="w-full max-w-md bg-white rounded-3xl p-6 border border-[#E5EBD8] shadow-2xl space-y-4"
             >
-              <div className="flex items-start justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-start justify-between pb-3 border-b border-[#E5EBD8]">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#E5EBD8] text-[#30483B]">
                     {selectedCenter.categoryLabel}
                   </span>
-                  <h3 className="text-lg font-bold text-slate-900">{selectedCenter.name}</h3>
+                  <h3 className="text-lg font-bold text-[#303832]">{selectedCenter.name}</h3>
                 </div>
                 <button
                   onClick={() => setDirectionsModalOpen(false)}
-                  className="p-1.5 rounded-full text-slate-400 hover:text-slate-600 bg-slate-100"
+                  className="p-1.5 rounded-full text-[#777E79] hover:text-[#303832] bg-[#F0F0E7]"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
-              <div className="space-y-3 text-sm text-slate-700">
+              <div className="space-y-3 text-sm text-[#303832]">
                 <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>{selectedCenter.address}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <Clock className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>{selectedCenter.openingHours}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <Phone className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>{selectedCenter.phone}</span>
                 </div>
               </div>
 
               {/* Turn-by-turn route preview */}
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-                <div className="font-bold text-slate-900 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-[#F0F0E7] border border-[#E5EBD8] space-y-2 text-xs">
+                <div className="font-bold text-[#303832] flex items-center justify-between">
                   <span>Estimated Route from {currentLocation.name.split(' ')[0]}:</span>
-                  <span className="text-emerald-700 font-mono">{selectedCenter.distanceKm} km away</span>
+                  <span className="text-[#30483B] font-mono">{selectedCenter.distanceKm} km away</span>
                 </div>
-                <ol className="list-decimal list-inside text-slate-600 space-y-1">
+                <ol className="list-decimal list-inside text-[#777E79] space-y-1">
                   <li>Head toward Circular Economy Blvd</li>
                   <li>Follow GreenTech Way ({selectedCenter.distanceKm} km)</li>
                   <li>Destination drop-off depot will be on your right</li>
@@ -841,8 +841,8 @@ export const DisposalCentersPage: React.FC = () => {
               </div>
 
               {navCopiedNotice && (
-                <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="p-3 rounded-xl bg-[#E5EBD8] border border-[#91A779]/50 text-xs text-[#30483B] font-medium flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#526B50] shrink-0" />
                   <span>{navCopiedNotice}</span>
                 </div>
               )}
@@ -858,7 +858,7 @@ export const DisposalCentersPage: React.FC = () => {
                       setNavCopiedNotice(null);
                     }, 1400);
                   }}
-                  className="flex-1 py-3 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2 active:scale-95"
+                  className="flex-1 py-3 rounded-2xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2 active:scale-95"
                 >
                   <Navigation className="w-4 h-4" />
                   <span>Copy Map Route</span>
@@ -866,7 +866,7 @@ export const DisposalCentersPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDirectionsModalOpen(false)}
-                  className="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-all"
+                  className="px-4 py-3 rounded-2xl bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] font-semibold text-sm transition-all"
                 >
                   Close
                 </button>

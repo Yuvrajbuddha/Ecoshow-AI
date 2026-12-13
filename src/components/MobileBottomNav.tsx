@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { ActiveTab } from '../types';
-import { 
-  Home, 
-  Camera, 
-  MessageSquare, 
-  BarChart3, 
+import {
+  Home,
+  Camera,
+  MessageSquare,
+  BarChart3,
   MoreHorizontal,
   MapPin,
   BookOpen,
   ShieldCheck,
   X,
-  Layers
+  Layers,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -36,24 +36,24 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMoreDrawerOpen(false)}
-              className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 z-50 bg-[#303832]/45 backdrop-blur-xs lg:hidden"
             />
             <motion.div
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed bottom-0 inset-x-0 z-50 bg-white rounded-t-3xl p-6 border-t border-slate-200 shadow-2xl lg:hidden max-h-[80vh] overflow-y-auto"
+              className="fixed bottom-0 inset-x-0 z-50 bg-white rounded-t-3xl p-6 border-t border-[#E5EBD8] shadow-2xl lg:hidden max-h-[80vh] overflow-y-auto"
             >
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+              <div className="flex items-center justify-between pb-4 border-b border-[#E5EBD8]">
                 <div className="flex items-center gap-2">
                   <span className="text-xl">🌿</span>
-                  <h3 className="font-bold text-slate-900 text-base">EcoSort AI Tools</h3>
+                  <h3 className="font-bold text-[#303832] text-base">EcoSort AI Tools</h3>
                 </div>
                 <button
                   id="mobile-drawer-close"
                   onClick={() => setMoreDrawerOpen(false)}
-                  className="p-1.5 rounded-full text-slate-400 hover:text-slate-600 bg-slate-100"
+                  className="p-1.5 rounded-full text-[#777E79] hover:text-[#303832] bg-[#F0F0E7]"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -68,16 +68,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                   }}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
                     activeTab === 'history'
-                      ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                      : 'bg-slate-50 border-slate-200/80 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-[#E5EBD8] border-[#91A779] text-[#30483B]'
+                      : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832] hover:bg-[#E5EBD8]/60'
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#30483B] text-[#E5EBD8] flex items-center justify-center">
                     <Layers className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="font-bold text-sm">History Gallery</div>
-                    <div className="text-xs text-slate-500">Visual scan archive</div>
+                    <div className="text-xs text-[#777E79]">Visual scan archive</div>
                   </div>
                 </button>
 
@@ -89,16 +89,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                   }}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
                     activeTab === 'centers'
-                      ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                      : 'bg-slate-50 border-slate-200/80 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-[#E5EBD8] border-[#91A779] text-[#30483B]'
+                      : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832] hover:bg-[#E5EBD8]/60'
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#526B50] text-white flex items-center justify-center">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="font-bold text-sm">Disposal Centers</div>
-                    <div className="text-xs text-slate-500">Find nearby drop-offs</div>
+                    <div className="text-xs text-[#777E79]">Find nearby drop-offs</div>
                   </div>
                 </button>
 
@@ -110,16 +110,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                   }}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
                     activeTab === 'guide'
-                      ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                      : 'bg-slate-50 border-slate-200/80 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-[#E5EBD8] border-[#91A779] text-[#30483B]'
+                      : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832] hover:bg-[#E5EBD8]/60'
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#91A779] text-[#303832] flex items-center justify-center">
                     <BookOpen className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="font-bold text-sm">Waste Guide</div>
-                    <div className="text-xs text-slate-500">Recycling rules & codes</div>
+                    <div className="text-xs text-[#777E79]">Recycling rules & codes</div>
                   </div>
                 </button>
 
@@ -131,16 +131,16 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                   }}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
                     activeTab === 'responsible-ai'
-                      ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                      : 'bg-slate-50 border-slate-200/80 text-slate-700 hover:bg-slate-100'
+                      ? 'bg-[#E5EBD8] border-[#91A779] text-[#30483B]'
+                      : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832] hover:bg-[#E5EBD8]/60'
                   }`}
                 >
-                  <div className="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[#303832] text-[#E5EBD8] flex items-center justify-center">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="font-bold text-sm">Responsible AI</div>
-                    <div className="text-xs text-slate-500">Ethics & safety principles</div>
+                    <div className="text-xs text-[#777E79]">Ethics & safety principles</div>
                   </div>
                 </button>
               </div>
@@ -150,14 +150,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       </AnimatePresence>
 
       {/* Persistent Bottom Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-xl border-t border-slate-200/90 py-2 px-3 lg:hidden shadow-[0_-8px_30px_rgba(15,23,42,0.08)]">
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-[#E5EBD8] py-2 px-3 lg:hidden shadow-[0_-8px_30px_rgba(48,56,50,0.08)]">
         <div className="flex items-center justify-around relative">
           {/* Home */}
           <button
             id="mobile-nav-home"
             onClick={() => setActiveTab('home')}
             className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors ${
-              activeTab === 'home' ? 'text-emerald-700 font-bold' : 'text-slate-500 hover:text-slate-800'
+              activeTab === 'home' ? 'text-[#30483B] font-bold' : 'text-[#777E79] hover:text-[#303832]'
             }`}
           >
             <Home className="w-5 h-5" />
@@ -169,7 +169,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             id="mobile-nav-chat"
             onClick={() => setActiveTab('chat')}
             className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors ${
-              activeTab === 'chat' ? 'text-emerald-700 font-bold' : 'text-slate-500 hover:text-slate-800'
+              activeTab === 'chat' ? 'text-[#30483B] font-bold' : 'text-[#777E79] hover:text-[#303832]'
             }`}
           >
             <MessageSquare className="w-5 h-5" />
@@ -181,7 +181,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             <button
               id="mobile-nav-scan-cta"
               onClick={() => setActiveTab('scan')}
-              className="w-14 h-14 rounded-[18px] bg-[#047857] text-white flex items-center justify-center shadow-lg shadow-emerald-900/30 active:scale-95 transition-transform border-4 border-white"
+              className="w-14 h-14 rounded-[18px] bg-[#30483B] hover:bg-[#526B50] text-white flex items-center justify-center shadow-lg shadow-[#30483B]/30 active:scale-95 transition-transform border-4 border-white"
               aria-label="Scan Waste"
             >
               <Camera className="w-6 h-6" />
@@ -193,7 +193,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             id="mobile-nav-impact"
             onClick={() => setActiveTab('impact')}
             className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors ${
-              activeTab === 'impact' ? 'text-emerald-700 font-bold' : 'text-slate-500 hover:text-slate-800'
+              activeTab === 'impact' ? 'text-[#30483B] font-bold' : 'text-[#777E79] hover:text-[#303832]'
             }`}
           >
             <BarChart3 className="w-5 h-5" />
@@ -205,9 +205,9 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             id="mobile-nav-more"
             onClick={() => setMoreDrawerOpen(true)}
             className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors ${
-              moreDrawerOpen || ['centers', 'guide', 'responsible-ai'].includes(activeTab)
-                ? 'text-emerald-700 font-bold'
-                : 'text-slate-500 hover:text-slate-800'
+              moreDrawerOpen || ['centers', 'guide', 'responsible-ai', 'history'].includes(activeTab)
+                ? 'text-[#30483B] font-bold'
+                : 'text-[#777E79] hover:text-[#303832]'
             }`}
           >
             <MoreHorizontal className="w-5 h-5" />

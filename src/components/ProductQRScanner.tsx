@@ -77,7 +77,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
         width: 240,
         margin: 2,
         color: {
-          dark: '#064E3B', // Dark emerald
+          dark: '#30483B', // Forest Green
           light: '#FFFFFF'
         }
       })
@@ -397,12 +397,12 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
 
       {/* Camera Live Modal Overlay */}
       {cameraActive && (
-        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="relative w-full max-w-lg bg-black rounded-3xl overflow-hidden border border-slate-700 shadow-2xl flex flex-col items-center">
+        <div className="fixed inset-0 z-50 bg-[#303832]/90 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="relative w-full max-w-lg bg-[#303832] rounded-3xl overflow-hidden border border-[#526B50] shadow-2xl flex flex-col items-center">
             {/* Top Bar */}
             <div className="absolute top-4 inset-x-4 z-10 flex items-center justify-between text-white">
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-black/60 backdrop-blur-md flex items-center gap-1.5 border border-white/10">
-                <QrCode className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
+              <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#303832]/80 backdrop-blur-md flex items-center gap-1.5 border border-white/15">
+                <QrCode className="w-3.5 h-3.5 text-[#91A779] animate-pulse" />
                 <span>Live QR Code Scanner</span>
               </span>
 
@@ -410,7 +410,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 <button
                   type="button"
                   onClick={toggleCameraFacing}
-                  className="p-2 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md transition-colors"
+                  className="p-2 rounded-full bg-[#303832]/80 hover:bg-[#30483B] text-white backdrop-blur-md transition-colors"
                   title="Flip Camera"
                 >
                   <FlipHorizontal className="w-5 h-5" />
@@ -418,7 +418,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 <button
                   type="button"
                   onClick={stopCamera}
-                  className="p-2 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md transition-colors"
+                  className="p-2 rounded-full bg-[#303832]/80 hover:bg-[#30483B] text-white backdrop-blur-md transition-colors"
                   title="Close Scanner"
                 >
                   <X className="w-5 h-5" />
@@ -427,7 +427,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
             </div>
 
             {/* Viewport with Reticle & Laser Scanline */}
-            <div className="relative w-full aspect-4/3 bg-slate-900 flex items-center justify-center overflow-hidden">
+            <div className="relative w-full aspect-4/3 bg-[#303832] flex items-center justify-center overflow-hidden">
               <video
                 ref={videoRef}
                 autoPlay
@@ -436,16 +436,16 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
               />
 
               {/* Centered QR Reticle Target */}
-              <div className="absolute inset-12 sm:inset-16 border-2 border-emerald-400 rounded-3xl pointer-events-none flex flex-col items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.3)]">
+              <div className="absolute inset-12 sm:inset-16 border-2 border-[#91A779] rounded-3xl pointer-events-none flex flex-col items-center justify-center shadow-[0_0_20px_rgba(145,167,121,0.35)]">
                 {/* Corner Markers */}
-                <div className="absolute -top-1 -left-1 w-6 h-6 border-t-4 border-l-4 border-emerald-400 rounded-tl-xl" />
-                <div className="absolute -top-1 -right-1 w-6 h-6 border-t-4 border-r-4 border-emerald-400 rounded-tr-xl" />
-                <div className="absolute -bottom-1 -left-1 w-6 h-6 border-b-4 border-l-4 border-emerald-400 rounded-bl-xl" />
-                <div className="absolute -bottom-1 -right-1 w-6 h-6 border-b-4 border-r-4 border-emerald-400 rounded-br-xl" />
+                <div className="absolute -top-1 -left-1 w-6 h-6 border-t-4 border-l-4 border-[#91A779] rounded-tl-xl" />
+                <div className="absolute -top-1 -right-1 w-6 h-6 border-t-4 border-r-4 border-[#91A779] rounded-tr-xl" />
+                <div className="absolute -bottom-1 -left-1 w-6 h-6 border-b-4 border-l-4 border-[#91A779] rounded-bl-xl" />
+                <div className="absolute -bottom-1 -right-1 w-6 h-6 border-b-4 border-r-4 border-[#91A779] rounded-br-xl" />
 
                 {/* Laser scan animation line */}
                 <motion.div
-                  className="absolute inset-x-2 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#34d399]"
+                  className="absolute inset-x-2 h-1 bg-gradient-to-r from-transparent via-[#91A779] to-transparent shadow-[0_0_12px_#E5EBD8]"
                   animate={{
                     top: ['5%', '95%', '5%']
                   }}
@@ -456,7 +456,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                   }}
                 />
 
-                <div className="text-emerald-300 text-xs font-bold bg-black/70 px-3 py-1 rounded-full backdrop-blur-xs shadow-xs pointer-events-none">
+                <div className="text-[#E5EBD8] text-xs font-bold bg-[#303832]/80 px-3 py-1 rounded-full backdrop-blur-xs shadow-xs pointer-events-none">
                   Point at Product QR / Barcode
                 </div>
               </div>
@@ -464,7 +464,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
               {/* Dynamic bounding box when detected */}
               {qrBoundingBox && (
                 <div
-                  className="absolute border-4 border-emerald-400 bg-emerald-400/20 rounded-lg pointer-events-none transition-all duration-75"
+                  className="absolute border-4 border-[#91A779] bg-[#91A779]/25 rounded-lg pointer-events-none transition-all duration-75"
                   style={{
                     left: `${qrBoundingBox.x}%`,
                     top: `${qrBoundingBox.y}%`,
@@ -476,9 +476,9 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
             </div>
 
             {/* Bottom info */}
-            <div className="p-4 bg-slate-900 w-full text-center text-xs text-slate-300 space-y-1">
+            <div className="p-4 bg-[#303832] w-full text-center text-xs text-[#E5EBD8] space-y-1">
               <p className="font-semibold text-white">Scanning automatically in real-time...</p>
-              <p className="text-slate-400 text-[11px]">
+              <p className="text-[#E5EBD8]/75 text-[11px]">
                 Hold steady. Instant instructions will display the moment the code is detected.
               </p>
             </div>
@@ -491,24 +491,24 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 flex items-start justify-between gap-3 text-xs sm:text-sm shadow-xs"
+          className="p-4 rounded-2xl bg-[#F0F0E7] border border-[#91A779]/60 text-[#303832] flex items-start justify-between gap-3 text-xs sm:text-sm shadow-xs"
         >
           <div className="flex items-start gap-2.5">
-            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <AlertCircle className="w-5 h-5 text-[#526B50] shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-semibold">{cameraError}</p>
               <div className="flex flex-wrap gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => directCaptureInputRef.current?.click()}
-                  className="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-all"
+                  className="px-2.5 py-1 rounded-lg bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-bold transition-all"
                 >
                   Snap Photo with Phone
                 </button>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100/50 text-amber-900 text-xs font-medium transition-all"
+                  className="px-2.5 py-1 rounded-lg bg-white border border-[#91A779]/60 hover:bg-[#E5EBD8] text-[#303832] text-xs font-medium transition-all"
                 >
                   Upload Image
                 </button>
@@ -518,7 +518,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
           <button
             type="button"
             onClick={() => setCameraError(null)}
-            className="text-amber-600 hover:text-amber-800 p-1"
+            className="text-[#777E79] hover:text-[#303832] p-1"
           >
             <X className="w-4 h-4" />
           </button>
@@ -529,23 +529,23 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
         {/* Left Column: Scanner Launchers & Upload (7 cols) */}
         <div className="md:col-span-7 space-y-4">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5EBD8] shadow-sm space-y-6">
             {/* Header Badge */}
             <div className="flex items-center justify-between">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-                <QrCode className="w-3.5 h-3.5 text-emerald-600" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50">
+                <QrCode className="w-3.5 h-3.5 text-[#526B50]" />
                 <span>On-Pack Label & Barcode Scanner</span>
               </div>
-              <span className="text-[11px] font-semibold text-slate-400 bg-slate-100 px-2.5 py-0.5 rounded-full">
+              <span className="text-[11px] font-semibold text-[#777E79] bg-[#F0F0E7] px-2.5 py-0.5 rounded-full border border-[#E5EBD8]">
                 Zero AI Latency • Instant
               </span>
             </div>
 
             <div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-['Space_Grotesk',sans-serif] tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif] tracking-tight">
                 Scan Product Packaging Label
               </h3>
-              <p className="text-slate-600 text-xs sm:text-sm mt-1 leading-relaxed">
+              <p className="text-[#777E79] text-xs sm:text-sm mt-1 leading-relaxed">
                 Scan the QR code, How2Recycle® stamp, or retail barcode printed on food, beverage, or personal care packaging for certified recycling guidelines.
               </p>
             </div>
@@ -557,7 +557,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 type="button"
                 id="btn-launch-qr-camera"
                 onClick={startCamera}
-                className="p-5 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 text-white text-left transition-all shadow-md shadow-emerald-700/20 active:scale-98 flex flex-col justify-between group"
+                className="p-5 rounded-2xl bg-gradient-to-br from-[#30483B] to-[#526B50] hover:from-[#526B50] hover:to-[#30483B] text-white text-left transition-all shadow-md shadow-[#30483B]/20 active:scale-98 flex flex-col justify-between group"
               >
                 <div className="flex items-center justify-between w-full mb-3">
                   <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -569,7 +569,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 </div>
                 <div>
                   <div className="font-extrabold text-base">Open QR Camera</div>
-                  <div className="text-xs text-emerald-100/90 mt-0.5">
+                  <div className="text-xs text-[#E5EBD8] mt-0.5">
                     Real-time automatic detection
                   </div>
                 </div>
@@ -580,19 +580,19 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 type="button"
                 id="btn-upload-qr-photo"
                 onClick={() => fileInputRef.current?.click()}
-                className="p-5 rounded-2xl bg-slate-50 hover:bg-slate-100/80 border border-slate-200 text-slate-800 text-left transition-all active:scale-98 flex flex-col justify-between group"
+                className="p-5 rounded-2xl bg-[#F0F0E7] hover:bg-[#E5EBD8]/70 border border-[#E5EBD8] text-[#303832] text-left transition-all active:scale-98 flex flex-col justify-between group"
               >
                 <div className="flex items-center justify-between w-full mb-3">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xs">
-                    <Upload className="w-5 h-5 text-emerald-700" />
+                  <div className="w-10 h-10 rounded-xl bg-white border border-[#E5EBD8] flex items-center justify-center group-hover:scale-110 transition-transform shadow-2xs">
+                    <Upload className="w-5 h-5 text-[#30483B]" />
                   </div>
-                  <span className="text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded-full border border-slate-200">
+                  <span className="text-[10px] font-bold text-[#777E79] bg-white px-2 py-0.5 rounded-full border border-[#E5EBD8]">
                     Image File
                   </span>
                 </div>
                 <div>
-                  <div className="font-bold text-base text-slate-900">Upload Label Photo</div>
-                  <div className="text-xs text-slate-500 mt-0.5">
+                  <div className="font-bold text-base text-[#303832]">Upload Label Photo</div>
+                  <div className="text-xs text-[#777E79] mt-0.5">
                     Drop or pick a screenshot / photo
                   </div>
                 </div>
@@ -600,13 +600,13 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
             </div>
 
             {/* Manual Code Lookup Form */}
-            <div className="pt-2 border-t border-slate-100 space-y-2">
-              <label htmlFor="manual-qr-input" className="block text-xs font-bold text-slate-700">
+            <div className="pt-2 border-t border-[#E5EBD8] space-y-2">
+              <label htmlFor="manual-qr-input" className="block text-xs font-bold text-[#303832]">
                 Or enter product code / barcode manually:
               </label>
               <form onSubmit={handleManualSearch} className="flex gap-2">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#777E79] absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     id="manual-qr-input"
                     type="text"
@@ -616,19 +616,19 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                       setManualSearchError(null);
                     }}
                     placeholder="e.g. ECO-PET-7391, ECO-OATMILK-882, 012000001291"
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:outline-hidden text-slate-800"
+                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-[#E5EBD8] bg-[#F0F0E7]/60 focus:bg-white focus:border-[#526B50] focus:outline-hidden text-[#303832] placeholder:text-[#777E79]"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors shrink-0"
+                  className="px-4 py-2 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-bold transition-colors shrink-0"
                 >
                   Lookup
                 </button>
               </form>
 
               {manualSearchError && (
-                <p className="text-xs text-rose-600 font-medium">{manualSearchError}</p>
+                <p className="text-xs text-[#303832] font-semibold">{manualSearchError}</p>
               )}
             </div>
           </div>
@@ -636,16 +636,16 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
 
         {/* Right Column: Interactive Test Product Shelf (5 cols) */}
         <div className="md:col-span-5 space-y-4">
-          <div className="bg-emerald-50/60 rounded-3xl p-6 border border-emerald-200/80 space-y-4">
+          <div className="bg-[#E5EBD8]/65 rounded-3xl p-6 border border-[#91A779]/50 space-y-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-emerald-950 font-extrabold text-sm">
-                <Sparkles className="w-4 h-4 text-emerald-700" />
+              <div className="flex items-center gap-1.5 text-[#30483B] font-extrabold text-sm">
+                <Sparkles className="w-4 h-4 text-[#526B50]" />
                 <span>Test Sample Product Labels</span>
               </div>
-              <span className="text-[11px] font-bold text-emerald-700">8 Database Items</span>
+              <span className="text-[11px] font-bold text-[#526B50]">8 Database Items</span>
             </div>
 
-            <p className="text-xs text-emerald-900/80 leading-relaxed">
+            <p className="text-xs text-[#303832]/85 leading-relaxed">
               No product package nearby? Tap any product below to preview its generated QR label and test the instant database lookup.
             </p>
 
@@ -657,20 +657,20 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                   onClick={() => handleSelectSample(item)}
                   className={`p-2.5 rounded-2xl border text-left transition-all ${
                     selectedSample?.id === item.id
-                      ? 'bg-white border-emerald-500 shadow-sm ring-2 ring-emerald-200'
-                      : 'bg-white/80 hover:bg-white border-emerald-100 hover:border-emerald-300'
+                      ? 'bg-white border-[#30483B] shadow-sm ring-2 ring-[#91A779]/50'
+                      : 'bg-white/85 hover:bg-white border-[#E5EBD8] hover:border-[#91A779]'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 mb-1">
                     <span className="text-lg">{item.sampleIcon}</span>
-                    <span className="text-[10px] font-mono font-bold text-slate-500 truncate">
+                    <span className="text-[10px] font-mono font-bold text-[#777E79] truncate">
                       {item.qrCode}
                     </span>
                   </div>
-                  <div className="font-bold text-xs text-slate-900 line-clamp-1">
+                  <div className="font-bold text-xs text-[#303832] line-clamp-1">
                     {item.productName}
                   </div>
-                  <div className="text-[10px] text-emerald-700 font-semibold truncate mt-0.5">
+                  <div className="text-[10px] text-[#526B50] font-semibold truncate mt-0.5">
                     {item.categoryLabel}
                   </div>
                 </button>
@@ -683,29 +683,29 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
       {/* SAMPLE QR CODE PREVIEW MODAL */}
       <AnimatePresence>
         {selectedSample && sampleQrDataUrl && (
-          <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 bg-[#303832]/80 backdrop-blur-xs flex items-center justify-center p-4">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-3xl max-w-sm w-full p-6 border border-emerald-200 shadow-2xl text-center space-y-4 relative"
+              className="bg-white rounded-3xl max-w-sm w-full p-6 border border-[#E5EBD8] shadow-2xl text-center space-y-4 relative"
             >
               <button
                 type="button"
                 onClick={() => setSelectedSample(null)}
-                className="absolute top-4 right-4 p-1.5 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                className="absolute top-4 right-4 p-1.5 rounded-full text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="space-y-1 pt-1">
                 <span className="text-2xl">{selectedSample.sampleIcon}</span>
-                <h4 className="font-bold text-slate-900 text-base">{selectedSample.productName}</h4>
-                <p className="text-xs text-slate-500">{selectedSample.brand}</p>
+                <h4 className="font-bold text-[#303832] text-base">{selectedSample.productName}</h4>
+                <p className="text-xs text-[#777E79]">{selectedSample.brand}</p>
               </div>
 
               {/* Rendered QR Code Image */}
-              <div className="p-3 bg-emerald-50/50 rounded-2xl border border-emerald-200 inline-block shadow-inner">
+              <div className="p-3 bg-[#E5EBD8]/60 rounded-2xl border border-[#91A779]/50 inline-block shadow-inner">
                 <img
                   src={sampleQrDataUrl}
                   alt={`QR code for ${selectedSample.productName}`}
@@ -713,11 +713,11 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 />
               </div>
 
-              <div className="text-xs text-slate-600 space-y-1">
-                <div className="font-mono text-[11px] font-bold text-emerald-800">
+              <div className="text-xs text-[#526B50] space-y-1">
+                <div className="font-mono text-[11px] font-bold text-[#30483B]">
                   Encoded: {selectedSample.qrCode}
                 </div>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-[#777E79]">
                   Scan this code with another phone camera, or click below for instant simulation!
                 </p>
               </div>
@@ -726,7 +726,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSimulateSampleScan(selectedSample)}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-xs shadow-xs transition-all active:scale-95 flex items-center justify-center gap-1.5"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Simulate Instant Scan</span>
@@ -734,7 +734,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedSample(null)}
-                  className="py-2.5 px-3 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+                  className="py-2.5 px-3 rounded-xl border border-[#E5EBD8] text-[#303832] text-xs font-semibold hover:bg-[#F0F0E7]"
                 >
                   Close
                 </button>
@@ -751,29 +751,29 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-emerald-500 shadow-xl shadow-emerald-900/5 space-y-6 relative"
+            className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#30483B] shadow-xl shadow-[#30483B]/10 space-y-6 relative"
           >
             {/* Top Bar with Verified Badge */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5EBD8]">
               <div className="flex items-center gap-2">
-                <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg shadow-2xs">
+                <div className="w-9 h-9 rounded-xl bg-[#E5EBD8] text-[#30483B] flex items-center justify-center text-lg shadow-2xs">
                   {detectedRecord.sampleIcon}
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                    <span className="text-xs font-black uppercase tracking-wider text-[#30483B] flex items-center gap-1">
+                      <ShieldCheck className="w-4 h-4 text-[#526B50]" />
                       Verified Database Record
                     </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] border border-[#E5EBD8]">
                       Code: {scannedRawCode || detectedRecord.qrCode}
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-['Space_Grotesk',sans-serif]">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif]">
                     {detectedRecord.productName}
                   </h3>
-                  <p className="text-xs text-slate-500">
-                    Manufacturer: <strong>{detectedRecord.brand}</strong> • Package: {detectedRecord.packageType}
+                  <p className="text-xs text-[#777E79]">
+                    Manufacturer: <strong className="text-[#303832]">{detectedRecord.brand}</strong> • Package: {detectedRecord.packageType}
                   </p>
                 </div>
               </div>
@@ -782,7 +782,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
               <button
                 type="button"
                 onClick={() => setDetectedRecord(null)}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+                className="p-2 rounded-xl text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]"
                 title="Dismiss and scan another"
               >
                 <X className="w-5 h-5" />
@@ -790,23 +790,23 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
             </div>
 
             {/* Primary Disposal Stream Banner */}
-            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[#E5EBD8]/75 border border-[#91A779]/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-[#30483B] text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-xs">
                   ♻️
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">
+                  <div className="text-[11px] font-bold text-[#526B50] uppercase tracking-wider">
                     Primary Destination Bin
                   </div>
-                  <div className="text-base sm:text-lg font-extrabold text-slate-900">
+                  <div className="text-base sm:text-lg font-extrabold text-[#303832]">
                     {detectedRecord.binColor}
                   </div>
                 </div>
               </div>
 
               <div className="text-right sm:text-right text-xs">
-                <span className="px-3 py-1 rounded-full bg-white font-bold text-emerald-800 border border-emerald-200 shadow-2xs">
+                <span className="px-3 py-1 rounded-full bg-white font-bold text-[#30483B] border border-[#91A779]/50 shadow-2xs">
                   {detectedRecord.recyclability}
                 </span>
               </div>
@@ -816,11 +816,11 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
             {detectedRecord.components && detectedRecord.components.length > 0 && (
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#303832] flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5 text-[#526B50]" />
                     Packaging Components Breakdown ({detectedRecord.components.length} parts)
                   </span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-[#777E79]">
                     Separate materials for 100% recycling compliance
                   </span>
                 </div>
@@ -829,26 +829,26 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                   {detectedRecord.components.map((comp, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2"
+                      className="p-3.5 rounded-2xl bg-[#F0F0E7] border border-[#E5EBD8] space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-xs text-slate-900">{comp.name}</span>
+                        <span className="font-bold text-xs text-[#303832]">{comp.name}</span>
                         <span
                           className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
                             comp.status === 'Recyclable'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-[#E5EBD8] text-[#30483B]'
                               : comp.status === 'Compostable'
-                              ? 'bg-lime-100 text-lime-800'
+                              ? 'bg-[#91A779]/30 text-[#30483B]'
                               : comp.status === 'Special Drop-off'
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-slate-200 text-slate-700'
+                              ? 'bg-[#30483B] text-white'
+                              : 'bg-white text-[#777E79] border border-[#E5EBD8]'
                           }`}
                         >
                           {comp.status}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 font-mono">{comp.material}</div>
-                      <div className="text-xs text-slate-700 font-medium leading-snug">
+                      <div className="text-[11px] text-[#777E79] font-mono">{comp.material}</div>
+                      <div className="text-xs text-[#303832] font-medium leading-snug">
                         {comp.action}
                       </div>
                     </div>
@@ -858,21 +858,21 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
             )}
 
             {/* STEP-BY-STEP CERTIFIED PREPARATION INSTRUCTIONS */}
-            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+            <div className="p-5 rounded-2xl bg-[#F0F0E7] border border-[#E5EBD8] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#303832] flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#526B50]" />
                   Official Packaging Instructions
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyInstructions}
-                  className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-800 font-medium transition-colors"
+                  className="inline-flex items-center gap-1 text-xs text-[#777E79] hover:text-[#303832] font-medium transition-colors"
                 >
                   {copiedInstructions ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700 font-bold">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-[#526B50]" />
+                      <span className="text-[#30483B] font-bold">Copied!</span>
                     </>
                   ) : (
                     <>
@@ -883,18 +883,18 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                 </button>
               </div>
 
-              <div className="space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <div className="space-y-1.5 text-xs sm:text-sm text-[#303832]">
                 {detectedRecord.stepByStepInstructions.map((step, idx) => (
                   <div key={idx} className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold shrink-0">•</span>
+                    <span className="text-[#526B50] font-bold shrink-0">•</span>
                     <span>{step}</span>
                   </div>
                 ))}
               </div>
 
               {detectedRecord.contaminationCaution && (
-                <div className="mt-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-amber-950 text-xs flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div className="mt-3 p-3 rounded-xl bg-white border border-[#91A779]/60 text-[#303832] text-xs flex items-start gap-2">
+                  <AlertCircle className="w-4 h-4 text-[#526B50] shrink-0 mt-0.5" />
                   <span>
                     <strong>Caution:</strong> {detectedRecord.contaminationCaution}
                   </span>
@@ -904,19 +904,19 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
 
             {/* Environmental Footprint & Verification Footer */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-100 flex items-center gap-3">
-                <Leaf className="w-5 h-5 text-emerald-700 shrink-0" />
+              <div className="p-3.5 rounded-xl bg-[#E5EBD8]/65 border border-[#91A779]/40 flex items-center gap-3">
+                <Leaf className="w-5 h-5 text-[#30483B] shrink-0" />
                 <div>
-                  <div className="font-bold text-slate-900">Carbon Diverted</div>
-                  <div className="text-emerald-800 text-xs">{detectedRecord.environmentalImpact}</div>
+                  <div className="font-bold text-[#303832]">Carbon Diverted</div>
+                  <div className="text-[#526B50] text-xs">{detectedRecord.environmentalImpact}</div>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
-                <ShieldCheck className="w-5 h-5 text-slate-600 shrink-0" />
+              <div className="p-3.5 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8] flex items-center gap-3">
+                <ShieldCheck className="w-5 h-5 text-[#526B50] shrink-0" />
                 <div>
-                  <div className="font-bold text-slate-900">Authority & Standards</div>
-                  <div className="text-slate-500 text-xs truncate">{detectedRecord.verifiedBy}</div>
+                  <div className="font-bold text-[#303832]">Authority & Standards</div>
+                  <div className="text-[#777E79] text-xs truncate">{detectedRecord.verifiedBy}</div>
                 </div>
               </div>
             </div>
@@ -926,7 +926,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
               <button
                 type="button"
                 onClick={() => setDetectedRecord(null)}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold transition-all"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[#E5EBD8] bg-white text-[#303832] hover:bg-[#F0F0E7] text-xs font-bold transition-all"
               >
                 Scan Another Label
               </button>
@@ -936,7 +936,7 @@ export const ProductQRScanner: React.FC<ProductQRScannerProps> = ({
                   type="button"
                   id="btn-view-full-qr-report"
                   onClick={handleViewFullReport}
-                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-md shadow-emerald-700/20 transition-all active:scale-95 flex items-center justify-center gap-1.5"
+                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-bold shadow-md shadow-[#30483B]/20 transition-all active:scale-95 flex items-center justify-center gap-1.5"
                 >
                   <span>Log Disposal & View Full Impact</span>
                   <ArrowRight className="w-3.5 h-3.5" />
