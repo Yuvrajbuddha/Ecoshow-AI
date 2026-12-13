@@ -1,8 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActiveTab, ImpactMetrics, WasteAnalysisResult } from '../../types';
 import { aiService } from '../../services/AIService';
 import { optimizeImageForAI } from '../../lib/imageOptimizer';
 import {
+  BotanicalBranchSmall,
+  BotanicalLeafSingle,
   BotanicalSprig,
   WasteCategoryIllustration,
   WasteCategoryVisualKey,
@@ -132,6 +134,70 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
+  const heroImageRef = useRef<HTMLImageElement>(null);
+  const heroParallaxRafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (heroParallaxRafRef.current !== null) {
+        cancelAnimationFrame(heroParallaxRafRef.current);
+      }
+    };
+  }, []);
+
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const handleHeroPointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
+    const img = heroImageRef.current;
+    if (!img) return;
+    img.style.transition = 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)';
+    img.style.transform = 'translate3d(0px, 0px, 0) scale(1.055)';
+  };
+
+  const handleHeroPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
+    const container = event.currentTarget;
+    const img = heroImageRef.current;
+    if (!img) return;
+
+    const rect = container.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    const nx = Math.max(-0.5, Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5));
+    const ny = Math.max(-0.5, Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5));
+
+    // Shift subtly in the opposite direction of cursor movement (max ±7px X, ±5px Y)
+    const offsetX = -nx * 14;
+    const offsetY = -ny * 10;
+
+    if (heroParallaxRafRef.current !== null) {
+      cancelAnimationFrame(heroParallaxRafRef.current);
+    }
+
+    heroParallaxRafRef.current = requestAnimationFrame(() => {
+      if (!heroImageRef.current) return;
+      heroImageRef.current.style.transition =
+        'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)';
+      heroImageRef.current.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(1.055)`;
+      heroParallaxRafRef.current = null;
+    });
+  };
+
+  const handleHeroPointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    if (heroParallaxRafRef.current !== null) {
+      cancelAnimationFrame(heroParallaxRafRef.current);
+      heroParallaxRafRef.current = null;
+    }
+    const img = heroImageRef.current;
+    if (!img) return;
+    img.style.transition = 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)';
+    img.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
+  };
 
   const latestScans = recentScans.slice(0, 3);
   const totalClassified = Math.max(metrics.itemsScanned, 1);
@@ -273,15 +339,49 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ─────────────────────────────────────────────────────────────────
           HERO SECTION — Two-Column Editorial Composition
          ───────────────────────────────────────────────────────────────── */}
-      <section className="relative bg-[#F0F0E7] border-b border-[#E5EBD8]">
+      <section className="relative overflow-hidden bg-[#F0F0E7] border-b border-[#E5EBD8]">
+        {/* Decorative Botanical Leaves (Outer Edges Only, Non-Interactive) */}
+        {/* 1. Top-Left (Existing Sprig) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-4 left-2 opacity-40 hidden xl:block"
+          className="pointer-events-none select-none absolute -top-5 -left-6 sm:-top-2 sm:-left-3 xl:top-3 xl:left-1 opacity-30 xl:opacity-45"
         >
-          <BotanicalSprig className="w-40 h-40 text-[#91A779]" />
+          <BotanicalSprig className="w-24 h-24 sm:w-32 sm:h-32 xl:w-40 xl:h-40 text-[#7E9666]" />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
+        {/* 2. Top-Right Corner Branch */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -top-3 -right-4 sm:top-2 sm:right-1 lg:top-4 lg:right-3 opacity-30 lg:opacity-40 rotate-[16deg]"
+        >
+          <BotanicalBranchSmall className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 text-[#455E44]" />
+        </div>
+
+        {/* 3. Mid-Right Outer Edge Leaf (Desktop Margin) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 right-1 2xl:right-4 opacity-35 rotate-[38deg] hidden xl:block"
+        >
+          <BotanicalLeafSingle className="w-16 h-16 text-[#7E9666]" />
+        </div>
+
+        {/* 4. Bottom-Left Outer Corner Leaf */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -bottom-3 -left-3 sm:bottom-1 sm:left-2 lg:bottom-3 lg:left-4 opacity-30 lg:opacity-40 -rotate-[26deg]"
+        >
+          <BotanicalLeafSingle className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 text-[#455E44]" />
+        </div>
+
+        {/* 5. Bottom-Right Outer Corner Sprig */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -bottom-4 -right-4 sm:-bottom-2 sm:right-1 lg:bottom-2 lg:right-4 opacity-30 lg:opacity-40 rotate-[166deg]"
+        >
+          <BotanicalSprig className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 text-[#7E9666]" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Column: Editorial Headline & Primary Action */}
             <div className="lg:col-span-6 space-y-7">
@@ -319,14 +419,20 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Large Editorial Environmental Photograph */}
+            {/* Right Column: Interactive Editorial Environmental Photograph */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden border border-[#E5EBD8] bg-[#E5EBD8] shadow-[0_24px_60px_rgba(48,56,50,0.09)] aspect-[4/3] lg:aspect-[5/4]">
+              <div
+                onPointerEnter={handleHeroPointerEnter}
+                onPointerMove={handleHeroPointerMove}
+                onPointerLeave={handleHeroPointerLeave}
+                className="relative rounded-2xl overflow-hidden border border-[#E5EBD8] bg-[#E5EBD8] shadow-[0_24px_60px_rgba(35,43,37,0.12)] aspect-[4/3] lg:aspect-[5/4]"
+              >
                 <img
+                  ref={heroImageRef}
                   src={heroForestImg}
                   alt="Misty evergreen forest and mountain ridges at dawn"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover will-change-transform"
                 />
               </div>
             </div>

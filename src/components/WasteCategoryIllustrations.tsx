@@ -65,6 +65,87 @@ export const BotanicalSprig: React.FC<{ className?: string }> = ({
   </svg>
 );
 
+export const BotanicalLeafSingle: React.FC<{ className?: string }> = ({
+  className = 'w-20 h-20 text-[#7E9666]',
+}) => (
+  <svg
+    viewBox="0 0 120 120"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={className}
+  >
+    <path
+      d="M24 98C26 56 54 24 98 20C94 64 66 94 24 98Z"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      strokeLinejoin="round"
+      fill="currentColor"
+      fillOpacity="0.09"
+    />
+    <path
+      d="M18 104C42 80 64 56 90 28"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+    />
+    <path
+      d="M46 76C45 64 48 54 54 46"
+      stroke="currentColor"
+      strokeWidth="1"
+      strokeLinecap="round"
+      opacity="0.7"
+    />
+    <path
+      d="M58 64C70 63 80 59 86 52"
+      stroke="currentColor"
+      strokeWidth="1"
+      strokeLinecap="round"
+      opacity="0.7"
+    />
+  </svg>
+);
+
+export const BotanicalBranchSmall: React.FC<{ className?: string }> = ({
+  className = 'w-28 h-28 text-[#455E44]',
+}) => (
+  <svg
+    viewBox="0 0 160 160"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    className={className}
+  >
+    <path
+      d="M28 136C56 108 86 78 132 28"
+      stroke="currentColor"
+      strokeWidth="1.2"
+      strokeLinecap="round"
+    />
+    <path
+      d="M60 104C42 96 36 80 42 64C58 70 68 84 60 104Z"
+      stroke="currentColor"
+      strokeWidth="1.15"
+      fill="currentColor"
+      fillOpacity="0.08"
+    />
+    <path
+      d="M84 80C102 86 118 78 126 62C108 56 92 64 84 80Z"
+      stroke="currentColor"
+      strokeWidth="1.15"
+      fill="currentColor"
+      fillOpacity="0.08"
+    />
+    <path
+      d="M104 58C96 42 98 28 112 20C120 34 118 48 104 58Z"
+      stroke="currentColor"
+      strokeWidth="1.15"
+      fill="currentColor"
+      fillOpacity="0.08"
+    />
+  </svg>
+);
+
 export const WasteCategoryIllustration: React.FC<{
   category: WasteCategoryVisualKey;
   className?: string;

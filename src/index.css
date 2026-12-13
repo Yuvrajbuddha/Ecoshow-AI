@@ -2,36 +2,36 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-forest: #30483B;
-  --color-deep-sage: #526B50;
-  --color-soft-olive: #91A779;
-  --color-pale-sage: #E5EBD8;
-  --color-warm-cream: #F0F0E7;
-  --color-muted-grey: #777E79;
-  --color-charcoal: #303832;
+  --color-forest: #263C30;
+  --color-deep-sage: #455E44;
+  --color-soft-olive: #7E9666;
+  --color-pale-sage: #D8E0C9;
+  --color-warm-cream: #E6E7DC;
+  --color-muted-grey: #5F6861;
+  --color-charcoal: #232B25;
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
   :root {
-    --brand-forest: #30483B;
-    --brand-sage: #526B50;
-    --brand-olive: #91A779;
-    --brand-pale-sage: #E5EBD8;
-    --brand-cream: #F0F0E7;
+    --brand-forest: #263C30;
+    --brand-sage: #455E44;
+    --brand-olive: #7E9666;
+    --brand-pale-sage: #D8E0C9;
+    --brand-cream: #E6E7DC;
     --brand-white: #FFFFFF;
-    --ink: #303832;
-    --muted: #777E79;
+    --ink: #232B25;
+    --muted: #5F6861;
   }
 
   html {
-    background: #F0F0E7;
+    background: #E6E7DC;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #F0F0E7;
+    background-color: #E6E7DC;
     color: var(--ink);
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -97,7 +97,51 @@
 }
 
 .premium-shell {
-  background-color: #F0F0E7;
+  background-color: #E6E7DC;
+}
+
+/* Subtly richer light-mode tones (zero-specificity scope preserves hover & dark mode cleanly) */
+:where(:root:not(.dark) .premium-shell) .bg-\[\#F0F0E7\] {
+  background-color: #E6E7DC;
+}
+:where(:root:not(.dark) .premium-shell) .bg-\[\#F0F0E7\]\/95 {
+  background-color: rgba(230, 231, 220, 0.95);
+}
+:where(:root:not(.dark) .premium-shell) .bg-\[\#F0F0E7\]\/65 {
+  background-color: rgba(230, 231, 220, 0.72);
+}
+:where(:root:not(.dark) .premium-shell) .bg-\[\#F0F0E7\]\/60 {
+  background-color: rgba(230, 231, 220, 0.68);
+}
+:where(:root:not(.dark) .premium-shell) .bg-\[\#E5EBD8\] {
+  background-color: #D8E0C9;
+}
+:where(:root:not(.dark) .premium-shell) .bg-\[\#E5EBD8\]\/45 {
+  background-color: rgba(216, 224, 201, 0.56);
+}
+:where(:root:not(.dark) .premium-shell) .bg-\[\#30483B\] {
+  background-color: #263C30;
+}
+:where(:root:not(.dark) .premium-shell) .hover\:bg-\[\#526B50\]:hover {
+  background-color: #3D563D;
+}
+:where(:root:not(.dark) .premium-shell) .text-\[\#303832\] {
+  color: #232B25;
+}
+:where(:root:not(.dark) .premium-shell) .text-\[\#30483B\] {
+  color: #243A2E;
+}
+:where(:root:not(.dark) .premium-shell) .text-\[\#526B50\] {
+  color: #425B41;
+}
+:where(:root:not(.dark) .premium-shell) .text-\[\#777E79\] {
+  color: #5C655E;
+}
+:where(:root:not(.dark) .premium-shell) .border-\[\#E5EBD8\] {
+  border-color: #D5DEC6;
+}
+:where(:root:not(.dark) .premium-shell) .border-\[\#91A779\] {
+  border-color: #7E9666;
 }
 
 .dark body,
@@ -184,7 +228,7 @@
 }
 
 .eyebrow {
-  color: #526B50;
+  color: #425B41;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
