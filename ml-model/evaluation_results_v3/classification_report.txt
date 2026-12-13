@@ -1,0 +1,21 @@
+ECOSORT AI - MODEL CLASSIFICATION REPORT
+============================================================
+Overall Accuracy: 90.37%
+Macro F1 Score  : 0.8996
+Weighted F1     : 0.9050
+
+              precision    recall  f1-score   support
+
+     plastic     0.8857    0.8611    0.8732        72
+       paper     0.9506    0.8851    0.9167        87
+   cardboard     0.9655    0.9180    0.9412        61
+       glass     0.8889    0.8421    0.8649        76
+       metal     0.7703    0.9194    0.8382        62
+     organic     0.9841    1.0000    0.9920        62
+     e_waste     0.9583    0.9583    0.9583        24
+   hazardous     1.0000    0.9767    0.9882        43
+       other     0.6800    0.7727    0.7234        22
+
+    accuracy                         0.9037       509
+   macro avg     0.8982    0.9037    0.8996       509
+weighted avg     0.9090    0.9037    0.9050       509
