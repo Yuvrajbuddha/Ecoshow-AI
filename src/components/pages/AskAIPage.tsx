@@ -118,15 +118,13 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-8 space-y-6">
-      {/* Header & RAG Architecture Pill */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">🌿</span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] tracking-[-0.035em]">
-              Ask EcoSort AI
-            </h1>
-          </div>
+      {/* Header & RAG Architecture Trigger */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5EBD8]">
+        <div className="space-y-1.5">
+          <p className="eyebrow">AI Disposal Assistant</p>
+          <h1 className="font-editorial font-medium text-3xl sm:text-4xl text-[#303832]">
+            Ask EcoSort AI
+          </h1>
           <p className="text-[#777E79] text-sm">
             Your personal waste-sorting and circular economy assistant.
           </p>

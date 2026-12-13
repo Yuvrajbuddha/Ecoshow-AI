@@ -1,28 +1,24 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActiveTab } from '../types';
 import {
-  Camera,
-  MessageSquare,
-  BarChart3,
-  MapPin,
   BookOpen,
-  ShieldCheck,
-  Flame,
-  Menu,
-  X,
+  Camera,
+  ChevronDown,
   Leaf,
-  Layers,
-  Search,
-  Sun,
+  MapPin,
+  Menu,
+  MessageSquare,
   Moon,
-  Bell,
+  Search,
+  ShieldCheck,
+  Sun,
+  X,
 } from 'lucide-react';
 
 interface NavbarProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
-  streakDays: number;
-  isDemoMode: boolean;
+  onStartScan: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onOpenCommandPalette: () => void;
@@ -31,202 +27,381 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
-  streakDays,
+  onStartScan,
   theme,
   onToggleTheme,
   onOpenCommandPalette,
 }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
+  const exploreRef = useRef<HTMLDivElement>(null);
 
-  const navItems: { tab: ActiveTab; label: string; icon: React.ReactNode }[] = [
-    { tab: 'home', label: 'Home', icon: null },
-    { tab: 'scan', label: 'Scan Waste', icon: <Camera className="w-4 h-4 text-[#526B50]" /> },
-    { tab: 'history', label: 'History Gallery', icon: <Layers className="w-4 h-4 text-[#526B50]" /> },
-    { tab: 'chat', label: 'Ask AI', icon: <MessageSquare className="w-4 h-4 text-[#526B50]" /> },
-    { tab: 'impact', label: 'My Impact', icon: <BarChart3 className="w-4 h-4 text-[#526B50]" /> },
-    { tab: 'guide', label: 'Waste Guide', icon: <BookOpen className="w-4 h-4 text-[#526B50]" /> },
-    { tab: 'centers', label: 'Disposal Centers', icon: <MapPin className="w-4 h-4 text-[#526B50]" /> },
-  ];
+  const isExploreActive =
+    activeTab === 'guide' ||
+    activeTab === 'centers' ||
+    activeTab === 'responsible-ai';
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        exploreRef.current &&
+        !exploreRef.current.contains(event.target as Node)
+      ) {
+        setExploreOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setExploreOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const handleNavigate = (tab: ActiveTab) => {
+    if (tab === 'scan') {
+      onStartScan();
+    } else {
+      setActiveTab(tab);
+    }
+    setExploreOpen(false);
+    setMobileMenuOpen(false);
+  };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-xl border-b border-[#E5EBD8] transition-all shadow-[0_1px_14px_rgba(48,56,50,0.04)]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between">
-        {/* Brand Logo */}
+    <header className="sticky top-0 z-40 w-full bg-[#F0F0E7]/95 backdrop-blur-md border-b border-[#E5EBD8]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-6">
+        {/* Left: Brand Wordmark */}
         <button
           id="nav-logo-btn"
-          onClick={() => setActiveTab('home')}
-          className="flex items-center gap-2.5 group text-left focus:outline-none"
+          type="button"
+          onClick={() => handleNavigate('home')}
+          className="flex items-center gap-2.5 text-left shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#526B50] rounded-lg py-1"
         >
-          <div className="w-10 h-10 rounded-[14px] bg-[#30483B] flex items-center justify-center text-white shadow-lg shadow-[#30483B]/20 group-hover:scale-105 transition-all duration-200 border border-[#91A779]/30">
-            <Leaf className="w-5 h-5 text-[#E5EBD8] fill-[#91A779]/35" />
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-extrabold text-[19px] tracking-[-0.03em] text-[#303832]">
-                EcoSort<span className="text-[#526B50]">AI</span>
-              </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-full bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/40">
-                Multimodal • IBM AI
-              </span>
-            </div>
-            <p className="text-[10px] text-[#777E79] font-semibold tracking-wide hidden sm:block">
-              AI sustainability intelligence
-            </p>
-          </div>
+          <span className="w-8 h-8 rounded-lg bg-[#30483B] flex items-center justify-center text-[#E5EBD8]">
+            <Leaf className="w-4 h-4" />
+          </span>
+          <span className="font-editorial font-semibold text-xl tracking-tight text-[#303832]">
+            EcoSort <span className="text-[#526B50]">AI</span>
+          </span>
         </button>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-0.5">
-          {navItems.map((item) => {
+        {/* Center: Five Clean Editorial Navigation Items */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-7"
+        >
+          {[
+            { id: 'nav-link-home', tab: 'home' as ActiveTab, label: 'Home' },
+            { id: 'nav-link-scan', tab: 'scan' as ActiveTab, label: 'AI Scan' },
+            {
+              id: 'nav-link-history',
+              tab: 'history' as ActiveTab,
+              label: 'My Activity',
+            },
+            {
+              id: 'nav-link-impact',
+              tab: 'impact' as ActiveTab,
+              label: 'Impact',
+            },
+          ].map((item) => {
             const isActive = activeTab === item.tab;
             return (
               <button
                 key={item.tab}
-                id={`nav-link-${item.tab}`}
-                onClick={() => setActiveTab(item.tab)}
-                className={`px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-150 flex items-center gap-1.5 ${
+                id={item.id}
+                type="button"
+                onClick={() => handleNavigate(item.tab)}
+                className={`relative py-2 text-sm whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
-                    ? 'bg-[#E5EBD8] text-[#30483B] font-bold border border-[#91A779]/45 shadow-xs'
-                    : 'text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]'
+                    ? 'text-[#30483B] font-semibold'
+                    : 'text-[#777E79] hover:text-[#303832] font-medium'
                 }`}
               >
-                {item.icon}
                 <span>{item.label}</span>
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#30483B] rounded-full"
+                  />
+                )}
               </button>
             );
           })}
+
+          {/* Explore Dropdown */}
+          <div ref={exploreRef} className="relative">
+            <button
+              id="nav-link-explore"
+              type="button"
+              onClick={() => setExploreOpen((open) => !open)}
+              aria-expanded={exploreOpen}
+              aria-haspopup="menu"
+              className={`relative py-2 text-sm whitespace-nowrap shrink-0 transition-colors duration-150 inline-flex items-center gap-1.5 ${
+                isExploreActive || exploreOpen
+                  ? 'text-[#30483B] font-semibold'
+                  : 'text-[#777E79] hover:text-[#303832] font-medium'
+              }`}
+            >
+              <span>Explore</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                  exploreOpen ? 'rotate-180' : ''
+                }`}
+              />
+              {isExploreActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#30483B] rounded-full"
+                />
+              )}
+            </button>
+
+            {exploreOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 mt-3 w-64 rounded-xl bg-white border border-[#E5EBD8] shadow-lg p-2 z-50 dark-panel"
+              >
+                <button
+                  id="nav-dropdown-guide"
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleNavigate('guide')}
+                  className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
+                    activeTab === 'guide'
+                      ? 'bg-[#E5EBD8] text-[#30483B]'
+                      : 'text-[#303832] hover:bg-[#F0F0E7]'
+                  }`}
+                >
+                  <BookOpen className="w-4 h-4 text-[#526B50] mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-sm font-semibold leading-tight">
+                      Waste Guide
+                    </div>
+                    <div className="text-xs text-[#777E79] mt-0.5">
+                      Material rules &amp; recycling codes
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  id="nav-dropdown-centers"
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleNavigate('centers')}
+                  className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
+                    activeTab === 'centers'
+                      ? 'bg-[#E5EBD8] text-[#30483B]'
+                      : 'text-[#303832] hover:bg-[#F0F0E7]'
+                  }`}
+                >
+                  <MapPin className="w-4 h-4 text-[#526B50] mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-sm font-semibold leading-tight">
+                      Disposal Center
+                    </div>
+                    <div className="text-xs text-[#777E79] mt-0.5">
+                      Verified local drop-off points
+                    </div>
+                  </div>
+                </button>
+
+                <div className="my-2 border-t border-[#E5EBD8]" />
+
+                <div className="px-3 py-1 text-[11px] font-medium text-[#777E79]">
+                  Advanced Tools
+                </div>
+
+                <button
+                  id="nav-dropdown-audit"
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleNavigate('responsible-ai')}
+                  className={`w-full flex items-start gap-3 px-3 py-2 rounded-lg text-left transition-colors ${
+                    activeTab === 'responsible-ai'
+                      ? 'bg-[#E5EBD8] text-[#30483B]'
+                      : 'text-[#303832] hover:bg-[#F0F0E7]'
+                  }`}
+                >
+                  <ShieldCheck className="w-4 h-4 text-[#526B50] mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-sm font-medium leading-tight">
+                      Audit &amp; Responsible AI
+                    </div>
+                    <div className="text-xs text-[#777E79] mt-0.5">
+                      Transparency &amp; safety governance
+                    </div>
+                  </div>
+                </button>
+              </div>
+            )}
+          </div>
         </nav>
 
-        {/* Right Actions (Streak, Responsible AI, Quick Scan CTA) */}
-        <div className="hidden sm:flex items-center gap-2">
+        {/* Right: Search Icon, Compact Ask AI, Theme Toggle, Start Scan CTA */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
+            id="nav-search-btn"
             type="button"
             onClick={onOpenCommandPalette}
-            className="hidden xl:flex items-center gap-2 rounded-xl border border-[#E5EBD8] bg-[#F0F0E7]/70 px-3 py-2 text-xs font-semibold text-[#777E79] transition-colors hover:border-[#91A779] hover:text-[#30483B]"
-            aria-label="Open command palette"
-          >
-            <Search className="w-3.5 h-3.5" />
-            <span>Search</span>
-            <kbd className="ml-2 rounded border border-[#E5EBD8] bg-white px-1.5 py-0.5 text-[9px] text-[#777E79]">⌘K</kbd>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenCommandPalette}
-            className="xl:hidden rounded-xl p-2 text-[#777E79] hover:bg-[#F0F0E7] hover:text-[#30483B]"
-            aria-label="Open command palette"
+            className="w-9 h-9 rounded-lg text-[#777E79] hover:text-[#30483B] hover:bg-[#E5EBD8]/70 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#526B50]"
+            aria-label="Search EcoSort AI"
+            title="Search (⌘K)"
           >
             <Search className="w-4 h-4" />
           </button>
+
+          <button
+            id="nav-ask-ai-btn"
+            type="button"
+            onClick={() => handleNavigate('chat')}
+            className={`h-9 px-3 rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 border ${
+              activeTab === 'chat'
+                ? 'bg-[#E5EBD8] text-[#30483B] border-[#91A779]'
+                : 'bg-white hover:bg-[#E5EBD8]/60 text-[#303832] border-[#E5EBD8]'
+            }`}
+            aria-label="Ask AI Assistant"
+          >
+            <MessageSquare className="w-3.5 h-3.5 text-[#526B50]" />
+            <span className="hidden sm:inline">Ask AI</span>
+          </button>
+
           <button
             type="button"
             onClick={onToggleTheme}
-            className="rounded-xl p-2 text-[#777E79] hover:bg-[#F0F0E7] hover:text-[#30483B]"
+            className="hidden sm:flex w-9 h-9 rounded-lg text-[#777E79] hover:text-[#30483B] hover:bg-[#E5EBD8]/70 items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#526B50]"
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
           >
-            {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            {theme === 'light' ? (
+              <Moon className="w-4 h-4" />
+            ) : (
+              <Sun className="w-4 h-4" />
+            )}
           </button>
+
           <button
+            id="nav-start-scan-btn"
             type="button"
-            className="relative hidden xl:flex rounded-xl p-2 text-[#777E79] hover:bg-[#F0F0E7] hover:text-[#30483B]"
-            aria-label="Notifications"
-            title="Notifications"
+            onClick={() => handleNavigate('scan')}
+            className="hidden sm:inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#30483B] focus-visible:ring-offset-2"
           >
-            <Bell className="w-4 h-4" />
-            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#91A779]" />
-          </button>
-          {/* Streak Indicator */}
-          <div
-            title="Sustainable Sorting Streak"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F0F0E7] border border-[#E5EBD8] text-[#303832] text-xs font-bold shadow-xs"
-          >
-            <Flame className="w-4 h-4 text-[#526B50] fill-[#91A779]/50" />
-            <span>{streakDays}d Streak</span>
-          </div>
-
-          {/* Responsible AI Link */}
-          <button
-            id="nav-responsible-ai-btn"
-            onClick={() => setActiveTab('responsible-ai')}
-            className={`px-3 py-2 rounded-xl text-xs font-semibold border flex items-center gap-1.5 transition-all ${
-              activeTab === 'responsible-ai'
-                ? 'bg-[#30483B] text-white border-[#30483B] shadow-xs'
-                : 'text-[#777E79] border-[#E5EBD8] hover:bg-[#F0F0E7] hover:text-[#303832]'
-            }`}
-            title="Responsible AI & Transparency Principles"
-          >
-            <ShieldCheck className={`w-4 h-4 ${activeTab === 'responsible-ai' ? 'text-[#E5EBD8]' : 'text-[#526B50]'}`} />
-            <span className="hidden xl:inline">Responsible AI</span>
+            <Camera className="w-3.5 h-3.5" />
+            <span>Start Scan</span>
           </button>
 
-          {/* Primary Quick CTA: Scan Waste */}
-          <button
-            id="nav-cta-scan"
-            onClick={() => setActiveTab('scan')}
-            className="px-4 py-2.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white text-sm font-bold shadow-md shadow-[#30483B]/20 hover:shadow-lg transition-all flex items-center gap-2 active:scale-95 border border-[#526B50]/30"
-          >
-            <Camera className="w-4 h-4" />
-            <span>Scan Waste</span>
-          </button>
-        </div>
-
-        {/* Mobile Hamburger Toggle */}
-        <div className="flex sm:hidden items-center gap-2">
-          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/40 text-xs font-bold">
-            <Flame className="w-3.5 h-3.5 text-[#526B50] fill-[#91A779]/50" />
-            <span>{streakDays}d</span>
-          </div>
+          {/* Compact Mobile Menu Toggle */}
           <button
             id="mobile-hamburger-btn"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl text-[#303832] hover:text-[#30483B] hover:bg-[#F0F0E7] focus:outline-none transition-colors"
-            aria-label="Toggle Navigation Menu"
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="lg:hidden w-9 h-9 rounded-lg text-[#303832] hover:text-[#30483B] hover:bg-[#E5EBD8]/70 flex items-center justify-center transition-colors"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile dropdown menu (when open) */}
+      {/* Compact Mobile & Tablet Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-b border-[#E5EBD8] bg-white/95 backdrop-blur-md px-4 pt-2 pb-4 space-y-1.5 shadow-xl animate-in slide-in-from-top-2">
-          {navItems.map((item) => (
+        <div className="lg:hidden border-t border-[#E5EBD8] bg-white px-4 py-4 space-y-1.5 shadow-lg">
+          {[
+            { tab: 'home' as ActiveTab, label: 'Home' },
+            { tab: 'scan' as ActiveTab, label: 'AI Scan' },
+            { tab: 'history' as ActiveTab, label: 'My Activity' },
+            { tab: 'impact' as ActiveTab, label: 'Impact' },
+          ].map((item) => (
             <button
               key={item.tab}
-              onClick={() => {
-                setActiveTab(item.tab);
-                setMobileMenuOpen(false);
-              }}
-              className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 transition-colors ${
+              type="button"
+              onClick={() => handleNavigate(item.tab)}
+              className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 activeTab === item.tab
-                  ? 'bg-[#E5EBD8] text-[#30483B] border border-[#91A779]/40'
+                  ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
                   : 'text-[#303832] hover:bg-[#F0F0E7]'
               }`}
             >
-              {item.icon}
-              <span>{item.label}</span>
+              {item.label}
             </button>
           ))}
-          <div className="pt-2 border-t border-[#E5EBD8] flex items-center justify-between">
+
+          <div className="pt-2 mt-2 border-t border-[#E5EBD8] space-y-1">
+            <div className="px-3.5 py-1 text-xs font-medium text-[#777E79]">
+              Explore
+            </div>
             <button
-              onClick={() => {
-                setActiveTab('responsible-ai');
-                setMobileMenuOpen(false);
-              }}
-              className="px-3 py-2 text-xs font-semibold text-[#777E79] hover:text-[#303832] flex items-center gap-1.5"
+              type="button"
+              onClick={() => handleNavigate('guide')}
+              className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2.5 transition-colors ${
+                activeTab === 'guide'
+                  ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
+                  : 'text-[#303832] hover:bg-[#F0F0E7]'
+              }`}
+            >
+              <BookOpen className="w-4 h-4 text-[#526B50]" />
+              <span>Waste Guide</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('centers')}
+              className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2.5 transition-colors ${
+                activeTab === 'centers'
+                  ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
+                  : 'text-[#303832] hover:bg-[#F0F0E7]'
+              }`}
+            >
+              <MapPin className="w-4 h-4 text-[#526B50]" />
+              <span>Disposal Center</span>
+            </button>
+          </div>
+
+          <div className="pt-3 mt-2 border-t border-[#E5EBD8] flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => handleNavigate('responsible-ai')}
+              className={`px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2 transition-colors ${
+                activeTab === 'responsible-ai'
+                  ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
+                  : 'text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]'
+              }`}
             >
               <ShieldCheck className="w-4 h-4 text-[#526B50]" />
-              <span>Responsible AI Principles</span>
+              <span>Advanced Tools: Audit</span>
             </button>
 
             <button
+              type="button"
               onClick={() => {
-                setActiveTab('scan');
+                onToggleTheme();
                 setMobileMenuOpen(false);
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-[#30483B] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs"
+              className="px-3 py-2 rounded-lg text-xs font-medium text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7] inline-flex items-center gap-1.5"
             >
-              <Camera className="w-3.5 h-3.5" />
-              <span>Scan</span>
+              {theme === 'light' ? (
+                <>
+                  <Moon className="w-3.5 h-3.5" />
+                  <span>Dark</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="w-3.5 h-3.5" />
+                  <span>Light</span>
+                </>
+              )}
             </button>
           </div>
         </div>

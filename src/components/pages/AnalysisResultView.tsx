@@ -352,7 +352,7 @@ export const AnalysisResultView: React.FC<AnalysisResultViewProps> = ({
                 <span className="text-xs text-[#91A779]">•</span>
                 <span className="text-xs font-semibold text-[#777E79]">{result.material}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif]">
+              <h2 className="font-editorial font-medium text-3xl sm:text-4xl text-[#303832]">
                 {result.detectedItem}
               </h2>
 
@@ -586,7 +586,7 @@ export const AnalysisResultView: React.FC<AnalysisResultViewProps> = ({
                 <span className="text-xs uppercase tracking-wider font-bold text-[#777E79]">
                   Target Destination Bin
                 </span>
-                <h3 className={`text-xl sm:text-2xl font-black font-['Space_Grotesk',sans-serif] ${binTheme.textColor}`}>
+                <h3 className={`font-editorial font-medium text-2xl sm:text-3xl ${binTheme.textColor}`}>
                   {binTheme.name}
                 </h3>
               </div>
@@ -751,7 +751,7 @@ export const AnalysisResultView: React.FC<AnalysisResultViewProps> = ({
                 />
               </svg>
               <div className="absolute flex flex-col items-center">
-                <span className="text-2xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
+                <span className="font-editorial text-2xl font-medium text-[#303832] tabular-nums">
                   {result.ecoActionScore}
                 </span>
                 <span className="text-[10px] text-[#777E79] font-bold">/100</span>

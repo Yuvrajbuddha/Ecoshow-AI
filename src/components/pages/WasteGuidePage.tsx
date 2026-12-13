@@ -423,16 +423,13 @@ export const WasteGuidePage: React.FC = () => {
       </AnimatePresence>
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50 mb-1">
-            <BookOpen className="w-3.5 h-3.5 text-[#526B50]" />
-            <span>Master Knowledge Base</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5EBD8]">
+        <div className="space-y-2">
+          <p className="eyebrow">Master Knowledge Base</p>
+          <h1 className="font-editorial font-medium text-3xl sm:text-4xl text-[#303832]">
             Waste Segregation Guide
           </h1>
-          <p className="text-[#777E79] text-sm">
+          <p className="text-[#777E79] text-sm max-w-2xl">
             Everything you need to know about material streams, resin numbers, and contamination prevention.
           </p>
         </div>

@@ -199,14 +199,11 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
       {/* 1. HEADER & CONTROLS */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50">
-            <Layers className="w-3.5 h-3.5 text-[#526B50]" />
-            <span>Visual Sorting Archive</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif]">
-            Recycling History Gallery
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E5EBD8]">
+        <div className="space-y-2">
+          <p className="eyebrow">My Activity · Visual Sorting Archive</p>
+          <h1 className="font-editorial font-medium text-3xl sm:text-4xl text-[#303832]">
+            Scan History &amp; Gallery
           </h1>
           <p className="text-[#777E79] text-sm max-w-2xl">
             Revisit your scanned items, classification tags, and verified circular disposal instructions from previous sorting efforts.
@@ -262,57 +259,57 @@ export const RecyclingHistoryGalleryPage: React.FC<RecyclingHistoryGalleryPagePr
       {/* 2. GALLERY SUMMARY STATS AT A GLANCE */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#E5EBD8] border border-[#91A779]/50 flex items-center justify-center text-xl shrink-0">
-            📸
+          <div className="w-10 h-10 rounded-xl bg-[#E5EBD8] text-[#30483B] flex items-center justify-center shrink-0">
+            <Camera className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#777E79]">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#777E79]">
               Archived Scans
             </div>
-            <div className="text-xl sm:text-2xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
-              {scans.length} Items
+            <div className="font-editorial text-2xl sm:text-3xl text-[#303832] tabular-nums">
+              {scans.length}
             </div>
           </div>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8] flex items-center justify-center text-xl shrink-0">
-            🌱
+          <div className="w-10 h-10 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8] text-[#526B50] flex items-center justify-center shrink-0">
+            <Leaf className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#777E79]">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#777E79]">
               CO₂e Diverted
             </div>
-            <div className="text-xl sm:text-2xl font-black text-[#30483B] font-['Space_Grotesk',sans-serif]">
+            <div className="font-editorial text-2xl sm:text-3xl text-[#30483B] tabular-nums">
               +{galleryMetrics.totalCarbon} kg
             </div>
           </div>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#E5EBD8] border border-[#91A779]/50 flex items-center justify-center text-xl shrink-0">
-            🎯
+          <div className="w-10 h-10 rounded-xl bg-[#E5EBD8] text-[#30483B] flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#777E79]">
-              Avg AI Confidence
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#777E79]">
+              Avg Confidence
             </div>
-            <div className="text-xl sm:text-2xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
-              {galleryMetrics.avgConfidence}%
+            <div className="font-editorial text-2xl sm:text-3xl text-[#303832] tabular-nums">
+              {scans.length > 0 ? `${galleryMetrics.avgConfidence}%` : '—'}
             </div>
           </div>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#E5EBD8] shadow-xs flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8] flex items-center justify-center text-xl shrink-0">
-            ♻️
+          <div className="w-10 h-10 rounded-xl bg-[#F0F0E7] border border-[#E5EBD8] text-[#526B50] flex items-center justify-center shrink-0">
+            <Recycle className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#777E79]">
-              Top Recycled Stream
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#777E79]">
+              Top Stream
             </div>
-            <div className="text-xl sm:text-2xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
-              {galleryMetrics.topCategory}
+            <div className="font-editorial text-2xl sm:text-3xl text-[#303832]">
+              {scans.length > 0 ? galleryMetrics.topCategory : '—'}
             </div>
           </div>
         </div>

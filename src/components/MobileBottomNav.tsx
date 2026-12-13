@@ -1,220 +1,231 @@
 import React, { useState } from 'react';
 import { ActiveTab } from '../types';
 import {
-  Home,
-  Camera,
-  MessageSquare,
   BarChart3,
-  MoreHorizontal,
-  MapPin,
   BookOpen,
+  Camera,
+  Compass,
+  History,
+  Home,
+  MapPin,
+  MessageSquare,
   ShieldCheck,
   X,
-  Layers,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
 
 interface MobileBottomNavProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
+  onStartScan: () => void;
 }
 
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   activeTab,
   setActiveTab,
+  onStartScan,
 }) => {
-  const [moreDrawerOpen, setMoreDrawerOpen] = useState(false);
+  const [exploreSheetOpen, setExploreSheetOpen] = useState(false);
+
+  const isExploreActive =
+    exploreSheetOpen ||
+    activeTab === 'guide' ||
+    activeTab === 'centers' ||
+    activeTab === 'chat' ||
+    activeTab === 'responsible-ai';
+
+  const handleNavigate = (tab: ActiveTab) => {
+    if (tab === 'scan') {
+      onStartScan();
+    } else {
+      setActiveTab(tab);
+    }
+    setExploreSheetOpen(false);
+  };
 
   return (
     <>
-      {/* More Drawer Overlay & Sheet */}
-      <AnimatePresence>
-        {moreDrawerOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMoreDrawerOpen(false)}
-              className="fixed inset-0 z-50 bg-[#303832]/45 backdrop-blur-xs lg:hidden"
-            />
-            <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="fixed bottom-0 inset-x-0 z-50 bg-white rounded-t-3xl p-6 border-t border-[#E5EBD8] shadow-2xl lg:hidden max-h-[80vh] overflow-y-auto"
-            >
-              <div className="flex items-center justify-between pb-4 border-b border-[#E5EBD8]">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">🌿</span>
-                  <h3 className="font-bold text-[#303832] text-base">EcoSort AI Tools</h3>
+      {/* Explore Sheet Overlay */}
+      {exploreSheetOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            onClick={() => setExploreSheetOpen(false)}
+            className="absolute inset-0 bg-[#303832]/40 backdrop-blur-xs"
+          />
+          <div className="absolute bottom-0 inset-x-0 bg-white rounded-t-2xl p-5 border-t border-[#E5EBD8] shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E5EBD8]">
+              <h3 className="font-semibold text-[#303832] text-sm">
+                Explore &amp; Tools
+              </h3>
+              <button
+                id="mobile-drawer-close"
+                type="button"
+                onClick={() => setExploreSheetOpen(false)}
+                className="w-8 h-8 rounded-lg text-[#777E79] hover:text-[#303832] bg-[#F0F0E7] flex items-center justify-center"
+                aria-label="Close explore menu"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-1.5">
+              <button
+                id="mobile-drawer-guide"
+                type="button"
+                onClick={() => handleNavigate('guide')}
+                className={`w-full p-3 rounded-xl border text-left transition-colors flex items-center gap-3 ${
+                  activeTab === 'guide'
+                    ? 'bg-[#E5EBD8] border-[#91A779]/60 text-[#30483B]'
+                    : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832]'
+                }`}
+              >
+                <BookOpen className="w-4 h-4 text-[#526B50] shrink-0" />
+                <div>
+                  <div className="font-semibold text-sm">Waste Guide</div>
+                  <div className="text-xs text-[#777E79]">
+                    Material rules and recycling codes
+                  </div>
                 </div>
-                <button
-                  id="mobile-drawer-close"
-                  onClick={() => setMoreDrawerOpen(false)}
-                  className="p-1.5 rounded-full text-[#777E79] hover:text-[#303832] bg-[#F0F0E7]"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+              </button>
+
+              <button
+                id="mobile-drawer-centers"
+                type="button"
+                onClick={() => handleNavigate('centers')}
+                className={`w-full p-3 rounded-xl border text-left transition-colors flex items-center gap-3 ${
+                  activeTab === 'centers'
+                    ? 'bg-[#E5EBD8] border-[#91A779]/60 text-[#30483B]'
+                    : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832]'
+                }`}
+              >
+                <MapPin className="w-4 h-4 text-[#526B50] shrink-0" />
+                <div>
+                  <div className="font-semibold text-sm">Disposal Center</div>
+                  <div className="text-xs text-[#777E79]">
+                    Find nearby verified drop-off points
+                  </div>
+                </div>
+              </button>
+
+              <button
+                id="mobile-drawer-chat"
+                type="button"
+                onClick={() => handleNavigate('chat')}
+                className={`w-full p-3 rounded-xl border text-left transition-colors flex items-center gap-3 ${
+                  activeTab === 'chat'
+                    ? 'bg-[#E5EBD8] border-[#91A779]/60 text-[#30483B]'
+                    : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832]'
+                }`}
+              >
+                <MessageSquare className="w-4 h-4 text-[#526B50] shrink-0" />
+                <div>
+                  <div className="font-semibold text-sm">Ask AI Assistant</div>
+                  <div className="text-xs text-[#777E79]">
+                    Quick answers for disposal questions
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <div className="pt-2 border-t border-[#E5EBD8]">
+              <div className="text-[11px] font-medium text-[#777E79] mb-1.5 px-1">
+                Advanced Tools
               </div>
+              <button
+                id="mobile-drawer-responsible-ai"
+                type="button"
+                onClick={() => handleNavigate('responsible-ai')}
+                className={`w-full p-2.5 rounded-xl text-left transition-colors flex items-center gap-2.5 text-xs font-medium ${
+                  activeTab === 'responsible-ai'
+                    ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
+                    : 'text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]'
+                }`}
+              >
+                <ShieldCheck className="w-4 h-4 text-[#526B50] shrink-0" />
+                <span>Audit &amp; Responsible AI</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
-              <div className="grid grid-cols-2 gap-3 py-4">
-                <button
-                  id="mobile-drawer-history"
-                  onClick={() => {
-                    setActiveTab('history');
-                    setMoreDrawerOpen(false);
-                  }}
-                  className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
-                    activeTab === 'history'
-                      ? 'bg-[#E5EBD8] border-[#91A779] text-[#30483B]'
-                      : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832] hover:bg-[#E5EBD8]/60'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-[#30483B] text-[#E5EBD8] flex items-center justify-center">
-                    <Layers className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-sm">History Gallery</div>
-                    <div className="text-xs text-[#777E79]">Visual scan archive</div>
-                  </div>
-                </button>
-
-                <button
-                  id="mobile-drawer-centers"
-                  onClick={() => {
-                    setActiveTab('centers');
-                    setMoreDrawerOpen(false);
-                  }}
-                  className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
-                    activeTab === 'centers'
-                      ? 'bg-[#E5EBD8] border-[#91A779] text-[#30483B]'
-                      : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832] hover:bg-[#E5EBD8]/60'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-[#526B50] text-white flex items-center justify-center">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-sm">Disposal Centers</div>
-                    <div className="text-xs text-[#777E79]">Find nearby drop-offs</div>
-                  </div>
-                </button>
-
-                <button
-                  id="mobile-drawer-guide"
-                  onClick={() => {
-                    setActiveTab('guide');
-                    setMoreDrawerOpen(false);
-                  }}
-                  className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
-                    activeTab === 'guide'
-                      ? 'bg-[#E5EBD8] border-[#91A779] text-[#30483B]'
-                      : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832] hover:bg-[#E5EBD8]/60'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-[#91A779] text-[#303832] flex items-center justify-center">
-                    <BookOpen className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-sm">Waste Guide</div>
-                    <div className="text-xs text-[#777E79]">Recycling rules & codes</div>
-                  </div>
-                </button>
-
-                <button
-                  id="mobile-drawer-responsible-ai"
-                  onClick={() => {
-                    setActiveTab('responsible-ai');
-                    setMoreDrawerOpen(false);
-                  }}
-                  className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col gap-2 ${
-                    activeTab === 'responsible-ai'
-                      ? 'bg-[#E5EBD8] border-[#91A779] text-[#30483B]'
-                      : 'bg-[#F0F0E7] border-[#E5EBD8] text-[#303832] hover:bg-[#E5EBD8]/60'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-xl bg-[#303832] text-[#E5EBD8] flex items-center justify-center">
-                    <ShieldCheck className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-sm">Responsible AI</div>
-                    <div className="text-xs text-[#777E79]">Ethics & safety principles</div>
-                  </div>
-                </button>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* Persistent Bottom Bar */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-[#E5EBD8] py-2 px-3 lg:hidden shadow-[0_-8px_30px_rgba(48,56,50,0.08)]">
-        <div className="flex items-center justify-around relative">
-          {/* Home */}
+      {/* Compact 5-Item Mobile Bottom Navigation */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5EBD8] px-2 py-1.5 lg:hidden"
+      >
+        <div className="grid grid-cols-5 items-center max-w-md mx-auto">
           <button
             id="mobile-nav-home"
-            onClick={() => setActiveTab('home')}
-            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors ${
-              activeTab === 'home' ? 'text-[#30483B] font-bold' : 'text-[#777E79] hover:text-[#303832]'
+            type="button"
+            onClick={() => handleNavigate('home')}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg transition-colors ${
+              activeTab === 'home'
+                ? 'text-[#30483B] font-semibold'
+                : 'text-[#777E79]'
             }`}
           >
-            <Home className="w-5 h-5" />
-            <span className="text-[11px]">Home</span>
+            <Home className="w-4 h-4" />
+            <span className="text-[11px] leading-none">Home</span>
           </button>
 
-          {/* Ask AI */}
           <button
-            id="mobile-nav-chat"
-            onClick={() => setActiveTab('chat')}
-            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors ${
-              activeTab === 'chat' ? 'text-[#30483B] font-bold' : 'text-[#777E79] hover:text-[#303832]'
+            id="mobile-nav-activity"
+            type="button"
+            onClick={() => handleNavigate('history')}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg transition-colors ${
+              activeTab === 'history'
+                ? 'text-[#30483B] font-semibold'
+                : 'text-[#777E79]'
             }`}
           >
-            <MessageSquare className="w-5 h-5" />
-            <span className="text-[11px]">Ask AI</span>
+            <History className="w-4 h-4" />
+            <span className="text-[11px] leading-none">Activity</span>
           </button>
 
-          {/* Center Prominent Scan Button */}
-          <div className="-mt-6">
-            <button
-              id="mobile-nav-scan-cta"
-              onClick={() => setActiveTab('scan')}
-              className="w-14 h-14 rounded-[18px] bg-[#30483B] hover:bg-[#526B50] text-white flex items-center justify-center shadow-lg shadow-[#30483B]/30 active:scale-95 transition-transform border-4 border-white"
-              aria-label="Scan Waste"
-            >
-              <Camera className="w-6 h-6" />
-            </button>
-          </div>
+          <button
+            id="mobile-nav-scan-cta"
+            type="button"
+            onClick={() => handleNavigate('scan')}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl transition-colors ${
+              activeTab === 'scan'
+                ? 'bg-[#30483B] text-white font-semibold'
+                : 'bg-[#E5EBD8] text-[#30483B] font-semibold'
+            }`}
+            aria-label="AI Scan"
+          >
+            <Camera className="w-4 h-4" />
+            <span className="text-[11px] leading-none">AI Scan</span>
+          </button>
 
-          {/* Impact */}
           <button
             id="mobile-nav-impact"
-            onClick={() => setActiveTab('impact')}
-            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors ${
-              activeTab === 'impact' ? 'text-[#30483B] font-bold' : 'text-[#777E79] hover:text-[#303832]'
+            type="button"
+            onClick={() => handleNavigate('impact')}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg transition-colors ${
+              activeTab === 'impact'
+                ? 'text-[#30483B] font-semibold'
+                : 'text-[#777E79]'
             }`}
           >
-            <BarChart3 className="w-5 h-5" />
-            <span className="text-[11px]">Impact</span>
+            <BarChart3 className="w-4 h-4" />
+            <span className="text-[11px] leading-none">Impact</span>
           </button>
 
-          {/* More Drawer Trigger */}
           <button
-            id="mobile-nav-more"
-            onClick={() => setMoreDrawerOpen(true)}
-            className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors ${
-              moreDrawerOpen || ['centers', 'guide', 'responsible-ai', 'history'].includes(activeTab)
-                ? 'text-[#30483B] font-bold'
-                : 'text-[#777E79] hover:text-[#303832]'
+            id="mobile-nav-explore"
+            type="button"
+            onClick={() => setExploreSheetOpen(true)}
+            className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg transition-colors ${
+              isExploreActive
+                ? 'text-[#30483B] font-semibold'
+                : 'text-[#777E79]'
             }`}
           >
-            <MoreHorizontal className="w-5 h-5" />
-            <span className="text-[11px]">More</span>
+            <Compass className="w-4 h-4" />
+            <span className="text-[11px] leading-none">Explore</span>
           </button>
         </div>
-      </div>
+      </nav>
     </>
   );
 };

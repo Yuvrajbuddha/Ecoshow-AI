@@ -18,13 +18,10 @@ export const ResponsibleAIPage: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
       {/* Header */}
-      <div className="space-y-3 pb-6 border-b border-[#E5EBD8]">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#526B50]" />
-          <span>AI Ethics & Environmental Governance</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif]">
-          Responsible AI & Transparency Framework
+      <div className="space-y-2.5 pb-6 border-b border-[#E5EBD8]">
+        <p className="eyebrow">AI Ethics &amp; Environmental Governance</p>
+        <h1 className="font-editorial font-medium text-3xl sm:text-5xl text-[#303832] leading-tight">
+          Responsible AI &amp; Transparency Framework
         </h1>
         <p className="text-[#777E79] text-sm sm:text-base leading-relaxed max-w-3xl">
           EcoSort AI is designed under strict ethical principles to prevent waste contamination, protect public health, ensure carbon accounting honesty, and safeguard user privacy.
@@ -66,7 +63,7 @@ export const ResponsibleAIPage: React.FC = () => {
 
       {/* 5 CORE RESPONSIBLE AI PILLARS */}
       <div className="space-y-4">
-        <h2 className="text-xl font-extrabold text-[#303832] font-['Space_Grotesk',sans-serif]">
+        <h2 className="font-editorial font-medium text-2xl text-[#303832]">
           5 Core Ethical Pillars
         </h2>
 

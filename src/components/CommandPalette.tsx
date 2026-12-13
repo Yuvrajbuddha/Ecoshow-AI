@@ -4,6 +4,7 @@ import {
   BookOpen,
   Camera,
   Command,
+  History,
   Leaf,
   MapPin,
   MessageSquare,
@@ -21,13 +22,14 @@ interface CommandPaletteProps {
 }
 
 const commands: Array<{ tab: ActiveTab; label: string; description: string; icon: React.ReactNode; keywords: string }> = [
-  { tab: 'scan', label: 'Scan waste', description: 'Identify an item with AI', icon: <Camera className="w-4 h-4" />, keywords: 'camera image classify upload' },
-  { tab: 'impact', label: 'Open impact dashboard', description: 'Review your sustainability metrics', icon: <BarChart3 className="w-4 h-4" />, keywords: 'analytics carbon points stats' },
-  { tab: 'chat', label: 'Ask EcoSort AI', description: 'Get grounded disposal guidance', icon: <MessageSquare className="w-4 h-4" />, keywords: 'assistant question help' },
-  { tab: 'centers', label: 'Find disposal centers', description: 'Explore nearby drop-off options', icon: <MapPin className="w-4 h-4" />, keywords: 'map recycling location' },
-  { tab: 'guide', label: 'Browse waste guide', description: 'Learn material-specific rules', icon: <BookOpen className="w-4 h-4" />, keywords: 'education materials recycle' },
-  { tab: 'responsible-ai', label: 'Responsible AI', description: 'Review safety and transparency', icon: <ShieldCheck className="w-4 h-4" />, keywords: 'privacy safety ethics' },
-  { tab: 'home', label: 'Go to home', description: 'Return to the EcoSort overview', icon: <Leaf className="w-4 h-4" />, keywords: 'landing overview' },
+  { tab: 'scan', label: 'AI Scan', description: 'Upload or capture waste to identify disposal rules', icon: <Camera className="w-4 h-4" />, keywords: 'camera image classify upload scan' },
+  { tab: 'history', label: 'My Activity', description: 'View recent scans, history, and visual gallery', icon: <History className="w-4 h-4" />, keywords: 'history gallery recent scans log' },
+  { tab: 'impact', label: 'Impact', description: 'Review waste statistics and environmental progress', icon: <BarChart3 className="w-4 h-4" />, keywords: 'analytics carbon points stats impact' },
+  { tab: 'guide', label: 'Waste Guide', description: 'Learn material-specific recycling rules', icon: <BookOpen className="w-4 h-4" />, keywords: 'education materials recycle guide explore' },
+  { tab: 'centers', label: 'Disposal Center', description: 'Find nearby verified drop-off locations', icon: <MapPin className="w-4 h-4" />, keywords: 'map recycling location center drop-off explore' },
+  { tab: 'chat', label: 'Ask AI', description: 'Get source-backed disposal guidance', icon: <MessageSquare className="w-4 h-4" />, keywords: 'assistant question help chat' },
+  { tab: 'responsible-ai', label: 'Audit & Responsible AI', description: 'Advanced tools for transparency and safety', icon: <ShieldCheck className="w-4 h-4" />, keywords: 'audit privacy safety ethics advanced' },
+  { tab: 'home', label: 'Home', description: 'Return to the EcoSort overview', icon: <Leaf className="w-4 h-4" />, keywords: 'landing overview home' },
 ];
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({

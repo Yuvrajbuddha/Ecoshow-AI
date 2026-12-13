@@ -871,15 +871,12 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-6 sm:py-10 space-y-8">
       {/* Header */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50">
-          <Sparkles className="w-3.5 h-3.5 text-[#526B50]" />
-          <span>Multimodal EcoSort AI</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-[#303832] tracking-[-0.04em]">
-          What are you throwing away?
+        <p className="eyebrow">AI Waste Identification</p>
+        <h1 className="font-editorial font-medium text-3xl sm:text-5xl text-[#303832] leading-tight text-balance">
+          What are you sorting today?
         </h1>
-        <p className="text-[#777E79] text-sm sm:text-base max-w-xl mx-auto">
-          Choose your input method below to get instant waste category, bin recommendation, recyclability, and certified disposal instructions.
+        <p className="text-[#777E79] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+          Upload a photo, describe an item, or attach a packaging specification to receive accurate waste classification and disposal guidance.
         </p>
 
         {/* PRIMARY MULTIMODAL MODE SELECTOR: Upload Image | Enter Text | Upload Document */}
@@ -1117,7 +1114,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
               )}
 
               <div className="space-y-1.5">
-                <h3 className="text-xl sm:text-2xl font-bold text-[#303832] font-['Space_Grotesk',sans-serif]">
+                <h3 className="font-editorial font-medium text-2xl sm:text-3xl text-[#303832]">
                   {activeAnalysisMode === 'image' && 'Analyzing item in photo...'}
                   {activeAnalysisMode === 'text' && 'Understanding waste description...'}
                   {activeAnalysisMode === 'document' && 'Extracting waste specifications...'}
@@ -1254,7 +1251,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                           </div>
 
                           <div className="space-y-1.5">
-                            <h3 className="text-xl sm:text-2xl font-bold text-[#303832] font-['Space_Grotesk',sans-serif]">
+                            <h3 className="font-editorial font-medium text-2xl sm:text-3xl text-[#303832]">
                               Drop your waste image here
                             </h3>
                             <p className="text-[#777E79] text-sm">
@@ -1357,7 +1354,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         <Type className="w-6 h-6" />
                       </div>
                       <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#303832] font-['Space_Grotesk',sans-serif]">
+                        <h2 className="font-editorial font-medium text-xl sm:text-2xl text-[#303832]">
                           Describe Your Waste Item
                         </h2>
                         <p className="text-xs sm:text-sm text-[#777E79]">
@@ -1631,7 +1628,7 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         <FileText className="w-6 h-6" />
                       </div>
                       <div>
-                        <h2 className="text-lg sm:text-xl font-bold text-[#303832] font-['Space_Grotesk',sans-serif]">
+                        <h2 className="font-editorial font-medium text-xl sm:text-2xl text-[#303832]">
                           Upload Waste Document or Spec Sheet
                         </h2>
                         <p className="text-xs sm:text-sm text-[#777E79]">

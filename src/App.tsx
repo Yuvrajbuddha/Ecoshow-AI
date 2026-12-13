@@ -111,6 +111,11 @@ export default function App() {
     setActiveTab('scan');
   };
 
+  const handleStartScan = () => {
+    setCurrentAnalysis(null);
+    setActiveTab('scan');
+  };
+
   const handleResetScan = () => {
     setCurrentAnalysis(null);
   };
@@ -196,12 +201,8 @@ export default function App() {
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
-        setActiveTab={(tab) => {
-          setActiveTab(tab);
-          // If navigating away from scan, we can keep or reset analysis
-        }}
-        streakDays={metrics.streakDays}
-        isDemoMode={isDemoMode}
+        setActiveTab={setActiveTab}
+        onStartScan={handleStartScan}
         theme={theme}
         onToggleTheme={() => setTheme((current) => current === 'light' ? 'dark' : 'light')}
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
@@ -213,14 +214,21 @@ export default function App() {
           {activeTab === 'home' && (
             <motion.div
               key="home"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
             >
               <HomePage
                 setActiveTab={setActiveTab}
-                onSelectSampleScan={handleAnalysisComplete}
+                onStartScan={handleStartScan}
+                onAnalysisComplete={handleAnalysisComplete}
+                recentScans={recentScans}
+                metrics={metrics}
+                onSelectScan={(item) => {
+                  setCurrentAnalysis(item);
+                  setActiveTab('scan');
+                }}
               />
             </motion.div>
           )}
@@ -349,56 +357,68 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#E5EBD8] bg-white py-12 mt-16 text-[#777E79] text-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <footer className="border-t border-[#E5EBD8] bg-white py-12 text-[#777E79] text-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2.5">
-              <span className="text-xl">🌿</span>
-              <span className="font-extrabold text-base tracking-tight text-[#303832] font-['Space_Grotesk',sans-serif]">
-                EcoSort<span className="text-[#526B50]">AI</span>
+              <span className="font-editorial font-semibold text-base tracking-tight text-[#303832]">
+                EcoSort <span className="text-[#526B50]">AI</span>
               </span>
-              <span className="text-[#91A779]">|</span>
-              <span className="text-[#777E79]">AI-Powered Circular Waste Intelligence</span>
+              <span className="text-[#91A779]">·</span>
+              <span className="text-[#777E79]">Smart Waste Identification &amp; Disposal Guidance</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#777E79]">
+            <div className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#777E79]">
               <button
-                onClick={() => setActiveTab('responsible-ai')}
-                className="hover:text-[#30483B] flex items-center gap-1 transition-colors"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#526B50]" />
-                Responsible AI & Ethics
-              </button>
-              <button
+                type="button"
                 onClick={() => setActiveTab('guide')}
                 className="hover:text-[#30483B] transition-colors"
               >
                 Waste Guide
               </button>
               <button
+                type="button"
                 onClick={() => setActiveTab('centers')}
                 className="hover:text-[#30483B] transition-colors"
               >
-                Drop-off Locator
+                Disposal Center
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('responsible-ai')}
+                className="hover:text-[#30483B] flex items-center gap-1 transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[#526B50]" />
+                <span>Advanced Tools: Audit</span>
               </button>
             </div>
           </div>
 
-          <div className="border-t border-[#E5EBD8] pt-6 text-[#777E79] text-[11px] text-center sm:text-left">
+          <div className="border-t border-[#E5EBD8] pt-5 text-[#777E79] text-[11px] text-center sm:text-left">
             <p>
-              Aligned with UN Sustainable Development Goals (SDG 11 & SDG 12). Guidelines serve as general circular principles; verify local municipal drop-off rules.
+              Aligned with UN Sustainable Development Goals (SDG 11 &amp; SDG 12). Verify local municipal sorting rules when needed.
             </p>
           </div>
         </div>
       </footer>
 
       {/* Mobile Bottom Navigation */}
-      <MobileBottomNav activeTab={activeTab} setActiveTab={setActiveTab} />
+      <MobileBottomNav
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        onStartScan={handleStartScan}
+      />
       <CommandPalette
         open={isCommandPaletteOpen}
         activeTab={activeTab}
         onClose={() => setIsCommandPaletteOpen(false)}
-        onNavigate={setActiveTab}
+        onNavigate={(tab) => {
+          if (tab === 'scan') {
+            handleStartScan();
+          } else {
+            setActiveTab(tab);
+          }
+        }}
       />
     </div>
   );

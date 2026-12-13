@@ -271,16 +271,13 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
       </AnimatePresence>
 
       {/* Header & Streak Badge & Download Impact Report Button */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E5EBD8]">
-        <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E5EBD8] text-[#30483B] text-xs font-bold border border-[#91A779]/50 mb-1">
-            <TrendingUp className="w-3.5 h-3.5 text-[#526B50]" />
-            <span>Environmental Impact Analytics</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#303832] tracking-[-0.035em]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E5EBD8]">
+        <div className="space-y-2">
+          <p className="eyebrow">Environmental Impact Analytics</p>
+          <h1 className="font-editorial font-medium text-3xl sm:text-4xl text-[#303832]">
             Your Sustainability Journey
           </h1>
-          <p className="text-[#777E79] text-sm">
+          <p className="text-[#777E79] text-sm max-w-2xl">
             Real-time tracking of waste diverted, circular segregation compliance, and ecological streak.
           </p>
         </div>
@@ -433,8 +430,8 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
               <div className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#91A779]">
                 Active Streak
               </div>
-              <div className="text-base sm:text-lg font-black font-['Space_Grotesk',sans-serif]">
-                {metrics.streakDays} Day Eco Streak 🌱
+              <div className="font-editorial text-lg sm:text-xl font-medium tabular-nums">
+                {metrics.streakDays} Day Eco Streak
               </div>
             </div>
           </div>
@@ -453,11 +450,11 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
             <span>Items Sorted</span>
             <span className="p-1.5 rounded-lg bg-[#E5EBD8] text-[#30483B]">♻️</span>
           </div>
-          <div className="text-3xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
+          <div className="font-editorial text-3xl sm:text-4xl text-[#303832] tabular-nums">
             {metrics.correctlySorted || metrics.itemsScanned}
           </div>
           <div className="text-xs text-[#526B50] font-medium flex items-center gap-1">
-            <span>↑ Verified sustainable disposal</span>
+            <span>Verified sustainable disposal</span>
           </div>
         </motion.div>
 
@@ -472,9 +469,9 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
             <span>CO₂ Saved (kg)</span>
             <Leaf className="w-4 h-4 text-[#526B50]" />
           </div>
-          <div className="text-3xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
+          <div className="font-editorial text-3xl sm:text-4xl text-[#303832] tabular-nums">
             {metrics.totalCarbonSavedKg.toFixed(1)}{' '}
-            <span className="text-base font-normal text-[#777E79]">kg CO₂e</span>
+            <span className="font-sans text-sm font-normal text-[#777E79]">kg CO₂e</span>
           </div>
           <div className="text-xs text-[#526B50] font-medium">
             Avoided landfill emissions
@@ -490,12 +487,12 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
         >
           <div className="flex items-center justify-between text-[#777E79] text-xs font-bold uppercase tracking-wider">
             <span>Accuracy Rate</span>
-            <span className="p-1.5 rounded-lg bg-[#F0F0E7] text-[#30483B] border border-[#E5EBD8]">🎯</span>
+            <CheckCircle2 className="w-4 h-4 text-[#526B50]" />
           </div>
-          <div className="text-3xl font-black text-[#303832] font-['Space_Grotesk',sans-serif]">
+          <div className="font-editorial text-3xl sm:text-4xl text-[#303832] tabular-nums">
             {metrics.itemsScanned > 0
               ? `${Math.min(98, Math.round((metrics.correctlySorted / Math.max(1, metrics.itemsScanned)) * 100))}%`
-              : '96%'}
+              : '—'}
           </div>
           <div className="text-xs text-[#526B50] font-medium">
             Stream segregation precision
@@ -507,14 +504,14 @@ export const ImpactDashboardPage: React.FC<ImpactDashboardPageProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="p-5 rounded-2xl bg-gradient-to-br from-[#30483B] to-[#303832] text-white shadow-md space-y-2 border border-[#526B50]/60"
+          className="p-5 rounded-2xl bg-[#30483B] text-white shadow-sm space-y-2 border border-[#526B50]/60"
         >
           <div className="flex items-center justify-between text-[#91A779] text-xs font-bold uppercase tracking-wider">
             <span>Current Streak</span>
-            <Flame className="w-4 h-4 text-[#E5EBD8] fill-[#91A779]" />
+            <Flame className="w-4 h-4 text-[#E5EBD8]" />
           </div>
-          <div className="text-3xl font-black text-white font-['Space_Grotesk',sans-serif]">
-            {metrics.streakDays} <span className="text-base font-normal text-[#91A779]">Days</span>
+          <div className="font-editorial text-3xl sm:text-4xl text-white tabular-nums">
+            {metrics.streakDays} <span className="font-sans text-sm font-normal text-[#E5EBD8]">Days</span>
           </div>
           <div className="text-[11px] text-[#E5EBD8] font-normal">
             Active daily sorting habit
