@@ -5,6 +5,7 @@ import { aiService } from '../../services/AIService';
 import { SAMPLE_WASTE_ITEMS } from '../../services/sampleData';
 import { optimizeImageForAI } from '../../lib/imageOptimizer';
 import { ProductQRScanner } from '../ProductQRScanner';
+import { CameraCaptureModal, isMobileDevice } from '../CameraCaptureModal';
 import {
   lookupProductByCode,
   convertProductToAnalysisResult
@@ -114,8 +115,10 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedMimeType, setSelectedMimeType] = useState<string>('image/jpeg');
   const [cameraActive, setCameraActive] = useState(false);
-  const [cameraFacing, setCameraFacing] = useState<'user' | 'environment'>('environment');
-  const [cameraBlocked, setCameraBlocked] = useState(false);
+  const [capturedPhoto, setCapturedPhoto] = useState<{
+    file: File;
+    previewUrl: string;
+  } | null>(null);
 
   // Text mode states
   const [textContent, setTextContent] = useState('');
@@ -157,8 +160,6 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraCaptureInputRef = useRef<HTMLInputElement>(null);
   const docFileInputRef = useRef<HTMLInputElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const streamRef = useRef<MediaStream | null>(null);
 
   // Dynamic analysis steps depending on modality
   const getStepsForMode = (mode: InputMode) => {
@@ -193,10 +194,19 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
   // Stop camera and voice recording on unmount
   useEffect(() => {
     return () => {
-      stopCamera();
+      setCameraActive(false);
       stopVoiceRecording(false);
     };
   }, []);
+
+  // Revoke object URL when captured photo changes or unmounts
+  useEffect(() => {
+    return () => {
+      if (capturedPhoto?.previewUrl) {
+        URL.revokeObjectURL(capturedPhoto.previewUrl);
+      }
+    };
+  }, [capturedPhoto]);
 
   // ─────────────────────────────────────────────────────────────────────────
   // IMAGE HANDLING
@@ -205,8 +215,39 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
     const file = e.target.files?.[0];
     e.target.value = '';
     if (file) {
+      setCapturedPhoto(null);
       processImageFile(file);
     }
+  };
+
+  const handleCapturedFile = (file: File) => {
+    setErrorMessage(null);
+    if (!file || file.size <= 0) {
+      setErrorMessage('Captured image appears empty. Please retake the photo or upload an image.');
+      return;
+    }
+    const previewUrl = URL.createObjectURL(file);
+    setCapturedPhoto({ file, previewUrl });
+  };
+
+  const handleCameraInputSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (file) {
+      handleCapturedFile(file);
+    }
+  };
+
+  const handleRemoveCapturedPhoto = () => {
+    setCapturedPhoto(null);
+    setErrorMessage(null);
+  };
+
+  const handleAnalyzeCapturedPhoto = () => {
+    if (!capturedPhoto) return;
+    const fileToAnalyze = capturedPhoto.file;
+    setCapturedPhoto(null);
+    processImageFile(fileToAnalyze);
   };
 
   const processImageFile = async (file: File) => {
@@ -309,105 +350,21 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
     }
   };
 
-  // Camera handling
-  const startCamera = async () => {
+  // Camera handling: native rear camera on mobile, live webcam modal on desktop/laptop
+  const startCamera = () => {
     setErrorMessage(null);
-    setCameraBlocked(false);
 
-    if (!navigator?.mediaDevices?.getUserMedia) {
+    if (isMobileDevice()) {
       cameraCaptureInputRef.current?.click();
       return;
     }
 
-    try {
-      if (streamRef.current) {
-        stopCamera();
-      }
-
-      let stream: MediaStream;
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { 
-            facingMode: cameraFacing,
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
-          },
-          audio: false,
-        });
-      } catch (constraintErr: any) {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: true,
-          audio: false,
-        });
-      }
-
-      streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch((err) => console.warn('Video autoplay notice:', err));
-      }
-      setCameraActive(true);
-    } catch (err: any) {
-      console.warn('Camera access unavailable:', err);
-      setCameraActive(false);
-      setCameraBlocked(true);
-      setErrorMessage('Camera access was denied or unavailable. Opening device camera / photo selector instead.');
-      setTimeout(() => {
-        cameraCaptureInputRef.current?.click();
-      }, 120);
-    }
+    setCameraActive(true);
   };
 
-  const stopCamera = () => {
-    if (streamRef.current) {
-      streamRef.current.getTracks().forEach((track) => track.stop());
-      streamRef.current = null;
-    }
-    setCameraActive(false);
-  };
-
-  const toggleCameraFacing = () => {
-    const nextFacing = cameraFacing === 'environment' ? 'user' : 'environment';
-    setCameraFacing(nextFacing);
-    stopCamera();
-    setTimeout(() => {
-      startCamera();
-    }, 200);
-  };
-
-  const capturePhoto = async () => {
-    if (!videoRef.current) return;
-    const video = videoRef.current;
-    
-    if (video.videoWidth <= 0 || video.videoHeight <= 0 || video.readyState < 2) {
-      setErrorMessage('Camera preview is still preparing frames. Please wait a second and press the shutter again.');
-      return;
-    }
-
-    const width = video.videoWidth;
-    const height = video.videoHeight;
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    ctx.drawImage(video, 0, 0, width, height);
-
-    stopCamera();
-    const rawDataUrl = canvas.toDataURL('image/jpeg', 0.9);
-    
-    try {
-      setIsAnalyzing(true);
-      setActiveAnalysisMode('image');
-      const optimized = await optimizeImageForAI(rawDataUrl, 1024, 0.88);
-      setSelectedImage(optimized.dataUrl);
-      setSelectedMimeType(optimized.mimeType);
-      runImageAnalysis(optimized.dataUrl, optimized.mimeType, undefined, userHint);
-    } catch (err) {
-      setSelectedImage(rawDataUrl);
-      setSelectedMimeType('image/jpeg');
-      runImageAnalysis(rawDataUrl, 'image/jpeg', undefined, userHint);
-    }
+  const handleRetakePhoto = () => {
+    setCapturedPhoto(null);
+    startCamera();
   };
 
   const runImageAnalysis = async (
@@ -952,33 +909,11 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
             <AlertCircle className="w-5 h-5 text-[#30483B] shrink-0 mt-0.5" />
             <div className="space-y-2 flex-1">
               <p className="font-medium text-[#303832] leading-snug">{errorMessage}</p>
-              {cameraBlocked && inputMode === 'image' && (
-                <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <button
-                    type="button"
-                    onClick={() => cameraCaptureInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-bold shadow-xs transition-all active:scale-95"
-                  >
-                    <Camera className="w-3.5 h-3.5" />
-                    <span>Snap / Pick Photo</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#F0F0E7] text-[#303832] border border-[#91A779]/50 text-xs font-semibold transition-all active:scale-95"
-                  >
-                    <Upload className="w-3.5 h-3.5 text-[#526B50]" />
-                    <span>Upload Image File</span>
-                  </button>
-                </div>
-              )}
             </div>
           </div>
           <button
-            onClick={() => {
-              setErrorMessage(null);
-              setCameraBlocked(false);
-            }}
+            type="button"
+            onClick={() => setErrorMessage(null)}
             className="text-[#526B50] hover:text-[#303832] self-start sm:self-center p-1 rounded-lg hover:bg-white/60 transition-colors"
             title="Dismiss notice"
           >
@@ -987,58 +922,13 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
         </motion.div>
       )}
 
-      {/* Camera Stream Overlay Modal */}
-      {cameraActive && (
-        <div className="fixed inset-0 z-50 bg-[#303832]/90 flex items-center justify-center p-4">
-          <div className="relative w-full max-w-lg bg-[#303832] rounded-3xl overflow-hidden border border-[#91A779]/35 shadow-2xl flex flex-col items-center">
-            <div className="absolute top-4 inset-x-4 z-10 flex items-center justify-between text-white">
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#303832]/75 backdrop-blur-md">
-                Live Waste Camera
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={toggleCameraFacing}
-                  className="p-2 rounded-full bg-[#303832]/75 hover:bg-[#30483B] text-white backdrop-blur-md transition-colors"
-                  title="Flip Camera"
-                >
-                  <FlipHorizontal className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={stopCamera}
-                  className="p-2 rounded-full bg-[#303832]/75 hover:bg-[#30483B] text-white backdrop-blur-md transition-colors"
-                  title="Close Camera"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-            </div>
-
-            <div className="relative w-full aspect-4/3 bg-[#303832] flex items-center justify-center overflow-hidden">
-              <video
-                ref={videoRef}
-                autoPlay
-                playsInline
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-8 border-2 border-[#91A779]/80 border-dashed rounded-2xl pointer-events-none flex items-center justify-center">
-                <div className="text-[#E5EBD8] text-xs font-bold bg-[#303832]/75 px-3 py-1 rounded-full backdrop-blur-xs">
-                  Center Item in Frame
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 bg-[#30483B] w-full flex items-center justify-center">
-              <button
-                id="camera-shutter-btn"
-                onClick={capturePhoto}
-                className="w-16 h-16 rounded-full border-4 border-white bg-[#526B50] hover:bg-[#91A779] active:scale-90 transition-transform shadow-lg shadow-[#303832]/40 flex items-center justify-center"
-              >
-                <div className="w-12 h-12 rounded-full bg-white/20" />
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Live Desktop/Laptop Camera Modal */}
+      <CameraCaptureModal
+        isOpen={cameraActive}
+        onClose={() => setCameraActive(false)}
+        onCaptureFile={handleCapturedFile}
+        onFallbackUpload={() => fileInputRef.current?.click()}
+      />
 
       {/* Main Analysis Screen / Input Container */}
       <div className="relative">
@@ -1238,69 +1128,135 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
                         <input
                           ref={cameraCaptureInputRef}
                           type="file"
-                          accept="image/*,.jpg,.jpeg,.png,.webp"
+                          accept="image/*"
                           capture="environment"
-                          onChange={handleFileSelect}
+                          onChange={handleCameraInputSelect}
                           className="hidden"
                           id="camera-capture-input"
                         />
 
-                        <div className="max-w-md mx-auto space-y-6">
-                          <div className="w-20 h-20 mx-auto rounded-3xl bg-[#E5EBD8] border border-[#91A779]/50 text-[#30483B] flex items-center justify-center shadow-xs">
-                            <Camera className="w-10 h-10" />
+                        {capturedPhoto ? (
+                          <div className="max-w-lg mx-auto space-y-5 text-left">
+                            <div className="flex items-center justify-between gap-3">
+                              <div>
+                                <h3 className="font-editorial font-medium text-2xl text-[#303832]">
+                                  Captured photo preview
+                                </h3>
+                                <p className="text-xs text-[#777E79]">
+                                  Review your photo before running AI waste classification
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={handleRemoveCapturedPhoto}
+                                className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7] inline-flex items-center gap-1 transition-colors"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                                <span>Remove</span>
+                              </button>
+                            </div>
+
+                            <div className="rounded-2xl overflow-hidden border border-[#E5EBD8] bg-[#F0F0E7] aspect-4/3">
+                              <img
+                                src={capturedPhoto.previewUrl}
+                                alt="Captured waste item preview"
+                                className="w-full h-full object-contain"
+                              />
+                            </div>
+
+                            <div>
+                              <input
+                                type="text"
+                                id="input-user-hint-image"
+                                value={userHint}
+                                onChange={(e) => setUserHint(e.target.value)}
+                                placeholder="Optional item hint (e.g. wood plank, battery, sauce bottle)"
+                                className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#E5EBD8] bg-[#F0F0E7] focus:bg-white focus:border-[#526B50] focus:outline-hidden text-[#303832] placeholder-[#777E79] transition-all shadow-2xs"
+                              />
+                            </div>
+
+                            <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-1">
+                              <button
+                                type="button"
+                                id="btn-retake-photo"
+                                onClick={handleRetakePhoto}
+                                className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] font-semibold text-sm border border-[#E5EBD8] transition-all flex items-center justify-center gap-2"
+                              >
+                                <RefreshCw className="w-4 h-4 text-[#526B50]" />
+                                <span>Retake Photo</span>
+                              </button>
+
+                              <button
+                                type="button"
+                                id="btn-analyze-captured-photo"
+                                onClick={handleAnalyzeCapturedPhoto}
+                                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-sm shadow-md shadow-[#30483B]/20 transition-all flex items-center justify-center gap-2 active:scale-95"
+                              >
+                                <Sparkles className="w-4 h-4" />
+                                <span>Analyze Waste</span>
+                              </button>
+                            </div>
                           </div>
+                        ) : (
+                          <div className="max-w-md mx-auto space-y-6">
+                            <div className="w-20 h-20 mx-auto rounded-3xl bg-[#E5EBD8] border border-[#91A779]/50 text-[#30483B] flex items-center justify-center shadow-xs">
+                              <Camera className="w-10 h-10" />
+                            </div>
 
-                          <div className="space-y-1.5">
-                            <h3 className="font-editorial font-medium text-2xl sm:text-3xl text-[#303832]">
-                              Drop your waste image here
-                            </h3>
-                            <p className="text-[#777E79] text-sm">
-                              Drag & drop a waste photo, snap with your camera, or select a file
-                            </p>
+                            <div className="space-y-1.5">
+                              <h3 className="font-editorial font-medium text-2xl sm:text-3xl text-[#303832]">
+                                Drop your waste image here
+                              </h3>
+                              <p className="text-[#777E79] text-sm">
+                                Drag & drop a waste photo, snap with your camera, or select a file
+                              </p>
+                            </div>
+
+                            {/* Optional Hint */}
+                            <div className="pt-1 max-w-sm mx-auto">
+                              <input
+                                type="text"
+                                id="input-user-hint-image"
+                                value={userHint}
+                                onChange={(e) => setUserHint(e.target.value)}
+                                placeholder="Optional item hint (e.g. wood plank, battery, sauce bottle)"
+                                className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#E5EBD8] bg-[#F0F0E7] focus:bg-white focus:border-[#526B50] focus:outline-hidden text-[#303832] placeholder-[#777E79] text-center transition-all shadow-2xs"
+                              />
+                            </div>
+
+                            {/* Action Buttons */}
+                            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                              <button
+                                type="button"
+                                id="btn-take-photo"
+                                onClick={startCamera}
+                                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-sm shadow-md shadow-[#30483B]/20 transition-all flex items-center justify-center gap-2 active:scale-95"
+                              >
+                                <Camera className="w-4 h-4" />
+                                <span>Take a Photo</span>
+                              </button>
+
+                              <span className="text-xs text-[#777E79] font-medium">or</span>
+
+                              <button
+                                type="button"
+                                id="btn-upload-image"
+                                onClick={() => fileInputRef.current?.click()}
+                                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] font-semibold text-sm border border-[#E5EBD8] transition-all flex items-center justify-center gap-2 active:scale-95"
+                              >
+                                <Upload className="w-4 h-4 text-[#526B50]" />
+                                <span>Upload Image</span>
+                              </button>
+                            </div>
+
+                            <div className="text-xs text-[#777E79] font-medium flex items-center justify-center gap-2">
+                              <span>Supported formats:</span>
+                              <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">JPG</span>
+                              <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">PNG</span>
+                              <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">WEBP</span>
+                            </div>
                           </div>
-
-                          {/* Optional Hint */}
-                          <div className="pt-1 max-w-sm mx-auto">
-                            <input
-                              type="text"
-                              id="input-user-hint-image"
-                              value={userHint}
-                              onChange={(e) => setUserHint(e.target.value)}
-                              placeholder="Optional item hint (e.g. wood plank, battery, sauce bottle)"
-                              className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#E5EBD8] bg-[#F0F0E7] focus:bg-white focus:border-[#526B50] focus:outline-hidden text-[#303832] placeholder-[#777E79] text-center transition-all shadow-2xs"
-                            />
-                          </div>
-
-                          {/* Action Buttons */}
-                          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-                            <button
-                              id="btn-take-photo"
-                              onClick={startCamera}
-                              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#30483B] hover:bg-[#526B50] text-white font-bold text-sm shadow-md shadow-[#30483B]/20 transition-all flex items-center justify-center gap-2 active:scale-95"
-                            >
-                              <Camera className="w-4 h-4" />
-                              <span>Take a Photo</span>
-                            </button>
-
-                            <span className="text-xs text-[#777E79] font-medium">or</span>
-
-                            <button
-                              id="btn-upload-image"
-                              onClick={() => fileInputRef.current?.click()}
-                              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#F0F0E7] hover:bg-[#E5EBD8] text-[#303832] font-semibold text-sm border border-[#E5EBD8] transition-all flex items-center justify-center gap-2 active:scale-95"
-                            >
-                              <Upload className="w-4 h-4 text-[#526B50]" />
-                              <span>Upload Image</span>
-                            </button>
-                          </div>
-
-                          <div className="text-xs text-[#777E79] font-medium flex items-center justify-center gap-2">
-                            <span>Supported formats:</span>
-                            <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">JPG</span>
-                            <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">PNG</span>
-                            <span className="px-2 py-0.5 rounded-md bg-[#F0F0E7] text-[#303832] font-mono text-[11px]">WEBP</span>
-                          </div>
-                        </div>
+                        )}
                       </div>
 
                       {/* Quick Test Samples */}

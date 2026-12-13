@@ -7,6 +7,7 @@ import {
   WasteCategoryIllustration,
   WasteCategoryVisualKey,
 } from '../WasteCategoryIllustrations';
+import { CameraCaptureModal, isMobileDevice } from '../CameraCaptureModal';
 import heroForestImg from '../../assets/images/hero_misty_forest_1797169029359.jpg';
 import materialsStillLifeImg from '../../assets/images/eco_botanical_materials_1797169029310.jpg';
 import sortingStudioImg from '../../assets/images/eco_sorting_studio_1797169028975.jpg';
@@ -124,6 +125,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [itemHint, setItemHint] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
+  const [cameraModalOpen, setCameraModalOpen] = useState(false);
+  const [captureSource, setCaptureSource] = useState<'camera' | 'upload' | null>(
+    null
+  );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -194,8 +199,29 @@ export const HomePage: React.FC<HomePageProps> = ({
     const file = event.target.files?.[0];
     event.target.value = '';
     if (file) {
+      setCaptureSource('upload');
       prepareImageFile(file);
     }
+  };
+
+  const handleCameraInputChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (file) {
+      setCaptureSource('camera');
+      prepareImageFile(file);
+    }
+  };
+
+  const handleOpenCamera = () => {
+    setScanError(null);
+    if (isMobileDevice()) {
+      cameraInputRef.current?.click();
+      return;
+    }
+    setCameraModalOpen(true);
   };
 
   const handleDrop = (event: React.DragEvent) => {
@@ -203,6 +229,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     setIsDragging(false);
     const file = event.dataTransfer.files?.[0];
     if (file) {
+      setCaptureSource('upload');
       prepareImageFile(file);
     }
   };
@@ -237,6 +264,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const clearSelectedImage = () => {
     setPreviewDataUrl(null);
     setSelectedFileName(null);
+    setCaptureSource(null);
     setScanError(null);
   };
 
@@ -351,11 +379,21 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <input
                   ref={cameraInputRef}
                   type="file"
-                  accept="image/*,.jpg,.jpeg,.png,.webp"
+                  accept="image/*"
                   capture="environment"
-                  onChange={handleFileChange}
+                  onChange={handleCameraInputChange}
                   className="hidden"
                   id="home-camera-capture-input"
+                />
+
+                <CameraCaptureModal
+                  isOpen={cameraModalOpen}
+                  onClose={() => setCameraModalOpen(false)}
+                  onCaptureFile={(file) => {
+                    setCaptureSource('camera');
+                    prepareImageFile(file);
+                  }}
+                  onFallbackUpload={() => fileInputRef.current?.click()}
                 />
 
                 {scanError && (
@@ -386,14 +424,26 @@ export const HomePage: React.FC<HomePageProps> = ({
                           Ready for EcoSort AI classification
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={clearSelectedImage}
-                        disabled={isAnalyzing}
-                        className="text-xs font-medium text-[#777E79] hover:text-[#303832] px-2.5 py-1.5 rounded-lg hover:bg-white transition-colors"
-                      >
-                        Change photo
-                      </button>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {captureSource === 'camera' && (
+                          <button
+                            type="button"
+                            onClick={handleOpenCamera}
+                            disabled={isAnalyzing}
+                            className="text-xs font-medium text-[#30483B] hover:text-[#526B50] px-2.5 py-1.5 rounded-lg hover:bg-white transition-colors"
+                          >
+                            Retake
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={clearSelectedImage}
+                          disabled={isAnalyzing}
+                          className="text-xs font-medium text-[#777E79] hover:text-[#303832] px-2.5 py-1.5 rounded-lg hover:bg-white transition-colors"
+                        >
+                          Remove
+                        </button>
+                      </div>
                     </div>
 
                     <div className="relative rounded-xl overflow-hidden border border-[#E5EBD8] bg-[#E5EBD8] aspect-[16/10] max-h-72">
@@ -485,7 +535,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <button
                         id="home-camera-btn"
                         type="button"
-                        onClick={() => cameraInputRef.current?.click()}
+                        onClick={handleOpenCamera}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-[#E5EBD8]/70 text-[#303832] border border-[#E5EBD8] text-sm font-medium transition-colors"
                       >
                         <Camera className="w-4 h-4 text-[#526B50]" />
