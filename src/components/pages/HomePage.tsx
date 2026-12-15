@@ -10,7 +10,18 @@ import {
   WasteCategoryVisualKey,
 } from '../WasteCategoryIllustrations';
 import { CameraCaptureModal } from '../CameraCaptureModal';
-import heroForestImg from '../../assets/images/hero_misty_forest_1797169029359.jpg';
+import heroAvif1280 from '../../assets/images/hero_forest_uhd_1280.avif';
+import heroAvif1920 from '../../assets/images/hero_forest_uhd_1920.avif';
+import heroAvif2560 from '../../assets/images/hero_forest_uhd_2560.avif';
+import heroAvif3840 from '../../assets/images/hero_forest_uhd_3840.avif';
+import heroWebp1280 from '../../assets/images/hero_forest_uhd_1280.webp';
+import heroWebp1920 from '../../assets/images/hero_forest_uhd_1920.webp';
+import heroWebp2560 from '../../assets/images/hero_forest_uhd_2560.webp';
+import heroWebp3840 from '../../assets/images/hero_forest_uhd_3840.webp';
+import heroJpg1280 from '../../assets/images/hero_forest_uhd_1280.jpg';
+import heroJpg1920 from '../../assets/images/hero_forest_uhd_1920.jpg';
+import heroJpg2560 from '../../assets/images/hero_forest_uhd_2560.jpg';
+import heroJpg3840 from '../../assets/images/hero_forest_uhd_3840.jpg';
 import materialsStillLifeImg from '../../assets/images/eco_botanical_materials_1797169029310.jpg';
 import sortingStudioImg from '../../assets/images/eco_sorting_studio_1797169028975.jpg';
 import mountainValleyImg from '../../assets/images/eco_mountain_valley_1797169029482.jpg';
@@ -37,6 +48,10 @@ interface HomePageProps {
   metrics: ImpactMetrics;
   onSelectScan: (item: WasteAnalysisResult) => void;
 }
+
+const HERO_AVIF_SRCSET = `${heroAvif1280} 1280w, ${heroAvif1920} 1920w, ${heroAvif2560} 2560w, ${heroAvif3840} 3840w`;
+const HERO_WEBP_SRCSET = `${heroWebp1280} 1280w, ${heroWebp1920} 1920w, ${heroWebp2560} 2560w, ${heroWebp3840} 3840w`;
+const HERO_JPG_SRCSET = `${heroJpg1280} 1280w, ${heroJpg1920} 1920w, ${heroJpg2560} 2560w, ${heroJpg3840} 3840w`;
 
 interface WasteCategoryCardItem {
   key: WasteCategoryVisualKey;
@@ -346,13 +361,24 @@ export const HomePage: React.FC<HomePageProps> = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
-          <img
-            ref={heroImageRef}
-            src={heroForestImg}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center will-change-transform brightness-[0.95] contrast-[1.02]"
-          />
+          <picture className="block w-full h-full">
+            <source type="image/avif" srcSet={HERO_AVIF_SRCSET} sizes="100vw" />
+            <source type="image/webp" srcSet={HERO_WEBP_SRCSET} sizes="100vw" />
+            <img
+              ref={heroImageRef}
+              src={heroJpg2560}
+              srcSet={HERO_JPG_SRCSET}
+              sizes="100vw"
+              width={3840}
+              height={2160}
+              alt=""
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center will-change-transform brightness-[0.96] contrast-[1.02]"
+            />
+          </picture>
 
           {/* Subtle warm cream atmospheric readability overlay — keeps forest & fog rich and prominent */}
           <div className="hero-wallpaper-scrim absolute inset-0" />
@@ -674,6 +700,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <img
                     src={materialsStillLifeImg}
                     alt="Clean recyclable glass bottle, folded kraft paper, and eucalyptus sprig on warm stone"
+                    width={1200}
+                    height={896}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -817,6 +847,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <img
                 src={mountainValleyImg}
                 alt="Misty green mountain valley with a clear woodland stream"
+                width={1376}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
@@ -917,6 +951,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <img
                   src={sortingStudioImg}
                   alt="Sunlit natural oak recycling bins and botanical olive tree in a minimalist home studio"
+                  width={1200}
+                  height={896}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
@@ -1036,6 +1074,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                           <img
                             src={scan.imageUrl}
                             alt={scan.detectedItem}
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             className="w-full h-full object-cover"
                           />
@@ -1127,6 +1167,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               <img
                 src={botanicalStudyImg}
                 alt="Fresh olive and eucalyptus branches on warm handmade cotton paper"
+                width={1200}
+                height={896}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
