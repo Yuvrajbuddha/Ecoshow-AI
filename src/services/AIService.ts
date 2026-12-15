@@ -725,41 +725,96 @@ export class AIService {
   }
 
   /**
-   * Sends user questions to server-side AI chat endpoint
+   * Sends user questions (with optional image and conversation history) to server-side AI chat endpoint
    */
   public async sendChatMessage(
     userMessage: string,
     imageBase64?: string,
-    mimeType?: string
-  ): Promise<{ answer: string; ragSources: string[]; isDemoMode: boolean }> {
+    mimeType?: string,
+    history?: Array<{ role: 'user' | 'model'; text: string }>
+  ): Promise<{ answer: string; ragSources: string[]; isDemoMode: boolean; modelUsed?: string }> {
     const apiBase = getApiBaseUrl();
-    try {
-      const res = await fetch(`${apiBase}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userMessage,
-          imageBase64,
-          mimeType,
-        }),
-      });
+    const trimmedMessage = (userMessage || '').trim();
 
-      if (res.ok) {
-        return await res.json();
+    let resolvedMime = mimeType || 'image/jpeg';
+    if (imageBase64 && imageBase64.startsWith('data:')) {
+      const mimeMatch = imageBase64.match(/^data:([^;]+);base64,/);
+      if (mimeMatch && mimeMatch[1]) {
+        resolvedMime = mimeMatch[1];
       }
-    } catch {
-      // offline fallback
+    }
+    if (resolvedMime === 'image/jpg') {
+      resolvedMime = 'image/jpeg';
     }
 
-    // Local RAG fallback
-    const ragDocs = retrieveRagContext(userMessage);
-    const ragSources = ragDocs.map((doc) => doc.topic);
-    const contextSnippet = ragSources.length > 0 ? `\n\n(Local Segregation Rules: ${ragSources.join(', ')})` : '';
+    let res: Response;
+    try {
+      res = await fetch(`${apiBase}/api/chat`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          userMessage: trimmedMessage,
+          imageBase64: imageBase64 || undefined,
+          mimeType: imageBase64 ? resolvedMime : undefined,
+          messages: history && history.length > 0 ? history : undefined,
+        }),
+      });
+    } catch {
+      // Offline / network failure fallback grounded in local RAG knowledge base
+      const ragDocs = retrieveRagContext(trimmedMessage);
+      if (ragDocs.length > 0) {
+        const primary = ragDocs[0];
+        return {
+          answer: [
+            `**${primary.topic}**`,
+            '',
+            primary.summary,
+            '',
+            `• **Disposal:** ${primary.detailedGuidance}`,
+            `• **Precautions:** ${primary.precautions}`,
+            '',
+            `*Local Rule Note:* ${primary.municipalVariationNote}`,
+          ].join('\n'),
+          ragSources: ragDocs.map((doc) => doc.topic),
+          isDemoMode: true,
+        };
+      }
+
+      throw new Error(
+        'Could not reach the EcoSort AI server. Please check your connection and try again.'
+      );
+    }
+
+    let data: any = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+
+    if (!res.ok) {
+      const serverError =
+        (data && typeof data.error === 'string' && data.error.trim()) ||
+        (res.status === 429
+          ? 'Too many requests in a short time. Please wait a moment and try again.'
+          : res.status === 413
+          ? 'Attached image is too large. Please try a smaller photo.'
+          : `Ask AI request failed (HTTP ${res.status}). Please try again.`);
+      throw new Error(serverError);
+    }
+
+    if (!data || typeof data.answer !== 'string' || !data.answer.trim()) {
+      throw new Error('EcoSort AI returned an empty response. Please try asking again.');
+    }
 
     return {
-      answer: `To properly sort this item, check whether it is clean and dry. Recyclable materials (paper, cardboard, plastics #1, #2, #5, aluminum) go into the Blue Bin. Food scraps and organic waste belong in the Green Bin. Soiled containers or items with hazardous chemicals must be handled according to local municipal guidelines.${contextSnippet}`,
-      ragSources: ragSources.length > 0 ? ragSources : ['General Waste Hierarchy'],
-      isDemoMode: true,
+      answer: data.answer,
+      ragSources: Array.isArray(data.ragSources) ? data.ragSources : ['EcoSort Knowledge Base'],
+      isDemoMode: Boolean(data.isDemoMode),
+      modelUsed: data.modelUsed,
     };
   }
 

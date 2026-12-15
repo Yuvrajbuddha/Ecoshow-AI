@@ -11,102 +11,606 @@ export interface WasteKnowledgeDoc {
 
 export const WASTE_KNOWLEDGE_BASE: WasteKnowledgeDoc[] = [
   {
-    id: 'kb-pet-plastic',
-    topic: 'PET Plastic (Resin Code 1)',
+    id: 'kb-blue-bin-guide',
+    topic: 'Blue Bin (Curbside Dry Recyclables) Guide',
     category: 'recyclable',
-    keywords: ['plastic bottle', 'water bottle', 'soda bottle', 'pet', 'polyethylene terephthalate', 'beverage bottle'],
-    summary: 'Clear or tinted rigid bottles commonly used for beverages. Highly recyclable in curbside programs.',
-    detailedGuidance: 'Empty all liquids, rinse out any residues, and crush to save bin space. Bottle caps can usually be screwed back on in modern automated MRFs (Material Recovery Facilities).',
-    precautions: 'Do not include chemical or motor oil bottles even if marked #1, as toxic residues contaminate recycling batches.',
-    municipalVariationNote: 'Some municipalities require caps removed; check local municipal sorting standards.'
+    keywords: [
+      'blue bin',
+      'curbside recycling',
+      'what goes in the blue bin',
+      'what can i recycle',
+      'recyclables',
+      'dry waste',
+      'single stream',
+      'recycling bin',
+    ],
+    summary:
+      'The Blue Bin accepts clean, dry, loose household recyclables: rigid plastics (#1, #2, #5), clean paper and flattened cardboard, aluminum/steel cans, and glass bottles/jars.',
+    detailedGuidance:
+      'Empty and lightly rinse containers, shake dry, flatten cardboard boxes, and place items loose in the bin (never bag recyclables in plastic garbage bags). Keep caps screwed onto empty plastic bottles.',
+    precautions:
+      'Keep out "wish-cycling" contaminants: plastic film/bags, Styrofoam, food-soiled paper, cables/hoses (tanglers), batteries, electronics, ceramics, and diapers.',
+    municipalVariationNote:
+      'Accepted plastic resin numbers (#1–#7) and glass rules vary by city; verify with your local municipal recycling guide.',
+  },
+  {
+    id: 'kb-styrofoam-eps',
+    topic: 'Styrofoam & Expanded Polystyrene (Resin Code #6)',
+    category: 'general',
+    keywords: [
+      'styrofoam',
+      'polystyrene',
+      'eps',
+      'foam cup',
+      'foam container',
+      'packing peanuts',
+      'foam packaging',
+      'resin 6',
+      '#6',
+      'takeout foam',
+    ],
+    summary:
+      'Expanded polystyrene (Styrofoam, #6) is NOT accepted in most curbside blue bins because it is 95% air, brittle, and easily contaminates paper and plastic bales.',
+    detailedGuidance:
+      'Clean white block packaging foam can often be dropped off at specialized EPS densifier/recycling depots or shipping stores (for packing peanuts). Food-soiled foam takeout trays and cups must go into General Waste (Landfill).',
+    precautions:
+      'Never break Styrofoam into loose beads before disposal, and never place it in curbside recycling—it shatters in sorting equipment and ruins other recyclables.',
+    municipalVariationNote:
+      'A small number of municipalities run dedicated foam drop-off events or specialized densifier stations.',
+  },
+  {
+    id: 'kb-pet-plastic',
+    topic: 'PET Plastic (Resin Code #1)',
+    category: 'recyclable',
+    keywords: [
+      'plastic bottle',
+      'water bottle',
+      'soda bottle',
+      'pet',
+      'polyethylene terephthalate',
+      'beverage bottle',
+      'resin 1',
+      '#1',
+    ],
+    summary:
+      'Clear or tinted rigid bottles commonly used for beverages. Highly recyclable in curbside programs.',
+    detailedGuidance:
+      'Empty all liquids, rinse out any residues, and screw the plastic cap back on before placing in the Blue Bin so modern automated MRFs capture both the bottle and cap.',
+    precautions:
+      'Do not include chemical, pesticide, or motor oil bottles even if marked #1, as toxic residues contaminate recycling batches.',
+    municipalVariationNote:
+      'Some municipalities require caps removed; check local municipal sorting standards.',
+  },
+  {
+    id: 'kb-plastics-resin-codes',
+    topic: 'Household Plastics & Resin Codes (#1–#7)',
+    category: 'recyclable',
+    keywords: [
+      'plastic',
+      'hdpe',
+      'ldpe',
+      'polypropylene',
+      'plastic bag',
+      'plastic film',
+      'yogurt tub',
+      'milk jug',
+      'shampoo bottle',
+      'resin code',
+      'cling wrap',
+      'bubble wrap',
+    ],
+    summary:
+      'Rigid containers marked #1 (PET), #2 (HDPE — milk jugs, detergent bottles), and #5 (PP — yogurt tubs) are widely recycled curbside; soft plastic films (#4 LDPE bags/wraps) require grocery store drop-off.',
+    detailedGuidance:
+      'Rinse rigid #1, #2, and #5 containers and place them loose in the Blue Bin. Bundle clean, dry plastic grocery bags, bread bags, and bubble wrap separately for retail store film drop-off bins.',
+    precautions:
+      'Never put plastic bags or film in curbside bins—they jam sorting rollers. #3 (PVC), #6 (PS), and #7 (mixed multi-layer plastics) are generally non-recyclable curbside.',
+    municipalVariationNote:
+      'Curbside acceptance of #5 tubs and #2/#4 films varies significantly by local MRF capability.',
   },
   {
     id: 'kb-aluminum-cans',
-    topic: 'Aluminum Cans & Foil',
+    topic: 'Aluminum Cans, Steel Tins & Foil',
     category: 'recyclable',
-    keywords: ['aluminum can', 'soda can', 'beer can', 'tin can', 'beverage can', 'foil'],
-    summary: 'Infinitely recyclable metal requiring 95% less energy to recycle than primary smelting.',
-    detailedGuidance: 'Rinse cans to remove sticky beverage residue. Clean aluminum foil balled up to at least 2 inches in diameter is recyclable.',
-    precautions: 'Do not crush cans flat if your city uses optical sorters, as flat cans may misclassify as paper on single-stream conveyor belts.',
-    municipalVariationNote: 'Widely accepted globally in virtually all dry recyclable streams.'
+    keywords: [
+      'aluminum can',
+      'aluminium can',
+      'soda can',
+      'beer can',
+      'tin can',
+      'steel can',
+      'beverage can',
+      'foil',
+      'metal can',
+      'metal',
+    ],
+    summary:
+      'Infinitely recyclable metal requiring up to 95% less energy to recycle than primary smelting.',
+    detailedGuidance:
+      'Empty and rinse cans to remove sticky beverage or food residue, then place loose in the Blue Bin. Clean aluminum foil can be balled up to at least 2 inches (golf-ball size) before recycling.',
+    precautions:
+      'Do not crush cans completely flat if your city uses optical sorters, as flat cans can be misclassified as paper on single-stream conveyor belts. Discard heavily food-encrusted foil in general waste.',
+    municipalVariationNote:
+      'Widely accepted globally in virtually all dry recyclable streams.',
   },
   {
-    id: 'kb-banana-peels-organic',
-    topic: 'Fruit & Vegetable Scraps (Banana Peels, Rinds)',
-    category: 'organic',
-    keywords: ['banana peel', 'apple core', 'orange peel', 'fruit scrap', 'vegetable peelings', 'compost', 'food waste'],
-    summary: 'Rich in potassium and nitrogen; biodegradable organic matter that creates methane when landfilled.',
-    detailedGuidance: 'Place in municipal green compost bin or backyard composting pile. Excellent for soil amendment and moisture retention.',
-    precautions: 'Remove any synthetic produce barcode stickers or plastic ties before composting.',
-    municipalVariationNote: 'In areas without organic collection, consider vermicomposting or bokashi fermentation.'
+    id: 'kb-paper-cardboard-cartons',
+    topic: 'Clean Paper, Cardboard & Beverage Cartons',
+    category: 'recyclable',
+    keywords: [
+      'paper',
+      'cardboard',
+      'box',
+      'newspaper',
+      'magazine',
+      'envelope',
+      'receipt',
+      'milk carton',
+      'tetra pak',
+      'juice carton',
+      'shipping box',
+      'amazon box',
+    ],
+    summary:
+      'Clean, dry office paper, newspapers, magazines, and flattened corrugated cardboard are core Blue Bin recyclables.',
+    detailedGuidance:
+      'Break down and flatten cardboard boxes to save bin space, remove excess packing tape or foam inserts, and keep paper dry. Rinse empty milk/juice cartons (Tetra Paks) if your city accepts them.',
+    precautions:
+      'Thermal store receipts (BPA/BPS coated), laminated paper, tissues, paper towels, and wet/greasy paper cannot be recycled with clean fiber.',
+    municipalVariationNote:
+      'Tetra Pak / gable-top carton recycling depends on local hydropulper availability.',
   },
   {
     id: 'kb-pizza-box-grease',
     topic: 'Pizza Boxes & Food-Contaminated Cardboard',
     category: 'context_dependent',
-    keywords: ['pizza box', 'greasy cardboard', 'food box', 'oil soaked paper', 'takeout container'],
-    summary: 'Cardboard soaked with food grease cannot be recycled with clean paper because oils weaken fiber bonding.',
-    detailedGuidance: 'Tear off the clean cardboard lid and recycle it in dry cardboard. The greasy bottom half should be placed in the organic/food waste compost bin or general trash.',
-    precautions: 'Never place grease-saturated paper into clean paper recycling, as it spoils entire paper pulp vats.',
-    municipalVariationNote: 'Many green bin municipal programs accept food-soiled paper and greasy pizza boxes directly for industrial composting.'
+    keywords: [
+      'pizza box',
+      'pizza boxes',
+      'greasy',
+      'grease',
+      'greasy cardboard',
+      'food box',
+      'oil soaked paper',
+      'stained cardboard',
+    ],
+    summary:
+      'Cardboard heavily soaked with food grease or cheese cannot be recycled with clean paper because oils weaken paper fiber bonding during pulping.',
+    detailedGuidance:
+      'Remove all leftover food and wax liners. Tear off the clean cardboard lid and recycle it in the Blue Bin (dry cardboard). Place the grease-soaked bottom half in the Green Organic/Compost Bin (if accepted) or General Waste.',
+    precautions:
+      'Never place oil-saturated or cheese-stuck cardboard into clean paper recycling, as grease ruins paper pulp batches.',
+    municipalVariationNote:
+      'Many modern municipal compost programs accept food-soiled pizza boxes directly in the green organics bin; some recyclers also accept lightly spotted boxes if completely empty of food.',
+  },
+  {
+    id: 'kb-coffee-cups-takeout',
+    topic: 'Disposable Coffee Cups & Takeout Containers',
+    category: 'context_dependent',
+    keywords: [
+      'coffee cup',
+      'paper cup',
+      'takeout',
+      'takeout container',
+      'clamshell',
+      'straw',
+      'plastic lid',
+      'cup sleeve',
+    ],
+    summary:
+      'Most disposable paper coffee cups have a thin polyethylene (PE) plastic lining fused to the inside to prevent leaks, making them non-recyclable in standard paper streams.',
+    detailedGuidance:
+      'Separate the parts: place the dry cardboard cup sleeve in the Blue Bin; recycle clean #5/#1 plastic lids if accepted locally; dispose of plastic-lined paper cups in General Waste unless your city has a dedicated cup-recycling program.',
+    precautions:
+      'Never put liquid-filled cups in recycling bins—spilled coffee ruins dry paper recyclables.',
+    municipalVariationNote:
+      'Select cities and café chains operate specialized poly-coated cup take-back bins.',
+  },
+  {
+    id: 'kb-banana-peels-organic',
+    topic: 'Fruit, Vegetable Scraps & Organic Waste (Green Bin)',
+    category: 'organic',
+    keywords: [
+      'banana peel',
+      'apple core',
+      'orange peel',
+      'fruit scrap',
+      'vegetable',
+      'compost',
+      'food waste',
+      'food scrap',
+      'coffee grounds',
+      'eggshell',
+      'green bin',
+      'yard waste',
+      'leaves',
+    ],
+    summary:
+      'Biodegradable food scraps and plant matter belong in the Green Bin (Organic/Compost). Landfilling food waste generates potent methane gas.',
+    detailedGuidance:
+      'Place fruit peels, vegetable trimmings, coffee grounds, unbleached paper filters, eggshells, and yard trimmings into your municipal green compost bin or home compost pile.',
+    precautions:
+      'Remove synthetic produce barcode stickers, twist ties, rubber bands, and plastic packaging before composting.',
+    municipalVariationNote:
+      'Municipal industrial composters often accept meat, dairy, and bones, whereas backyard compost piles should stick to plant-based scraps.',
+  },
+  {
+    id: 'kb-bioplastics-compostable',
+    topic: 'Compostable Plastics & PLA Bioplastics',
+    category: 'context_dependent',
+    keywords: [
+      'bioplastic',
+      'compostable plastic',
+      'pla',
+      'biodegradable cup',
+      'compostable cutlery',
+      'plant based plastic',
+    ],
+    summary:
+      'Plant-based PLA bioplastics look like clear #1 PET plastic but are NOT recyclable in the Blue Bin and rarely break down in backyard compost.',
+    detailedGuidance:
+      'Check for BPI / ASTM D6400 certification. Only place certified compostable bioplastics in municipal Green Bins if your local commercial composter explicitly accepts them; otherwise place in General Waste.',
+    precautions:
+      'Never mix PLA bioplastic cups into curbside plastic recycling—they have a different melting point and contaminate recycled PET resin.',
+    municipalVariationNote:
+      'Many industrial composting facilities screen out bioplastics because they resemble conventional plastic film.',
   },
   {
     id: 'kb-lithium-batteries',
-    topic: 'Household & Rechargeable Batteries (Lithium-ion, Alkaline)',
-    category: 'ewaste',
-    keywords: ['battery', 'used battery', 'lithium battery', 'aa battery', 'aaa battery', 'powerbank', 'accumulator'],
-    summary: 'Contains toxic heavy metals and reactive chemicals. Poses extreme fire risks in standard recycling trucks.',
-    detailedGuidance: 'Never throw in household bins. Tape terminals with non-conductive clear tape and deposit at authorized e-waste drop-off bins or electronics retailers.',
-    precautions: 'Damaged, swollen, or punctured lithium batteries must be placed in sand or fire-safe containers immediately.',
-    municipalVariationNote: 'Special drop-off mandatory in nearly all jurisdictions.'
+    topic: 'Household & Rechargeable Batteries (Lithium-ion, Alkaline, AA/AAA)',
+    category: 'hazardous',
+    keywords: [
+      'battery',
+      'batteries',
+      'used battery',
+      'lithium battery',
+      'li-ion',
+      'aa battery',
+      'aaa battery',
+      'button cell',
+      'coin battery',
+      'powerbank',
+      'power bank',
+      'car battery',
+    ],
+    summary:
+      'Batteries contain reactive chemicals and heavy metals and pose severe fire hazards when crushed in curbside recycling or trash collection trucks.',
+    detailedGuidance:
+      'Never throw batteries in household recycling or trash bins. Tape the positive/negative terminals with clear non-conductive tape (essential for lithium, 9V, and button cells) and drop them off at an authorized battery collection kiosk, electronics store, or municipal HHW/e-waste depot.',
+    precautions:
+      'Swollen, leaking, or punctured lithium-ion batteries must be isolated in a non-flammable container (e.g., sand or kitty litter) and brought immediately to a hazardous waste facility.',
+    municipalVariationNote:
+      'Drop-off recycling is mandatory in most jurisdictions; some retailers accept alkaline and rechargeable batteries free of charge.',
   },
   {
     id: 'kb-mobile-chargers-cables',
-    topic: 'Mobile Phone Chargers & Small Electronics',
+    topic: 'Mobile Chargers, Cables & Electronic Waste (E-Waste)',
     category: 'ewaste',
-    keywords: ['mobile charger', 'phone charger', 'charging cable', 'usb cable', 'adapter', 'power cord', 'headphones'],
-    summary: 'Contains copper wiring, transformer coils, and engineered plastics that can be safely harvested at e-waste facilities.',
-    detailedGuidance: 'Collect in an e-waste storage box until you can visit a designated municipal e-waste depot or retailer collection box.',
-    precautions: 'Cables get tangled in standard recycling facility machinery ("tanglers"), causing costly plant shutdowns.',
-    municipalVariationNote: 'Drop-off only; never place in single-stream blue bins.'
+    keywords: [
+      'mobile charger',
+      'phone charger',
+      'charging cable',
+      'usb cable',
+      'adapter',
+      'power cord',
+      'headphones',
+      'earbuds',
+      'laptop',
+      'smartphone',
+      'phone',
+      'electronics',
+      'e-waste',
+      'ewaste',
+      'tv',
+      'printer',
+      'copper wire',
+      'wire',
+      'wiring',
+    ],
+    summary:
+      'Electronics and charging cables are E-Waste containing recoverable copper, gold, rare earths, and regulated heavy metals (lead, cadmium).',
+    detailedGuidance:
+      'Store old cables, chargers, phones, and small gadgets in a dedicated e-waste box and drop them off at a certified e-waste recycler, municipal collection depot, or electronics retailer take-back bin. Wipe personal data from phones/laptops before drop-off.',
+    precautions:
+      'Never place cords or electronics in single-stream blue bins—cables tangle around sorting shafts ("tanglers") and batteries inside devices can ignite.',
+    municipalVariationNote:
+      'Many regions enforce Extended Producer Responsibility (EPR) laws offering free drop-off at electronics stores.',
   },
   {
     id: 'kb-glass-bottles-jars',
     topic: 'Glass Bottles and Food Jars',
     category: 'recyclable',
-    keywords: ['glass bottle', 'glass jar', 'wine bottle', 'jam jar', 'mason jar'],
-    summary: '100% recyclable infinitely without degradation in purity or quality.',
-    detailedGuidance: 'Rinse out food remains. Metal lids can often be recycled separately with scrap metals.',
-    precautions: 'Do NOT mix with drinking glasses, Pyrex, ceramics, window panes, or mirrors, which melt at higher temperatures and ruin batches.',
-    municipalVariationNote: 'Some cities collect glass in a separate bin or drop-off depot to prevent broken glass shards in paper.'
+    keywords: [
+      'glass',
+      'glass bottle',
+      'glass jar',
+      'wine bottle',
+      'beer bottle',
+      'jam jar',
+      'mason jar',
+      'broken glass',
+      'mirror',
+      'ceramic',
+      'pyrex',
+    ],
+    summary:
+      'Container glass (beverage bottles and food jars) is 100% infinitely recyclable without loss of purity.',
+    detailedGuidance:
+      'Empty and rinse bottles and jars before placing in the Blue Bin or glass drop-off bank. Remove metal lids and recycle clean metal lids separately (or per local guidelines).',
+    precautions:
+      'Do NOT mix drinking glasses, Pyrex/bakeware, ceramics, window panes, light bulbs, or mirrors into glass recycling—they have different melting points and ruin recycled glass furnaces. Wrap broken non-container glass securely in heavy cardboard and place in General Waste.',
+    municipalVariationNote:
+      'Some municipalities collect glass at separate color-sorted drop-off banks to prevent broken shards from contaminating paper.',
   },
   {
     id: 'kb-aerosol-paint-hazardous',
-    topic: 'Aerosol Spray Cans & Chemical Containers',
+    topic: 'Aerosol Cans, Paint & Household Hazardous Waste (HHW)',
     category: 'hazardous',
-    keywords: ['aerosol can', 'spray paint', 'paint can', 'pesticide', 'solvent', 'varnish', 'hazardous waste'],
-    summary: 'Pressurized containers with chemical contents classified as Hazardous Household Waste (HHW).',
-    detailedGuidance: 'Take to a designated Hazardous Household Waste collection depot. If completely empty and unpressurized, some facilities accept steel aerosol cans.',
-    precautions: 'Do not puncture, burn, or compact spray cans. Keep away from heat sources.',
-    municipalVariationNote: 'Strictly prohibited in general waste and standard recyclables.'
-  }
+    keywords: [
+      'aerosol',
+      'aerosol can',
+      'spray paint',
+      'paint',
+      'paint can',
+      'pesticide',
+      'bleach',
+      'cleaner',
+      'solvent',
+      'varnish',
+      'motor oil',
+      'chemical',
+      'hazardous',
+      'propane',
+    ],
+    summary:
+      'Pressurized canisters, leftover paints, solvents, pesticides, and motor oil are Household Hazardous Waste (HHW) that pollute soil/water and can explode in compactor trucks.',
+    detailedGuidance:
+      'Keep products in original labeled containers with tight lids and bring them to a designated municipal Household Hazardous Waste (HHW) drop-off depot or paint-stewardship retailer.',
+    precautions:
+      'Never pour paint, solvents, or motor oil down drains or onto soil. Never puncture, burn, or crush pressurized aerosol cans.',
+    municipalVariationNote:
+      'Some cities accept completely empty, depressurized steel aerosol cans or fully dried latex paint cans in specific streams—check local HHW rules first.',
+  },
+  {
+    id: 'kb-light-bulbs',
+    topic: 'Light Bulbs (CFL, Fluorescent Tubes, LED, Incandescent)',
+    category: 'hazardous',
+    keywords: [
+      'light bulb',
+      'lightbulb',
+      'bulb',
+      'cfl',
+      'fluorescent',
+      'led bulb',
+      'incandescent',
+      'halogen',
+      'tube light',
+    ],
+    summary:
+      'CFLs and fluorescent tubes contain toxic mercury vapor and must be recycled as hazardous/e-waste; LED bulbs contain electronic circuits for e-waste drop-off.',
+    detailedGuidance:
+      'Bring CFLs, fluorescent tubes, and LED bulbs to hardware store recycling kiosks or municipal HHW/e-waste centers. Standard incandescent and halogen bulbs are non-recyclable—wrap safely to prevent cuts and place in General Waste.',
+    precautions:
+      'Never put any light bulbs in household glass recycling bins. If a CFL breaks, ventilate the room for 10–15 minutes and scoop shards carefully with stiff cardboard (avoid vacuuming mercury dust).',
+    municipalVariationNote:
+      'Many home-improvement retailers provide free year-round CFL and LED drop-off bins.',
+  },
+  {
+    id: 'kb-medicine-sharps',
+    topic: 'Expired Medications & Medical Sharps',
+    category: 'hazardous',
+    keywords: [
+      'medicine',
+      'medication',
+      'pill',
+      'pills',
+      'prescription',
+      'drugs',
+      'pharmacy',
+      'syringe',
+      'needle',
+      'sharps',
+      'inhaler',
+    ],
+    summary:
+      'Pharmaceuticals and medical sharps require specialized safe disposal to prevent waterway contamination and needle-stick injuries to sanitation workers.',
+    detailedGuidance:
+      'Drop off unused or expired medications at authorized pharmacy take-back kiosks or community drug take-back events. Place needles, lancets, and syringes in an FDA-cleared rigid sharps container and deliver to a pharmacy, clinic, or municipal sharps program.',
+    precautions:
+      'Never flush medications down the toilet or pour them down sinks, and never place loose needles in recycling or regular trash bags.',
+    municipalVariationNote:
+      'Pharmacy take-back availability and mail-back sharps programs vary by region.',
+  },
+  {
+    id: 'kb-textiles-clothing',
+    topic: 'Textiles, Clothing, Linens & Shoes',
+    category: 'context_dependent',
+    keywords: [
+      'clothes',
+      'clothing',
+      'shirt',
+      'jeans',
+      'fabric',
+      'textile',
+      'shoes',
+      'sneakers',
+      'towel',
+      'bedsheet',
+      'blanket',
+    ],
+    summary:
+      'Textiles and shoes do NOT go in curbside recycling bins because fabric jams sorting equipment, but over 90% can be reused or fiber-recycled.',
+    detailedGuidance:
+      'Wash and dry wearable clothes/shoes and donate to charities or thrift stores. Take torn, stained, or worn-out clean textiles to dedicated textile recycling drop-off bins or retailer take-back programs.',
+    precautions:
+      'Keep textiles dry and clean; moldy, wet, or oil/chemical-soaked rags must go to General Waste (or HHW if soaked in flammable solvents).',
+    municipalVariationNote:
+      'Many cities partner with textile-recovery organizations providing neighborhood drop boxes.',
+  },
+  {
+    id: 'kb-cooking-oil',
+    topic: 'Used Cooking Oil & Kitchen Grease',
+    category: 'context_dependent',
+    keywords: [
+      'cooking oil',
+      'vegetable oil',
+      'frying oil',
+      'bacon grease',
+      'kitchen grease',
+      'fat',
+      'oil',
+    ],
+    summary:
+      'Used cooking oil clogs plumbing pipes ("fatbergs") and contaminates waterways, but liquid vegetable oil can often be recycled into biodiesel.',
+    detailedGuidance:
+      'Let oil cool completely, pour it into a sealed rigid container (like an old jar or plastic bottle), and take large quantities to a municipal cooking-oil/biodiesel drop-off station. Small amounts of cooled solidified grease can be scraped into the Green Bin (if accepted) or sealed in General Waste.',
+    precautions:
+      'Never pour hot oil or liquid grease down kitchen sinks, toilets, or storm drains.',
+    municipalVariationNote:
+      'Check if your city offers residential cooking-oil recycling depots or accepts small amounts absorbed in paper towels in the green compost bin.',
+  },
 ];
 
+const STOP_WORDS = new Set([
+  'a',
+  'an',
+  'the',
+  'is',
+  'are',
+  'am',
+  'was',
+  'were',
+  'be',
+  'can',
+  'could',
+  'should',
+  'would',
+  'do',
+  'does',
+  'did',
+  'i',
+  'my',
+  'we',
+  'you',
+  'it',
+  'they',
+  'them',
+  'this',
+  'that',
+  'these',
+  'those',
+  'to',
+  'of',
+  'in',
+  'on',
+  'at',
+  'for',
+  'from',
+  'with',
+  'by',
+  'into',
+  'about',
+  'what',
+  'where',
+  'how',
+  'when',
+  'why',
+  'which',
+  'go',
+  'goes',
+  'put',
+  'throw',
+  'away',
+  'dispose',
+  'disposal',
+  'recycle',
+  'recyclable',
+  'waste',
+  'item',
+  'items',
+  'please',
+  'help',
+  'tell',
+  'me',
+]);
+
+function stemToken(token: string): string {
+  if (token.length <= 3) return token;
+  if (token.endsWith('ies') && token.length > 4) return token.slice(0, -3) + 'y';
+  if (token.endsWith('es') && /(shes|ches|xes|zes|ses)$/.test(token)) return token.slice(0, -2);
+  if (token.endsWith('s') && !token.endsWith('ss')) return token.slice(0, -1);
+  if (token.endsWith('ing') && token.length > 5) return token.slice(0, -3);
+  return token;
+}
+
+function tokenizeQuery(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9#\-\s]/g, ' ')
+    .split(/\s+/)
+    .map((t) => t.trim())
+    .filter((t) => t.length >= 2 && !STOP_WORDS.has(t));
+}
+
 export function retrieveRagContext(query: string): WasteKnowledgeDoc[] {
-  const normalized = query.toLowerCase();
-  const scored = WASTE_KNOWLEDGE_BASE.map(doc => {
+  const normalized = (query || '').toLowerCase().trim();
+  if (!normalized) return [];
+
+  const queryTokens = tokenizeQuery(normalized);
+  const queryStems = new Set(queryTokens.map(stemToken));
+
+  const scored = WASTE_KNOWLEDGE_BASE.map((doc) => {
     let score = 0;
-    if (normalized.includes(doc.topic.toLowerCase())) score += 10;
-    if (normalized.includes(doc.category.toLowerCase())) score += 4;
-    for (const kw of doc.keywords) {
-      if (normalized.includes(kw)) score += 5;
+    const topicLower = doc.topic.toLowerCase();
+
+    if (normalized.includes(topicLower)) {
+      score += 14;
     }
+
+    for (const kw of doc.keywords) {
+      const kwLower = kw.toLowerCase();
+      if (normalized.includes(kwLower)) {
+        // Multi-word exact phrase matches get higher weight
+        score += kwLower.includes(' ') ? 10 : 6;
+        continue;
+      }
+
+      // Check token/stem overlap for keywords (e.g., "batteries" -> "battery", "boxes" -> "box")
+      const kwTokens = tokenizeQuery(kwLower);
+      if (kwTokens.length > 0) {
+        let matchedKwTokens = 0;
+        for (const kt of kwTokens) {
+          const ks = stemToken(kt);
+          if (queryStems.has(ks) || queryTokens.includes(kt)) {
+            matchedKwTokens++;
+          }
+        }
+        if (matchedKwTokens === kwTokens.length) {
+          score += kwTokens.length > 1 ? 9 : 6;
+        }
+      }
+    }
+
+    // Topic word stem boost (only for distinctive words, not generic containers)
+    const genericTopicWords = new Set(['bin', 'box', 'can', 'cup', 'bag', 'scrap', 'food', 'waste', 'guide', 'clean', 'household', 'dry', 'wet', 'general', 'other']);
+    const topicTokens = tokenizeQuery(topicLower);
+    for (const tt of topicTokens) {
+      if (!genericTopicWords.has(stemToken(tt)) && queryStems.has(stemToken(tt))) {
+        score += 2;
+      }
+    }
+
+    // Category match (smaller weight so specific materials outrank broad categories)
+    if (normalized.includes(doc.category.toLowerCase().replace('_', ' '))) {
+      score += 2;
+    }
+
     return { doc, score };
   });
 
   return scored
-    .filter(item => item.score > 0)
+    .filter((item) => item.score >= 5)
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
-    .map(item => item.doc);
+    .map((item) => item.doc);
 }

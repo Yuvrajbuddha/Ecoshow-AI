@@ -5,7 +5,7 @@ import { aiService } from '../../services/AIService';
 import { SAMPLE_WASTE_ITEMS } from '../../services/sampleData';
 import { optimizeImageForAI } from '../../lib/imageOptimizer';
 import { ProductQRScanner } from '../ProductQRScanner';
-import { CameraCaptureModal, isMobileDevice } from '../CameraCaptureModal';
+import { CameraCaptureModal } from '../CameraCaptureModal';
 import {
   lookupProductByCode,
   convertProductToAnalysisResult
@@ -350,15 +350,9 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
     }
   };
 
-  // Camera handling: native rear camera on mobile, live webcam modal on desktop/laptop
+  // Open live getUserMedia camera preview (prefers rear camera on mobile, supports switching)
   const startCamera = () => {
     setErrorMessage(null);
-
-    if (isMobileDevice()) {
-      cameraCaptureInputRef.current?.click();
-      return;
-    }
-
     setCameraActive(true);
   };
 
@@ -922,12 +916,16 @@ export const ScanWastePage: React.FC<ScanWastePageProps> = ({
         </motion.div>
       )}
 
-      {/* Live Desktop/Laptop Camera Modal */}
+      {/* Live Camera Modal (getUserMedia preview + canvas capture -> unified prediction pipeline) */}
       <CameraCaptureModal
         isOpen={cameraActive}
         onClose={() => setCameraActive(false)}
-        onCaptureFile={handleCapturedFile}
+        onCaptureFile={(file) => {
+          setCapturedPhoto(null);
+          processImageFile(file);
+        }}
         onFallbackUpload={() => fileInputRef.current?.click()}
+        confirmLabel="Analyze Photo"
       />
 
       {/* Main Analysis Screen / Input Container */}

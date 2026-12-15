@@ -9,7 +9,7 @@ import {
   WasteCategoryIllustration,
   WasteCategoryVisualKey,
 } from '../WasteCategoryIllustrations';
-import { CameraCaptureModal, isMobileDevice } from '../CameraCaptureModal';
+import { CameraCaptureModal } from '../CameraCaptureModal';
 import heroForestImg from '../../assets/images/hero_misty_forest_1797169029359.jpg';
 import materialsStillLifeImg from '../../assets/images/eco_botanical_materials_1797169029310.jpg';
 import sortingStudioImg from '../../assets/images/eco_sorting_studio_1797169028975.jpg';
@@ -283,10 +283,6 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const handleOpenCamera = () => {
     setScanError(null);
-    if (isMobileDevice()) {
-      cameraInputRef.current?.click();
-      return;
-    }
     setCameraModalOpen(true);
   };
 
@@ -515,6 +511,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     prepareImageFile(file);
                   }}
                   onFallbackUpload={() => fileInputRef.current?.click()}
+                  confirmLabel="Use Photo"
                 />
 
                 {scanError && (

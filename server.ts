@@ -123,39 +123,33 @@ app.use(["/api/analyze-waste", "/api/analyze-multimodal", "/api/classify", "/api
 
 // Lazy initialization of Gemini Client using server-side GEMINI_API_KEY secret
 let geminiClient: GoogleGenAI | null = null;
+let cachedApiKey: string | null = null;
 function getGeminiClient(): GoogleGenAI | null {
-  const apiKey =
-    process.env.GEMINI_API_KEY ||
-    process.env.GOOGLE_API_KEY;
+  const rawKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || "";
+  const apiKey = rawKey.trim();
 
-  if (apiKey && apiKey !== "MY_GEMINI_API_KEY" && apiKey.trim() !== "") {
-    if (!geminiClient) {
-      geminiClient = new GoogleGenAI({
-        apiKey: apiKey.trim(),
-        httpOptions: {
-          headers: {
-            "User-Agent": "aistudio-build",
-          },
-        },
-      });
-    }
-    return geminiClient;
+  if (
+    !apiKey ||
+    apiKey === "MY_GEMINI_API_KEY" ||
+    apiKey === "your_gemini_api_key_here"
+  ) {
+    geminiClient = null;
+    cachedApiKey = null;
+    return null;
   }
-  
-  if (!geminiClient) {
-    try {
-      geminiClient = new GoogleGenAI({
-        httpOptions: {
-          headers: {
-            "User-Agent": "aistudio-build",
-          },
+
+  if (!geminiClient || cachedApiKey !== apiKey) {
+    geminiClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          "User-Agent": "aistudio-build",
         },
-      });
-    } catch (err) {
-      console.warn("Could not construct GoogleGenAI client without key:", err);
-      return null;
-    }
+      },
+    });
+    cachedApiKey = apiKey;
   }
+
   return geminiClient;
 }
 
@@ -273,10 +267,9 @@ async function generateWithModelFallback(
   },
   traceId?: string
 ): Promise<{ response: any; modelUsed: string }> {
-  // Candidate models: gemini-3.8-flash followed by gemini-3.1-flash-lite
   const candidateModels = [
-    "gemini-3.8-flash",
-    "gemini-3.1-flash-lite",
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite",
   ];
   let lastError: any = null;
 
@@ -288,19 +281,26 @@ async function generateWithModelFallback(
       continue;
     }
 
-    // Try up to 2 attempts for each model
+    // gemini-4-hydrogen rejects deprecated temperature/topP parameters
+    const modelConfig = options.config ? { ...options.config } : undefined;
+    if (modelConfig && model.startsWith("gemini-4-")) {
+      delete modelConfig.temperature;
+      delete modelConfig.topP;
+      delete modelConfig.topK;
+    }
+
     const maxAttempts = 2;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       const attemptStartTime = Date.now();
-      console.info(`[Gemini SDK Invocation] Attempt ${attempt}/${maxAttempts} with model "${model}" (Trace: ${traceId || 'none'})`);
+      console.info(`[Gemini SDK Invocation] Attempt ${attempt}/${maxAttempts} with model "${model}" (Trace: ${traceId || "none"})`);
       try {
         const response = await ai.models.generateContent({
           ...options,
+          config: modelConfig,
           model,
         });
         const attemptDuration = Date.now() - attemptStartTime;
         console.info(`[Gemini SDK Invocation] Model "${model}" completed successfully in ${attemptDuration}ms`);
-        // Clear any previous cooldown on success
         modelCooldowns.delete(model);
         return { response, modelUsed: model };
       } catch (err: any) {
@@ -312,19 +312,17 @@ async function generateWithModelFallback(
         const isHighDemand = statusCode === 503 || errMsg.includes("503") || errMsg.includes("high demand") || errMsg.includes("UNAVAILABLE") || errMsg.includes("temporarily unavailable");
 
         if (isHighDemand) {
-          // Model is experiencing high demand spike (503). Set a 60s cooldown and immediately fail over to next model
           const cooldownDuration = 60_000;
           modelCooldowns.set(model, Date.now() + cooldownDuration);
           console.info(`[Gemini SDK Invocation] Model "${model}" is experiencing high demand (status 503) after ${attemptDuration}ms. Set 60s cooldown and failing over to next candidate model.`);
-          break; // break retry loop for this model and try next candidate immediately
+          break;
         } else if (isQuota) {
-          // Rate limit / quota reached (429).
-          const cooldownDuration = model === "gemini-3.1-flash-lite" ? 5000 : 30_000;
+          const cooldownDuration = model === "gemini-3.5-flash-lite" ? 5000 : 30_000;
           modelCooldowns.set(model, Date.now() + cooldownDuration);
           console.info(`[Gemini SDK Invocation] Model "${model}" reached rate limit (429) after ${attemptDuration}ms. Cooldown set for ${cooldownDuration / 1000}s.`);
-          break; // break retry loop for this model and try next candidate
+          break;
         } else {
-          console.info(`[Gemini SDK Invocation] Model "${model}" attempt ${attempt} failed with status ${statusCode} (${errMsg.slice(0, 100)}) after ${attemptDuration}ms.`);
+          console.info(`[Gemini SDK Invocation] Model "${model}" attempt ${attempt} failed with status ${statusCode} (${errMsg.slice(0, 120)}) after ${attemptDuration}ms.`);
           if (attempt < maxAttempts) {
             await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
           }
@@ -334,6 +332,228 @@ async function generateWithModelFallback(
   }
 
   throw lastError;
+}
+
+// Interactions API chat invocation with automatic model fallback (gemini-4-hydrogen -> gemini-3.5-flash-lite)
+async function createChatInteractionWithFallback(
+  ai: GoogleGenAI,
+  params: {
+    input: any;
+    systemInstruction: string;
+  }
+): Promise<{ text: string; modelUsed: string }> {
+  const candidateModels = [
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite",
+  ];
+  let lastError: any = null;
+
+  for (const model of candidateModels) {
+    const cooldownUntil = modelCooldowns.get(model) || 0;
+    if (Date.now() < cooldownUntil) {
+      continue;
+    }
+
+    try {
+      const interaction: any = await (ai as any).interactions.create({
+        model,
+        input: params.input,
+        system_instruction: params.systemInstruction,
+        store: false,
+      });
+
+      const outputText =
+        typeof interaction?.output_text === "string" && interaction.output_text.trim()
+          ? interaction.output_text.trim()
+          : Array.isArray(interaction?.outputs)
+          ? interaction.outputs
+              .filter((o: any) => o?.type === "text" && typeof o?.text === "string")
+              .map((o: any) => o.text)
+              .join("\n")
+              .trim()
+          : "";
+
+      if (outputText) {
+        modelCooldowns.delete(model);
+        return { text: outputText, modelUsed: model };
+      }
+      throw new Error(`Model "${model}" returned an empty chat response.`);
+    } catch (err: any) {
+      lastError = err;
+      const statusCode = err?.status || err?.code || 500;
+      const errMsg = String(err?.message || "");
+      const isQuota = statusCode === 429 || errMsg.includes("429") || errMsg.includes("RESOURCE_EXHAUSTED") || errMsg.includes("quota");
+      const isHighDemand = statusCode === 503 || errMsg.includes("503") || errMsg.includes("UNAVAILABLE");
+      if (isHighDemand) {
+        modelCooldowns.set(model, Date.now() + 60_000);
+      } else if (isQuota) {
+        modelCooldowns.set(model, Date.now() + (model === "gemini-3.5-flash-lite" ? 5000 : 30_000));
+      }
+      console.warn(`[Gemini Chat Interaction] Model "${model}" failed (${statusCode}): ${errMsg.slice(0, 140)}`);
+    }
+  }
+
+  throw lastError || new Error("All AI chat models failed to respond.");
+}
+
+const STREAM_LABELS: Record<string, string> = {
+  recyclable: "Blue Bin — Dry Recyclables",
+  organic: "Green Bin — Organic / Compost Waste",
+  ewaste: "E-Waste Drop-off Depot",
+  hazardous: "Household Hazardous Waste (HHW) Facility",
+  general: "General Waste (Landfill)",
+  context_dependent: "Context-Dependent (Check Condition & Separation)",
+};
+
+// Synthesizes an accurate, question-specific response using RAG Knowledge Base + IBM Granite NLU
+// when a live Gemini API key is not configured in the environment.
+async function buildGroundedChatResponse(params: {
+  userMessage: string;
+  imageBase64?: string;
+  relevantDocs: ReturnType<typeof retrieveRagContext>;
+}): Promise<{ answer: string; ragSources: string[]; engine: string }> {
+  const { userMessage, imageBase64, relevantDocs } = params;
+  const trimmedQuery = (userMessage || "").trim();
+
+  // 1. If an image was attached, attempt local ML microservice classification first if reachable
+  if (imageBase64) {
+    let cleanBase64 = String(imageBase64);
+    if (cleanBase64.includes(",")) {
+      cleanBase64 = cleanBase64.split(",")[1];
+    }
+    cleanBase64 = cleanBase64.replace(/\s+/g, "");
+    const mlData = await queryPythonMlService(cleanBase64, 55.0);
+    if (mlData && !mlData.error && mlData.detected_item) {
+      const stream = mlData.bin || mlData.category || "Recommended Municipal Bin";
+      const answer = [
+        `**Identified Item:** ${mlData.detected_item} (${mlData.category}, ${mlData.confidence}% confidence)`,
+        `**Recommended Stream:** ${stream}`,
+        "",
+        `• **How to dispose:** ${mlData.disposal_instruction || "Ensure the item is empty and free of food residue before placing in the recommended bin."}`,
+        `• **Sustainability tip:** ${mlData.sustainability_tip || "Proper sorting keeps valuable materials circulating and reduces landfill emissions."}`,
+        "",
+        "Note: Municipal disposal guidelines can vary by city—please confirm with your local waste authority.",
+      ].join("\n");
+      return {
+        answer,
+        ragSources: relevantDocs.length > 0 ? relevantDocs.map((d) => d.topic) : ["EcoSort Vision ML Classifier"],
+        engine: "mobilenet_v3_local_chat",
+      };
+    }
+  }
+
+  // 2. Strong RAG Knowledge Base match(es)
+  if (relevantDocs.length > 0) {
+    const primary = relevantDocs[0];
+    const streamLabel = STREAM_LABELS[primary.category] || "Municipal Waste Stream";
+    const lines: string[] = [
+      `**${primary.topic}**`,
+      `**Recommended Stream:** ${streamLabel}`,
+      "",
+      primary.summary,
+      "",
+      `• **Preparation & Disposal:** ${primary.detailedGuidance}`,
+      `• **Important Precautions:** ${primary.precautions}`,
+    ];
+
+    if (relevantDocs.length > 1) {
+      const secondary = relevantDocs[1];
+      lines.push(
+        `• **Related Rule (${secondary.topic}):** ${secondary.detailedGuidance}`
+      );
+    }
+
+    if (imageBase64 && !trimmedQuery) {
+      lines.push(
+        "• **Photo Tip:** For detailed pixel-level visual inspection of an attached item, you can also run a full scan in the **AI Scan** tab."
+      );
+    }
+
+    lines.push("", `*Local Rule Note:* ${primary.municipalVariationNote}`);
+
+    return {
+      answer: lines.join("\n"),
+      ragSources: relevantDocs.map((d) => d.topic),
+      engine: "ecosort_rag_knowledge_engine",
+    };
+  }
+
+  // 3. No exact KB match — use IBM Granite NLU & Waste Classifier for any free-form waste question
+  if (trimmedQuery) {
+    const nlu = extractEntitiesWithIbmNlu(trimmedQuery);
+    const hasWasteSignal =
+      (nlu.material && nlu.material.toLowerCase() !== "mixed / unclassified") ||
+      (Array.isArray(nlu.hazardIndicators) && nlu.hazardIndicators.length > 0) ||
+      nlu.physicalCondition === "food_soiled" ||
+      nlu.physicalCondition === "hazardous";
+
+    if (hasWasteSignal) {
+      const { result: analysis } = await analyzeTextWithIbmAi(trimmedQuery);
+      const streamLabel = STREAM_LABELS[analysis.category] || analysis.binColor || "Check Local Municipal Guidelines";
+      const lines: string[] = [
+        `**${analysis.detectedItem}** (${analysis.material})`,
+        `**Recommended Stream:** ${analysis.binColor || streamLabel}`,
+        "",
+        `• **Why:** ${analysis.whyThisResult}`,
+        `• **Disposal Steps:** ${analysis.disposalInstructions}`,
+      ];
+      if (analysis.specialHandlingNotes) {
+        lines.push(`• **Safety Precaution:** ${analysis.specialHandlingNotes}`);
+      }
+      lines.push(
+        `• **Eco Tip:** ${analysis.ecoTip}`,
+        "",
+        "*Local Rule Note:* Curbside acceptance varies by municipality—check your city's sorting schedule if unsure."
+      );
+
+      return {
+        answer: lines.join("\n"),
+        ragSources: ["EcoSort IBM Granite NLU Engine", "EcoSort Global Segregation Standards"],
+        engine: "ibm_granite_nlu_chat",
+      };
+    }
+
+    // 4. Conversational / greeting / general sustainability question
+    const lowerQ = trimmedQuery.toLowerCase();
+    if (/^(hi|hello|hey|good\s+(morning|afternoon|evening)|thanks|thank\s+you)\b/.test(lowerQ)) {
+      return {
+        answer:
+          "Hello! I'm **EcoSort AI**, your waste-sorting assistant.\n\n" +
+          "Ask me about any specific item or material—for example:\n" +
+          "• **Recyclables:** plastic bottles, Styrofoam, glass jars, aluminum foil, or what goes in the blue bin\n" +
+          "• **Food & Organics:** greasy pizza boxes, coffee cups, compostable plastics, or cooking oil\n" +
+          "• **Special & Hazardous Waste:** AA/lithium batteries, phone chargers, paint cans, light bulbs, or expired medicines",
+        ragSources: ["EcoSort Global Segregation Standards"],
+        engine: "ecosort_rag_knowledge_engine",
+      };
+    }
+
+    // General item not matched by specific KB doc or NLU keywords
+    return {
+      answer: [
+        `**Sorting Guidance for "${trimmedQuery}"**`,
+        "",
+        "To determine the right bin for this item, check its primary material and cleanliness:",
+        "• **Blue Bin (Dry Recyclables):** Clean, dry, empty rigid plastics (#1, #2, #5), metal cans, glass bottles/jars, and unsoiled paper or flattened cardboard.",
+        "• **Green Bin (Organics):** Food scraps, plant trimmings, coffee grounds, and uncoated food-soiled paper (where municipal composting is available).",
+        "• **E-Waste / Hazardous Drop-off:** Anything with a cord, circuit board, battery, pressurized canister, chemical, paint, light bulb, or medication must never go in household bins.",
+        "• **General Waste (Landfill):** Multi-layer packaging, Styrofoam, dirty/greasy non-compostable items, ceramics, and mixed materials that cannot be separated.",
+        "",
+        "Tell me what material it is made of (e.g., plastic resin number, metal, coated paper, or electronic) and I can give you exact step-by-step instructions.",
+      ].join("\n"),
+      ragSources: ["EcoSort Global Segregation Standards"],
+      engine: "ecosort_rag_knowledge_engine",
+    };
+  }
+
+  // 5. Image attached with no text question and no live Vision key / local ML online
+  return {
+    answer:
+      "**Photo Received**\n\n" +
+      "Add a brief note describing the item (for example, *\"plastic takeout container\"*, *\"AA battery\"*, or *\"greasy pizza box\"*), or upload this photo in the **AI Scan** tab for full multimodal classification.",
+    ragSources: ["EcoSort Global Segregation Standards"],
+    engine: "ecosort_rag_knowledge_engine",
+  };
 }
 
 // Health check endpoint (supports both /api/health and /health)
@@ -1715,123 +1935,161 @@ app.post(["/api/ml/classify", "/ml/classify"], async (req: Request, res: Respons
   });
 });
 
-// API: AI Chat with RAG Knowledge Base - supports both /api/chat and /chat
+// API: AI Chat with RAG Knowledge Base & Gemini Interactions API - supports both /api/chat and /chat
 app.post(["/api/chat", "/chat"], async (req: Request, res: Response): Promise<void> => {
   try {
-    const { messages, userMessage, imageBase64, mimeType = "image/jpeg" } = req.body;
-    const ai = getGeminiClient();
+    const { messages, userMessage, imageBase64, mimeType } = req.body || {};
+    const trimmedMessage = typeof userMessage === "string" ? userMessage.trim() : "";
+    const hasImage = typeof imageBase64 === "string" && imageBase64.trim().length > 0;
 
-    // RAG context retrieval
-    const relevantDocs = retrieveRagContext(userMessage || "");
+    if (!trimmedMessage && !hasImage) {
+      res.status(400).json({
+        success: false,
+        error: "Please enter a question or attach an image before sending.",
+      });
+      return;
+    }
+
+    // Detect real MIME type from data URI if provided
+    let resolvedMimeType = typeof mimeType === "string" && mimeType.trim() ? mimeType.trim() : "image/jpeg";
+    let cleanImageBase64 = "";
+    if (hasImage) {
+      const rawImg = imageBase64.trim();
+      const mimeMatch = rawImg.match(/^data:([^;]+);base64,/);
+      if (mimeMatch && mimeMatch[1]) {
+        resolvedMimeType = mimeMatch[1];
+      }
+      cleanImageBase64 = (rawImg.includes(",") ? rawImg.split(",")[1] : rawImg).replace(/\s+/g, "");
+    }
+    if (resolvedMimeType === "image/jpg") {
+      resolvedMimeType = "image/jpeg";
+    }
+
+    // Retrieve RAG context across current query (and recent user follow-up context if query is short)
+    let ragQuery = trimmedMessage;
+    if (Array.isArray(messages) && messages.length > 0 && trimmedMessage.length < 30) {
+      const lastUserTurn = [...messages]
+        .reverse()
+        .find((m: any) => (m?.role === "user" || m?.sender === "user") && typeof m?.text === "string" && m.text.trim());
+      if (lastUserTurn && lastUserTurn.text !== trimmedMessage) {
+        ragQuery = `${lastUserTurn.text} ${trimmedMessage}`.trim();
+      }
+    }
+
+    const relevantDocs = retrieveRagContext(ragQuery);
     const ragContextText = relevantDocs
       .map(
         (doc) =>
           `Topic: ${doc.topic}\nCategory: ${doc.category}\nSummary: ${doc.summary}\nGuidance: ${doc.detailedGuidance}\nPrecautions: ${doc.precautions}\nMunicipal Note: ${doc.municipalVariationNote}`
       )
       .join("\n\n");
-
     const ragSourceTitles = relevantDocs.map((d) => d.topic);
 
-    if (!ai) {
-      // High quality simulated conversational response
-      let answer = "";
-      const q = (userMessage || "").toLowerCase();
+    const ai = getGeminiClient();
 
-      if (q.includes("battery")) {
-        answer =
-          "🔋 **Batteries (Lithium-ion & Alkaline) require special drop-off handling.**\n\n" +
-          "• **Do NOT** throw batteries in curbside recycling or trash bins — they cause dangerous friction fires in collection trucks.\n" +
-          "• **Action**: Place clear tape over the terminals and drop them off at a designated battery collection kiosk or electronics retailer.\n\n" +
-          "*Note: Local battery recycling regulations vary by municipality.*";
-      } else if (q.includes("charger") || q.includes("phone")) {
-        answer =
-          "📱 **Mobile chargers and electronics are classified as E-Waste.**\n\n" +
-          "• They contain valuable copper wiring, precious metals, and circuit boards.\n" +
-          "• Never put cables in regular recycling bins, as they wrap around sorting machinery.\n" +
-          "• **Action**: Take them to an authorized e-waste drop-off center or electronics store recycling bin.";
-      } else if (q.includes("banana") || q.includes("peel") || q.includes("food")) {
-        answer =
-          "🍌 **Banana peels and food scraps belong in Organic / Compost waste.**\n\n" +
-          "• They break down naturally into nutrient-dense soil amendment.\n" +
-          "• Remember to remove any plastic fruit stickers or rubber produce bands before composting.\n" +
-          "• In landfills, organic waste creates harmful methane gas, so green bin diversion is vital!";
-      } else if (q.includes("pizza box")) {
-        answer =
-          "🍕 **Pizza boxes depend on contamination levels:**\n\n" +
-          "• **Clean Cardboard Lid**: Tear it off and place it in standard dry paper recycling.\n" +
-          "• **Grease-Soiled Bottom**: Place in your organic compost bin (if accepted locally) or general waste.\n" +
-          "• Food grease prevents paper fibers from binding during pulping.";
-      } else {
-        answer =
-          `I reviewed our waste segregation database regarding "${userMessage}".\n\n` +
-          `• For general recyclables (plastics, metals, clean paper), make sure containers are clean, dry, and empty.\n` +
-          `• For electronics or chemical items, always use specialized drop-off points.\n` +
-          `• Keep in mind that local municipal waste rules may vary. Feel free to upload an image of the item for an instant multimodal scan!`;
-      }
+    if (!ai) {
+      const grounded = await buildGroundedChatResponse({
+        userMessage: trimmedMessage,
+        imageBase64: hasImage ? imageBase64 : undefined,
+        relevantDocs,
+      });
 
       res.json({
         success: true,
-        answer,
-        ragSources: ragSourceTitles.length > 0 ? ragSourceTitles : ["EcoSort Global Waste Standards"],
-        isDemoMode: true,
+        answer: grounded.answer,
+        ragSources: grounded.ragSources,
+        modelUsed: grounded.engine,
+        isDemoMode: false,
       });
       return;
     }
 
-    const systemInstruction = `You are EcoSort AI, a trusted, helpful, and transparent waste sorting assistant.
+    const systemInstruction = `You are EcoSort AI, a trusted, helpful, and transparent waste-sorting and sustainability assistant.
 Always provide clear, concise, actionable, and environmentally responsible guidance.
 Rules:
-1. Always state the recommended waste stream (Recyclable, Organic, E-Waste, Hazardous, General, Context-Dependent).
-2. Clearly explain why and what preparation steps (e.g. rinse, tape terminals, tear greasy sections) are necessary.
-3. For hazardous items, batteries, chemicals, or medicines, always emphasize safety and authorized drop-off depots.
-4. Transparently state that municipal disposal rules can vary by local jurisdiction.
-5. Use markdown formatting with bold points and bullet lists for scannability.
+1. State the recommended waste stream clearly (Blue Bin / Recyclable, Green Bin / Organic, E-Waste Drop-off, Household Hazardous Waste, General Waste, or Context-Dependent).
+2. Explain why and list practical preparation steps (e.g., rinse containers, keep caps on, tape battery terminals, tear off greasy cardboard).
+3. For batteries, chemicals, electronics, light bulbs, or medicines, emphasize safety and authorized drop-off depots.
+4. Briefly note that local municipal disposal rules can vary.
+5. Format answers with short paragraphs, **bold** key points, and concise bullet lists for readability.
 
-Relevant Knowledge Base Documents (RAG):
-${ragContextText || "General municipal waste sorting principles apply."}`;
+Relevant EcoSort Knowledge Base Documents (RAG):
+${ragContextText || "General municipal waste-sorting best practices apply."}`;
 
-    const parts: any[] = [];
-    if (imageBase64) {
-      let cleanBase64 = String(imageBase64);
-      if (cleanBase64.includes(",")) {
-        cleanBase64 = cleanBase64.split(",")[1];
+    // Build stateless multi-turn input array for Gemini Interactions API
+    const conversationTurns: any[] = [];
+    if (Array.isArray(messages) && messages.length > 0) {
+      const recentHistory = messages.slice(-8);
+      for (const turn of recentHistory) {
+        const text = typeof turn?.text === "string" ? turn.text.trim() : "";
+        if (!text) continue;
+        const role = turn?.role === "model" || turn?.sender === "ai" ? "model" : "user";
+        conversationTurns.push({ role, content: text });
       }
-      cleanBase64 = cleanBase64.trim();
-      parts.push({
-        inlineData: {
-          mimeType: mimeType || "image/jpeg",
-          data: cleanBase64,
-        },
+    }
+
+    const currentTurnContent: any[] = [];
+    if (cleanImageBase64) {
+      currentTurnContent.push({
+        type: "image",
+        mime_type: resolvedMimeType,
+        data: cleanImageBase64,
       });
     }
-    parts.push({
-      text: userMessage || "How should I dispose of this waste item?",
+    currentTurnContent.push({
+      type: "text",
+      text: trimmedMessage || "Identify this waste item and tell me how to dispose of it responsibly.",
     });
 
-    const { response: chatResponse } = await generateWithModelFallback(ai, {
-      contents: parts,
-      config: {
+    const interactionInput =
+      conversationTurns.length > 0
+        ? [
+            ...conversationTurns,
+            {
+              role: "user",
+              content: currentTurnContent,
+            },
+          ]
+        : currentTurnContent;
+
+    try {
+      const { text: answer, modelUsed } = await createChatInteractionWithFallback(ai, {
+        input: interactionInput,
         systemInstruction,
-        temperature: 0.7,
-      },
-    });
+      });
 
-    res.json({
-      success: true,
-      answer: chatResponse.text || "I am ready to help you sort your waste responsibly.",
-      ragSources: ragSourceTitles.length > 0 ? ragSourceTitles : ["EcoSort Knowledge Base"],
-      isDemoMode: false,
-    });
-  } catch (error) {
-    const errMsg = (error as any)?.message || String(error || "");
-    const isQuota = (error as any)?.status === 429 || errMsg.includes("429") || errMsg.includes("RESOURCE_EXHAUSTED") || errMsg.includes("quota");
-    console.info(`[Server Gemini Chat] Model temporarily unavailable (${isQuota ? 'rate limit/quota' : 'network'}). Serving local RAG response.`);
-    res.json({
-      success: true,
-      answer:
-        "EcoSort AI is currently in demo mode. Remember: Always ensure recyclables are clean and dry, tape battery terminals before drop-off, and separate food-soiled paper from clean cardboard!",
-      ragSources: ["EcoSort Core Knowledge Base"],
-      isDemoMode: true,
+      res.json({
+        success: true,
+        answer,
+        ragSources: ragSourceTitles.length > 0 ? ragSourceTitles : ["EcoSort Knowledge Base"],
+        modelUsed,
+        isDemoMode: false,
+      });
+    } catch (geminiError: any) {
+      console.warn(
+        `[Server Gemini Chat] Live Gemini call failed (${geminiError?.status || "error"}: ${String(
+          geminiError?.message || ""
+        ).slice(0, 160)}). Falling back to grounded RAG + IBM NLU engine.`
+      );
+      const grounded = await buildGroundedChatResponse({
+        userMessage: trimmedMessage,
+        imageBase64: hasImage ? imageBase64 : undefined,
+        relevantDocs,
+      });
+
+      res.json({
+        success: true,
+        answer: grounded.answer,
+        ragSources: grounded.ragSources,
+        modelUsed: grounded.engine,
+        isDemoMode: false,
+      });
+    }
+  } catch (error: any) {
+    console.error("[Server /api/chat] Unexpected request error:", error);
+    res.status(500).json({
+      success: false,
+      error: "EcoSort AI could not process your question right now. Please try again.",
     });
   }
 });

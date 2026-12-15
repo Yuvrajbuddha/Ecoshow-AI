@@ -13,6 +13,8 @@ import {
   HelpCircle,
   ChevronRight,
   Layers,
+  AlertCircle,
+  RefreshCw,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -20,12 +22,45 @@ interface AskAIPageProps {
   isDemoMode: boolean;
 }
 
-export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
+/**
+ * Safely formats lightweight markdown (**bold** and *italic*) into React elements
+ * without raw HTML injection.
+ */
+function renderFormattedMessage(text: string): React.ReactNode {
+  const lines = text.split('\n');
+  return lines.map((line, lineIdx) => {
+    const tokens = line.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g);
+    return (
+      <React.Fragment key={lineIdx}>
+        {tokens.map((token, tokIdx) => {
+          if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
+            return (
+              <strong key={tokIdx} className="font-semibold">
+                {token.slice(2, -2)}
+              </strong>
+            );
+          }
+          if (token.startsWith('*') && token.endsWith('*') && token.length > 2) {
+            return (
+              <em key={tokIdx} className="italic opacity-90">
+                {token.slice(1, -1)}
+              </em>
+            );
+          }
+          return <React.Fragment key={tokIdx}>{token}</React.Fragment>;
+        })}
+        {lineIdx < lines.length - 1 && '\n'}
+      </React.Fragment>
+    );
+  });
+}
+
+export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode }) => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome-1',
       sender: 'ai',
-      text: 'Hi! 👋 How can I help you sort better today? You can ask me any waste disposal question or upload a photo of an item you want to identify.',
+      text: 'Hi! How can I help you sort better today? Ask me any waste disposal question or upload a photo of an item you want to identify.',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       ragSources: ['EcoSort Global Segregation Guidelines'],
     },
@@ -33,7 +68,14 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
   const [inputText, setInputText] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImageMimeType, setSelectedImageMimeType] = useState<string>('image/jpeg');
   const [showRagDrawer, setShowRagDrawer] = useState(false);
+  const [chatError, setChatError] = useState<string | null>(null);
+  const [lastFailedRequest, setLastFailedRequest] = useState<{
+    query: string;
+    image?: string;
+    mimeType?: string;
+  } | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -53,29 +95,54 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
     scrollToBottom();
   }, [messages, isSending]);
 
-  const handleSendMessage = async (textToSend?: string) => {
-    const query = textToSend || inputText;
-    if (!query.trim() && !selectedImage) return;
+  const handleSendMessage = async (
+    textToSend?: string,
+    overrideImage?: string,
+    overrideMimeType?: string
+  ) => {
+    if (isSending) return;
+
+    const query = (textToSend !== undefined ? textToSend : inputText).trim();
+    const currentImg = overrideImage !== undefined ? overrideImage : selectedImage;
+    const currentMime = overrideMimeType || selectedImageMimeType || 'image/jpeg';
+
+    if (!query && !currentImg) return;
+
+    setChatError(null);
+    setLastFailedRequest(null);
+
+    const historyForApi = messages
+      .filter((m) => m.id !== 'welcome-1' && !m.id.startsWith('ai-err-'))
+      .slice(-8)
+      .map((m) => ({
+        role: (m.sender === 'user' ? 'user' : 'model') as 'user' | 'model',
+        text: m.text,
+      }));
 
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
       sender: 'user',
-      text: query,
+      text: query || 'Please identify this waste item and tell me how to dispose of it.',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      imageAttachment: selectedImage || undefined,
+      imageAttachment: currentImg || undefined,
     };
 
     setMessages((prev) => [...prev, userMsg]);
-    setInputText('');
-    const currentImg = selectedImage;
-    setSelectedImage(null);
+    if (textToSend === undefined) {
+      setInputText('');
+    }
+    if (overrideImage === undefined) {
+      setSelectedImage(null);
+      setSelectedImageMimeType('image/jpeg');
+    }
     setIsSending(true);
 
     try {
       const response = await aiService.sendChatMessage(
         query,
         currentImg || undefined,
-        'image/jpeg'
+        currentImg ? currentMime : undefined,
+        historyForApi
       );
 
       const aiMsg: ChatMessage = {
@@ -87,14 +154,16 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
       };
 
       setMessages((prev) => [...prev, aiMsg]);
-    } catch (err) {
-      const errorMsg: ChatMessage = {
-        id: `ai-err-${Date.now()}`,
-        sender: 'ai',
-        text: '⚠️ EcoSort AI encountered a temporary network issue. Please ensure items are clean and dry, and check municipal drop-off centers.',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-      setMessages((prev) => [...prev, errorMsg]);
+    } catch (err: any) {
+      const message =
+        err?.message ||
+        'EcoSort AI could not respond right now. Please try again in a moment.';
+      setChatError(message);
+      setLastFailedRequest({
+        query,
+        image: currentImg || undefined,
+        mimeType: currentImg ? currentMime : undefined,
+      });
     } finally {
       setIsSending(false);
     }
@@ -102,17 +171,26 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
 
   const handleImageAttach = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      try {
-        const optimized = await optimizeImageForAI(file, 1024, 0.85);
-        setSelectedImage(optimized.dataUrl);
-      } catch (err) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          setSelectedImage(reader.result as string);
-        };
-        reader.readAsDataURL(file);
-      }
+    e.target.value = '';
+    if (!file) return;
+
+    setChatError(null);
+    try {
+      const optimized = await optimizeImageForAI(file, 1024, 0.85);
+      setSelectedImage(optimized.dataUrl);
+      setSelectedImageMimeType(optimized.mimeType || 'image/jpeg');
+    } catch {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          setSelectedImage(reader.result);
+          setSelectedImageMimeType(file.type || 'image/jpeg');
+        }
+      };
+      reader.onerror = () => {
+        setChatError('Could not read the selected image file. Please try another photo.');
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -211,9 +289,11 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
           {quickQuestions.map((q, idx) => (
             <button
               key={idx}
+              type="button"
               id={`quick-question-${idx}`}
+              disabled={isSending}
               onClick={() => handleSendMessage(q)}
-              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EBD8] text-[#303832] hover:text-[#30483B] text-xs font-medium border border-[#E5EBD8] hover:border-[#91A779] shadow-xs transition-all active:scale-95"
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EBD8] disabled:opacity-50 text-[#303832] hover:text-[#30483B] text-xs font-medium border border-[#E5EBD8] hover:border-[#91A779] shadow-xs transition-all active:scale-95"
             >
               {q}
             </button>
@@ -261,7 +341,7 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
               )}
 
               {/* Message text formatted */}
-              <div className="whitespace-pre-wrap">{msg.text}</div>
+              <div className="whitespace-pre-wrap">{renderFormattedMessage(msg.text)}</div>
 
               {/* RAG sources pill if present */}
               {msg.ragSources && msg.ragSources.length > 0 && (
@@ -309,6 +389,46 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
         <div ref={messagesEndRef} />
       </div>
 
+      {/* Inline Error Banner with Retry */}
+      {chatError && (
+        <div
+          role="alert"
+          className="p-3.5 rounded-2xl bg-[#F0F0E7] border border-[#91A779] text-[#303832] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+        >
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 text-[#30483B] shrink-0 mt-0.5" />
+            <span>{chatError}</span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            {lastFailedRequest && (
+              <button
+                type="button"
+                onClick={() =>
+                  handleSendMessage(
+                    lastFailedRequest.query,
+                    lastFailedRequest.image,
+                    lastFailedRequest.mimeType
+                  )
+                }
+                disabled={isSending}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#30483B] hover:bg-[#526B50] text-white font-semibold transition-colors"
+              >
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Retry</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setChatError(null)}
+              aria-label="Dismiss error"
+              className="p-1 rounded-lg text-[#777E79] hover:text-[#303832] hover:bg-white transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Image Preview attachment box before sending */}
       {selectedImage && (
         <div className="p-3 bg-[#E5EBD8] rounded-2xl border border-[#91A779]/50 flex items-center justify-between">
@@ -323,7 +443,11 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode }) => {
             </span>
           </div>
           <button
-            onClick={() => setSelectedImage(null)}
+            type="button"
+            onClick={() => {
+              setSelectedImage(null);
+              setSelectedImageMimeType('image/jpeg');
+            }}
             className="p-1 rounded-full text-[#777E79] hover:text-[#303832] bg-white"
           >
             <X className="w-4 h-4" />
