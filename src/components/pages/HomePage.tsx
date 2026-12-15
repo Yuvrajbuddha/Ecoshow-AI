@@ -357,11 +357,13 @@ export const HomePage: React.FC<HomePageProps> = ({
         onPointerLeave={handleHeroPointerLeave}
         className="relative w-full min-h-[100svh] overflow-hidden bg-[#F4F3EA] dark:bg-[#1D241F] flex items-center"
       >
-        {/* FULL-SCREEN AMBIENT DRONE VIDEO BACKGROUND LAYER (Edge-to-Edge Behind Nav, Heading & CTA) */}
+        {/* FULL-SCREEN AMBIENT 4K DRONE VIDEO BACKGROUND LAYER (Edge-to-Edge Behind Nav, Heading & CTA) */}
         <HeroVideoBackground
+          desktop4kMp4Src="/videos/hero-forest-drone-4k.mp4"
           desktopWebmSrc="/videos/hero-forest-drone-1080.webm"
           desktopMp4Src="/videos/hero-forest-drone-1080.mp4"
           mobileMp4Src="/videos/hero-forest-drone-720.mp4"
+          posterWebpSrc="/videos/hero-forest-drone-poster.webp"
           posterSrc="/videos/hero-forest-drone-poster.jpg"
           fallbackAvifSrcSet={HERO_AVIF_SRCSET}
           fallbackWebpSrcSet={HERO_WEBP_SRCSET}

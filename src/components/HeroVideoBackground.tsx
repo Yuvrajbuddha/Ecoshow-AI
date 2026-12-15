@@ -1,13 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 export interface HeroVideoBackgroundProps {
-  /** Optimized Full HD WebM source (VP9) for modern desktop browsers */
+  /** True 4K UHD (3840x2160) high-bitrate H.264 MP4 source for large & HiDPI desktop displays */
+  desktop4kMp4Src?: string;
+  /** High-bitrate Full HD (1920x1080) VP9 WebM source supersampled from 4K */
   desktopWebmSrc?: string;
-  /** Optimized Full HD MP4 source (H.264) for desktop browsers */
+  /** High-bitrate Full HD (1920x1080) H.264 MP4 source supersampled from 4K */
   desktopMp4Src?: string;
-  /** Lightweight 720p MP4 source (H.264) for mobile viewports */
+  /** Optimized HD (1280x720) H.264 MP4 source for mobile viewports */
   mobileMp4Src?: string;
-  /** First-frame poster image displayed while the video buffers */
+  /** High-resolution WebP first-frame poster matching frame 0 of the video */
+  posterWebpSrc?: string;
+  /** High-resolution JPEG first-frame poster matching frame 0 of the video */
   posterSrc?: string;
   /** High-resolution static fallback image sources */
   fallbackAvifSrcSet: string;
@@ -18,37 +22,65 @@ export interface HeroVideoBackgroundProps {
   mediaWrapperRef?: React.RefObject<HTMLDivElement | null>;
 }
 
+type VideoQualityTier = '4k' | '1080' | '720';
+
 interface NavigatorConnection {
   saveData?: boolean;
   effectiveType?: string;
+  downlink?: number;
 }
 
+const DEFAULT_DESKTOP_4K_MP4 = '/videos/hero-forest-drone-4k.mp4';
 const DEFAULT_DESKTOP_WEBM = '/videos/hero-forest-drone-1080.webm';
 const DEFAULT_DESKTOP_MP4 = '/videos/hero-forest-drone-1080.mp4';
 const DEFAULT_MOBILE_MP4 = '/videos/hero-forest-drone-720.mp4';
-const DEFAULT_POSTER = '/videos/hero-forest-drone-poster.jpg';
+const DEFAULT_POSTER_WEBP = '/videos/hero-forest-drone-poster.webp';
+const DEFAULT_POSTER_JPG = '/videos/hero-forest-drone-poster.jpg';
+
+const getConnection = (): NavigatorConnection | undefined => {
+  if (typeof navigator === 'undefined') return undefined;
+  return (navigator as Navigator & { connection?: NavigatorConnection }).connection;
+};
 
 const isConstrainedNetwork = (): boolean => {
-  if (typeof navigator === 'undefined') return false;
-  const conn = (navigator as Navigator & { connection?: NavigatorConnection }).connection;
+  const conn = getConnection();
   if (!conn) return false;
   if (conn.saveData) return true;
   return conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g';
 };
 
+const selectVideoTier = (): VideoQualityTier => {
+  if (typeof window === 'undefined') return '1080';
+  const width = window.innerWidth;
+  if (width < 768) return '720';
+
+  const conn = getConnection();
+  const isSlowFor4k =
+    conn?.effectiveType === '3g' ||
+    (typeof conn?.downlink === 'number' && conn.downlink > 0 && conn.downlink < 5);
+
+  const dpr = window.devicePixelRatio || 1;
+  if (!isSlowFor4k && (width >= 1440 || (width >= 1200 && dpr >= 1.5))) {
+    return '4k';
+  }
+  return '1080';
+};
+
 /**
- * Full-viewport ambient drone video background with:
- * - Instant zero-CLS high-resolution static fallback & poster layer
- * - Seamless fade-in once video playback begins
- * - Responsive desktop (1080p WebM/H.264) vs mobile (720p H.264) sources
+ * Full-viewport ambient 4K aerial drone video background with:
+ * - Adaptive 4K UHD (3840x2160) / 1080p high-bitrate WebM & MP4 / 720p mobile delivery
+ * - Instant zero-CLS first-frame 4K poster & static high-resolution fallback layer
+ * - Pure unfiltered native video clarity (no artificial CSS sharpening/blur)
  * - Automatic prefers-reduced-motion & Save-Data static fallback
- * - Autoplay policy fallback & viewport/tab visibility pause for low CPU/battery usage
+ * - Autoplay policy recovery & offscreen/background-tab pausing
  */
 export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
+  desktop4kMp4Src = DEFAULT_DESKTOP_4K_MP4,
   desktopWebmSrc = DEFAULT_DESKTOP_WEBM,
   desktopMp4Src = DEFAULT_DESKTOP_MP4,
   mobileMp4Src = DEFAULT_MOBILE_MP4,
-  posterSrc = DEFAULT_POSTER,
+  posterWebpSrc = DEFAULT_POSTER_WEBP,
+  posterSrc = DEFAULT_POSTER_JPG,
   fallbackAvifSrcSet,
   fallbackWebpSrcSet,
   fallbackJpgSrcSet,
@@ -65,16 +97,11 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
-  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-      return false;
-    }
-    return window.matchMedia('(max-width: 767px)').matches;
-  });
-
+  const [qualityTier, setQualityTier] = useState<VideoQualityTier>(() => selectVideoTier());
   const [saveDataMode] = useState<boolean>(() => isConstrainedNetwork());
   const [videoReady, setVideoReady] = useState(false);
   const [videoUnavailable, setVideoUnavailable] = useState(false);
+  const [posterFailed, setPosterFailed] = useState(false);
 
   // Reactively track prefers-reduced-motion changes
   useEffect(() => {
@@ -90,18 +117,18 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Track viewport size so mobile devices load the compact 720p video stream
+  // Re-evaluate optimal video tier when crossing responsive breakpoints
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia('(max-width: 767px)');
-    const onChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    if (typeof window === 'undefined') return;
+    const handleResize = () => {
+      const next = selectVideoTier();
+      setQualityTier((prev) => (prev === next ? prev : next));
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const hasVideoSources = Boolean(
-    isMobileViewport ? mobileMp4Src || desktopMp4Src : desktopWebmSrc || desktopMp4Src
-  );
+  const hasVideoSources = Boolean(desktop4kMp4Src || desktopWebmSrc || desktopMp4Src || mobileMp4Src);
   const shouldRenderVideo =
     !reducedMotion && !saveDataMode && !videoUnavailable && hasVideoSources;
 
@@ -120,7 +147,6 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch((err: unknown) => {
           const name = (err as { name?: string })?.name;
-          // If autoplay is strictly blocked by Low Power Mode / browser policy, fall back cleanly to static photo
           if (name === 'NotAllowedError' || name === 'NotSupportedError') {
             setVideoUnavailable(true);
             setVideoReady(false);
@@ -161,9 +187,15 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       observer?.disconnect();
     };
-  }, [shouldRenderVideo, isMobileViewport]);
+  }, [shouldRenderVideo, qualityTier]);
 
   const handleMediaError = () => {
+    // If 4K stream fails on a constrained decoder, gracefully step down to 1080p before falling back to static image
+    if (qualityTier === '4k' && (desktopWebmSrc || desktopMp4Src)) {
+      setVideoReady(false);
+      setQualityTier('1080');
+      return;
+    }
     setVideoUnavailable(true);
     setVideoReady(false);
   };
@@ -178,29 +210,46 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
         ref={mediaWrapperRef}
         className="relative w-full h-full will-change-transform"
       >
-        {/* High-resolution static fallback layer (instant first paint, zero CLS, reduced-motion & offline fallback) */}
-        <picture className="block w-full h-full">
-          <source type="image/avif" srcSet={fallbackAvifSrcSet} sizes="100vw" />
-          <source type="image/webp" srcSet={fallbackWebpSrcSet} sizes="100vw" />
-          <img
-            src={fallbackJpgSrc}
-            srcSet={fallbackJpgSrcSet}
-            sizes="100vw"
-            width={3840}
-            height={2160}
-            alt=""
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center brightness-[0.96] contrast-[1.02]"
-          />
-        </picture>
+        {/* Instant 4K first-frame poster & static fallback layer (zero layout shift, seamless handoff to video) */}
+        {!posterFailed && (posterWebpSrc || posterSrc) ? (
+          <picture className="block w-full h-full">
+            {posterWebpSrc && <source type="image/webp" srcSet={posterWebpSrc} />}
+            <img
+              src={posterSrc || fallbackJpgSrc}
+              width={3840}
+              height={2160}
+              alt=""
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              onError={() => setPosterFailed(true)}
+              className="w-full h-full object-cover object-center"
+            />
+          </picture>
+        ) : (
+          <picture className="block w-full h-full">
+            <source type="image/avif" srcSet={fallbackAvifSrcSet} sizes="100vw" />
+            <source type="image/webp" srcSet={fallbackWebpSrcSet} sizes="100vw" />
+            <img
+              src={fallbackJpgSrc}
+              srcSet={fallbackJpgSrcSet}
+              sizes="100vw"
+              width={3840}
+              height={2160}
+              alt=""
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center"
+            />
+          </picture>
+        )}
 
-        {/* Full-screen ambient aerial drone video */}
+        {/* Full-screen 4K / HD ambient aerial drone video (unfiltered native clarity) */}
         {shouldRenderVideo && (
           <video
-            key={isMobileViewport ? 'hero-video-mobile' : 'hero-video-desktop'}
+            key={`hero-video-${qualityTier}`}
             ref={videoRef}
             autoPlay
             muted
@@ -216,18 +265,46 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
             onPlaying={() => setVideoReady(true)}
             onCanPlay={() => setVideoReady(true)}
             onError={handleMediaError}
-            className={`absolute inset-0 w-full h-full object-cover object-center brightness-[0.97] contrast-[1.03] transition-opacity duration-700 ease-out ${
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
               videoReady ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {isMobileViewport ? (
+            {qualityTier === '720' && (
               <source
                 src={mobileMp4Src || desktopMp4Src}
                 type="video/mp4"
                 onError={handleMediaError}
               />
-            ) : (
+            )}
+
+            {qualityTier === '1080' && (
               <>
+                {desktopWebmSrc && (
+                  <source
+                    src={desktopWebmSrc}
+                    type="video/webm"
+                    onError={!desktopMp4Src ? handleMediaError : undefined}
+                  />
+                )}
+                {desktopMp4Src && (
+                  <source
+                    src={desktopMp4Src}
+                    type="video/mp4"
+                    onError={handleMediaError}
+                  />
+                )}
+              </>
+            )}
+
+            {qualityTier === '4k' && (
+              <>
+                {desktop4kMp4Src && (
+                  <source
+                    src={desktop4kMp4Src}
+                    type="video/mp4"
+                    onError={!desktopWebmSrc && !desktopMp4Src ? handleMediaError : undefined}
+                  />
+                )}
                 {desktopWebmSrc && (
                   <source
                     src={desktopWebmSrc}
@@ -248,10 +325,10 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
         )}
       </div>
 
-      {/* Subtle warm cream atmospheric readability overlay — keeps forest & fog rich and prominent */}
+      {/* Subtle warm cream atmospheric readability overlay — keeps forest & mountains crisp while maintaining text contrast */}
       <div className="hero-wallpaper-scrim absolute inset-0" />
 
-      {/* Gentle top atmospheric mist veil so transparent navigation links read crisply */}
+      {/* Gentle top atmospheric veil so transparent navigation links read crisply */}
       <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#F4F3EA]/72 via-[#F4F3EA]/32 to-transparent dark:from-[#161E19]/75 dark:via-[#161E19]/35 dark:to-transparent" />
 
       {/* Soft bottom transition into the warm cream content sections below */}

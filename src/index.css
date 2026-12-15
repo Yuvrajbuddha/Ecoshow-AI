@@ -59,20 +59,21 @@
   letter-spacing: -0.015em;
 }
 
-/* Subtle full-screen atmospheric readability scrim over the immersive forest wallpaper */
+/* Subtle atmospheric readability scrim behind left hero text — keeps right-side 4K forest & mountains crisp */
 .hero-wallpaper-scrim {
   background:
     linear-gradient(
-      108deg,
+      104deg,
       rgba(244, 243, 234, 0.84) 0%,
-      rgba(244, 243, 234, 0.68) 32%,
-      rgba(244, 243, 234, 0.34) 58%,
-      rgba(28, 42, 33, 0.16) 100%
+      rgba(244, 243, 234, 0.66) 28%,
+      rgba(244, 243, 234, 0.24) 50%,
+      rgba(244, 243, 234, 0.04) 72%,
+      rgba(244, 243, 234, 0) 100%
     ),
     radial-gradient(
-      ellipse 70% 65% at 24% 48%,
-      rgba(244, 243, 234, 0.38) 0%,
-      rgba(244, 243, 234, 0) 72%
+      ellipse 56% 62% at 22% 48%,
+      rgba(244, 243, 234, 0.32) 0%,
+      rgba(244, 243, 234, 0) 70%
     );
 }
 
