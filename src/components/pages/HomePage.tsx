@@ -150,15 +150,15 @@ export const HomePage: React.FC<HomePageProps> = ({
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const handleHeroPointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handleHeroPointerEnter = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
     const img = heroImageRef.current;
     if (!img) return;
-    img.style.transition = 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)';
-    img.style.transform = 'translate3d(0px, 0px, 0) scale(1.055)';
+    img.style.transition = 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)';
+    img.style.transform = 'translate3d(0px, 0px, 0) scale(1.048)';
   };
 
-  const handleHeroPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handleHeroPointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
     const container = event.currentTarget;
     const img = heroImageRef.current;
@@ -170,9 +170,9 @@ export const HomePage: React.FC<HomePageProps> = ({
     const nx = Math.max(-0.5, Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5));
     const ny = Math.max(-0.5, Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5));
 
-    // Shift subtly in the opposite direction of cursor movement (max ±7px X, ±5px Y)
-    const offsetX = -nx * 14;
-    const offsetY = -ny * 10;
+    // Shift wallpaper subtly in opposite direction of cursor (max ±9px X, ±6px Y)
+    const offsetX = -nx * 18;
+    const offsetY = -ny * 12;
 
     if (heroParallaxRafRef.current !== null) {
       cancelAnimationFrame(heroParallaxRafRef.current);
@@ -181,13 +181,13 @@ export const HomePage: React.FC<HomePageProps> = ({
     heroParallaxRafRef.current = requestAnimationFrame(() => {
       if (!heroImageRef.current) return;
       heroImageRef.current.style.transition =
-        'transform 520ms cubic-bezier(0.22, 1, 0.36, 1)';
-      heroImageRef.current.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(1.055)`;
+        'transform 550ms cubic-bezier(0.22, 1, 0.36, 1)';
+      heroImageRef.current.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(1.048)`;
       heroParallaxRafRef.current = null;
     });
   };
 
-  const handleHeroPointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handleHeroPointerLeave = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse') return;
     if (heroParallaxRafRef.current !== null) {
       cancelAnimationFrame(heroParallaxRafRef.current);
@@ -195,7 +195,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     }
     const img = heroImageRef.current;
     if (!img) return;
-    img.style.transition = 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)';
+    img.style.transition = 'transform 750ms cubic-bezier(0.22, 1, 0.36, 1)';
     img.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
   };
 
@@ -337,104 +337,119 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="w-full overflow-x-hidden">
       {/* ─────────────────────────────────────────────────────────────────
-          HERO SECTION — Two-Column Editorial Composition
+          HERO SECTION — Full-Viewport (100vw × 100svh) Immersive Forest Wallpaper
          ───────────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[#F0F0E7] border-b border-[#E5EBD8]">
-        {/* Decorative Botanical Leaves (Outer Edges Only, Non-Interactive) */}
-        {/* 1. Top-Left (Existing Sprig) */}
+      <section
+        onPointerEnter={handleHeroPointerEnter}
+        onPointerMove={handleHeroPointerMove}
+        onPointerLeave={handleHeroPointerLeave}
+        className="relative w-full min-h-[100svh] overflow-hidden bg-[#F4F3EA] dark:bg-[#1D241F] flex items-center"
+      >
+        {/* FULL-SCREEN BACKGROUND WALLPAPER LAYER (Edge-to-Edge Behind Nav, Heading & CTA) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-5 -left-6 sm:-top-2 sm:-left-3 xl:top-3 xl:left-1 opacity-30 xl:opacity-45"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         >
-          <BotanicalSprig className="w-24 h-24 sm:w-32 sm:h-32 xl:w-40 xl:h-40 text-[#7E9666]" />
+          <img
+            ref={heroImageRef}
+            src={heroForestImg}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center will-change-transform brightness-[0.95] contrast-[1.02]"
+          />
+
+          {/* Subtle warm cream atmospheric readability overlay — keeps forest & fog rich and prominent */}
+          <div className="hero-wallpaper-scrim absolute inset-0" />
+
+          {/* Gentle top atmospheric mist veil so transparent navigation links read crisply */}
+          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#F4F3EA]/72 via-[#F4F3EA]/32 to-transparent dark:from-[#161E19]/75 dark:via-[#161E19]/35 dark:to-transparent" />
+
+          {/* Soft bottom transition into the warm cream content sections below */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F4F3EA]/80 via-[#F4F3EA]/22 to-transparent dark:from-[#1D241F]/90 dark:via-[#1D241F]/30 dark:to-transparent" />
         </div>
 
-        {/* 2. Top-Right Corner Branch */}
+        {/* Decorative Botanical Leaves (5 Subtle Accents Around Outer Viewport Edges) */}
+        {/* 1. Top-Left Outer Margin Sprig */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-3 -right-4 sm:top-2 sm:right-1 lg:top-4 lg:right-3 opacity-30 lg:opacity-40 rotate-[16deg]"
+          className="pointer-events-none select-none absolute top-18 -left-6 sm:top-22 sm:-left-3 xl:top-24 xl:left-1 opacity-30 xl:opacity-40 z-10"
         >
-          <BotanicalBranchSmall className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 text-[#455E44]" />
+          <BotanicalSprig className="w-24 h-24 sm:w-32 sm:h-32 xl:w-36 xl:h-36 text-[#687E5B] dark:text-[#9CB089]" />
         </div>
 
-        {/* 3. Mid-Right Outer Edge Leaf (Desktop Margin) */}
+        {/* 2. Bottom-Left Outer Corner Branch */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 right-1 2xl:right-4 opacity-35 rotate-[38deg] hidden xl:block"
+          className="pointer-events-none select-none absolute bottom-2 -left-4 sm:bottom-4 sm:left-1 lg:bottom-5 lg:left-3 opacity-30 lg:opacity-38 -rotate-[22deg] z-10"
         >
-          <BotanicalLeafSingle className="w-16 h-16 text-[#7E9666]" />
+          <BotanicalBranchSmall className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 text-[#4F684B] dark:text-[#9CB089]" />
         </div>
 
-        {/* 4. Bottom-Left Outer Corner Leaf */}
+        {/* 3. Top-Right Outer Margin Leaf */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -bottom-3 -left-3 sm:bottom-1 sm:left-2 lg:bottom-3 lg:left-4 opacity-30 lg:opacity-40 -rotate-[26deg]"
+          className="pointer-events-none select-none absolute top-20 right-1 sm:top-24 sm:right-3 lg:top-24 lg:right-5 opacity-28 lg:opacity-35 rotate-[24deg] z-10"
         >
-          <BotanicalLeafSingle className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 text-[#455E44]" />
+          <BotanicalLeafSingle className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 text-[#7A8F69] dark:text-[#9CB089]" />
         </div>
 
-        {/* 5. Bottom-Right Outer Corner Sprig */}
+        {/* 4. Mid-Right Outer Edge Leaf (Desktop Only) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -bottom-4 -right-4 sm:-bottom-2 sm:right-1 lg:bottom-2 lg:right-4 opacity-30 lg:opacity-40 rotate-[166deg]"
+          className="pointer-events-none select-none absolute top-1/2 -translate-y-1/2 right-1 2xl:right-4 opacity-28 rotate-[42deg] hidden xl:block z-10"
         >
-          <BotanicalSprig className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 text-[#7E9666]" />
+          <BotanicalLeafSingle className="w-16 h-16 text-[#7A8F69] dark:text-[#9CB089]" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Editorial Headline & Primary Action */}
-            <div className="lg:col-span-6 space-y-7">
-              <p className="eyebrow">SMARTER WASTE MANAGEMENT</p>
+        {/* 5. Bottom-Right Outer Corner Leaf */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute bottom-2 right-2 sm:bottom-4 sm:right-4 lg:bottom-5 lg:right-5 opacity-28 lg:opacity-35 rotate-[158deg] z-10"
+        >
+          <BotanicalLeafSingle className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 text-[#7A8F69] dark:text-[#9CB089]" />
+        </div>
 
-              <h1 className="font-editorial font-medium text-4xl sm:text-5xl lg:text-[3.75rem] text-[#303832] leading-[1.06] text-balance">
-                Make every piece of waste count.
-              </h1>
+        {/* HERO FOREGROUND CONTENT (Stationary Above Interactive Wallpaper) */}
+        <div className="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
+          <div className="max-w-xl lg:max-w-[580px] space-y-6 sm:space-y-7">
+            <h1 className="font-editorial font-medium text-[2.5rem] sm:text-[3.4rem] lg:text-[4rem] xl:text-[4.35rem] text-[#1E3124] dark:text-[#F4F3EA] leading-[1.06] tracking-[-0.02em] text-balance drop-shadow-[0_1px_16px_rgba(244,243,234,0.45)] dark:drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+              Smarter Waste Segregation.
+              <br />
+              A Cleaner Tomorrow.
+            </h1>
 
-              <p className="text-base sm:text-lg text-[#777E79] leading-relaxed max-w-lg">
-                Discover smarter ways to identify, sort and manage waste with
-                the power of artificial intelligence.
-              </p>
+            <p className="text-base sm:text-[1.1rem] text-[#2F4034] dark:text-[#E2E8D6] leading-[1.7] max-w-[490px] font-normal">
+              Identify waste with AI, discover responsible disposal methods and
+              make every small action count towards a cleaner planet.
+            </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-6">
-                <button
-                  id="hero-start-scan-btn"
-                  type="button"
-                  onClick={onStartScan}
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#30483B] hover:bg-[#526B50] text-white font-medium text-sm sm:text-base px-7 py-3.5 rounded-lg shadow-sm transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#30483B]"
-                >
-                  <span>Start AI Scan</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  id="hero-explore-guide-link"
-                  type="button"
-                  onClick={() => setActiveTab('guide')}
-                  className="inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-[#30483B] hover:text-[#526B50] underline-offset-4 hover:underline transition-colors duration-150"
-                >
-                  <span>Explore Waste Guide</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Right Column: Interactive Editorial Environmental Photograph */}
-            <div className="lg:col-span-6">
-              <div
-                onPointerEnter={handleHeroPointerEnter}
-                onPointerMove={handleHeroPointerMove}
-                onPointerLeave={handleHeroPointerLeave}
-                className="relative rounded-2xl overflow-hidden border border-[#E5EBD8] bg-[#E5EBD8] shadow-[0_24px_60px_rgba(35,43,37,0.12)] aspect-[4/3] lg:aspect-[5/4]"
+            <div className="pt-2 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <button
+                id="hero-start-scan-btn"
+                type="button"
+                onClick={onStartScan}
+                className="inline-flex items-center justify-center gap-2.5 bg-[#2D4534] hover:bg-[#3F5B44] text-white font-medium text-sm sm:text-[0.95rem] px-7 py-3.5 rounded-lg shadow-[0_10px_28px_rgba(30,49,36,0.22)] transition-colors duration-150 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#2D4534]"
               >
-                <img
-                  ref={heroImageRef}
-                  src={heroForestImg}
-                  alt="Misty evergreen forest and mountain ridges at dawn"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover will-change-transform"
-                />
-              </div>
+                <span>Start Waste Scan</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                id="hero-explore-ecosort-link"
+                type="button"
+                onClick={() => {
+                  const target = document.getElementById('home-ai-scan-section');
+                  if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  } else {
+                    setActiveTab('guide');
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 text-sm sm:text-[0.95rem] font-semibold text-[#1E3124] dark:text-[#F4F3EA] hover:text-[#3E5840] dark:hover:text-[#DCE5CF] underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap"
+              >
+                <span>Explore EcoSort AI</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>

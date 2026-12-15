@@ -34,12 +34,25 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const exploreRef = useRef<HTMLDivElement>(null);
+
+  const isHomeTransparent = activeTab === 'home' && !isScrolled && !mobileMenuOpen;
 
   const isExploreActive =
     activeTab === 'guide' ||
     activeTab === 'centers' ||
+    activeTab === 'chat' ||
     activeTab === 'responsible-ai';
+
+  useEffect(() => {
+    const updateScrollState = () => {
+      setIsScrolled(window.scrollY > 36);
+    };
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, [activeTab]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -77,27 +90,35 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#F0F0E7]/95 backdrop-blur-md border-b border-[#E5EBD8]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-6">
-        {/* Left: Brand Wordmark */}
+    <header
+      className={`${
+        activeTab === 'home' ? 'fixed top-0 inset-x-0' : 'sticky top-0'
+      } z-40 w-full transition-colors duration-200 ${
+        isHomeTransparent
+          ? 'bg-transparent border-b border-transparent'
+          : 'bg-[#F4F3EA]/92 dark:bg-[#1D241F]/92 backdrop-blur-md border-b border-[#26382B]/[0.08] dark:border-white/[0.08]'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 lg:h-[78px] flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Wordmark */}
         <button
           id="nav-logo-btn"
           type="button"
           onClick={() => handleNavigate('home')}
-          className="flex items-center gap-2.5 text-left shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#526B50] rounded-lg py-1"
+          className="flex items-center gap-2.5 text-left shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B634B] rounded-lg py-1"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#30483B] flex items-center justify-center text-[#E5EBD8]">
+          <span className="w-8 h-8 rounded-lg bg-[#2D4534] flex items-center justify-center text-[#F4F3EA] shadow-xs">
             <Leaf className="w-4 h-4" />
           </span>
-          <span className="font-editorial font-semibold text-xl tracking-tight text-[#303832]">
-            EcoSort <span className="text-[#526B50]">AI</span>
+          <span className="font-editorial font-semibold text-xl tracking-tight text-[#1E3124] dark:text-[#F4F3EA]">
+            EcoSort <span className="text-[#3E5840] dark:text-[#9CB089]">AI</span>
           </span>
         </button>
 
-        {/* Center: Five Clean Editorial Navigation Items */}
+        {/* Zone 2: Clean, Generously Spaced Editorial Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-9"
         >
           {[
             { id: 'nav-link-home', tab: 'home' as ActiveTab, label: 'Home' },
@@ -120,17 +141,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                 id={item.id}
                 type="button"
                 onClick={() => handleNavigate(item.tab)}
-                className={`relative py-2 text-sm whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                className={`relative py-2 text-[0.9rem] whitespace-nowrap shrink-0 transition-colors duration-150 ${
                   isActive
-                    ? 'text-[#30483B] font-semibold'
-                    : 'text-[#777E79] hover:text-[#303832] font-medium'
+                    ? 'text-[#1E3124] dark:text-[#F4F3EA] font-semibold'
+                    : isHomeTransparent
+                    ? 'text-[#2B3E31] dark:text-[#E2E8D6] hover:text-[#1E3124] dark:hover:text-white font-medium'
+                    : 'text-[#4E5B51] dark:text-[#B9C4B6] hover:text-[#26382B] dark:hover:text-[#F4F3EA] font-medium'
                 }`}
               >
                 <span>{item.label}</span>
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#30483B] rounded-full"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#2D4534] dark:bg-[#899B76] rounded-full"
                   />
                 )}
               </button>
@@ -145,10 +168,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => setExploreOpen((open) => !open)}
               aria-expanded={exploreOpen}
               aria-haspopup="menu"
-              className={`relative py-2 text-sm whitespace-nowrap shrink-0 transition-colors duration-150 inline-flex items-center gap-1.5 ${
+              className={`relative py-2 text-[0.9rem] whitespace-nowrap shrink-0 transition-colors duration-150 inline-flex items-center gap-1.5 ${
                 isExploreActive || exploreOpen
-                  ? 'text-[#30483B] font-semibold'
-                  : 'text-[#777E79] hover:text-[#303832] font-medium'
+                  ? 'text-[#1E3124] dark:text-[#F4F3EA] font-semibold'
+                  : isHomeTransparent
+                  ? 'text-[#2B3E31] dark:text-[#E2E8D6] hover:text-[#1E3124] dark:hover:text-white font-medium'
+                  : 'text-[#4E5B51] dark:text-[#B9C4B6] hover:text-[#26382B] dark:hover:text-[#F4F3EA] font-medium'
               }`}
             >
               <span>Explore</span>
@@ -160,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {isExploreActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#30483B] rounded-full"
+                  className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#2D4534] dark:bg-[#899B76] rounded-full"
                 />
               )}
             </button>
@@ -168,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             {exploreOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-3 w-64 rounded-xl bg-white border border-[#E5EBD8] shadow-lg p-2 z-50 dark-panel"
+                className="absolute right-0 mt-3 w-68 rounded-xl bg-white dark:bg-[#252E28] border border-[#DDE4CF] dark:border-[#899B76]/25 shadow-lg p-2 z-50 dark-panel"
               >
                 <button
                   id="nav-dropdown-guide"
@@ -177,16 +202,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => handleNavigate('guide')}
                   className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
                     activeTab === 'guide'
-                      ? 'bg-[#E5EBD8] text-[#30483B]'
-                      : 'text-[#303832] hover:bg-[#F0F0E7]'
+                      ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA]'
+                      : 'text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
                   }`}
                 >
-                  <BookOpen className="w-4 h-4 text-[#526B50] mt-0.5 shrink-0" />
+                  <BookOpen className="w-4 h-4 text-[#4B634B] dark:text-[#899B76] mt-0.5 shrink-0" />
                   <div>
                     <div className="text-sm font-semibold leading-tight">
                       Waste Guide
                     </div>
-                    <div className="text-xs text-[#777E79] mt-0.5">
+                    <div className="text-xs text-[#4E5B51] dark:text-[#B9C4B6] mt-0.5">
                       Material rules &amp; recycling codes
                     </div>
                   </div>
@@ -199,25 +224,47 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => handleNavigate('centers')}
                   className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
                     activeTab === 'centers'
-                      ? 'bg-[#E5EBD8] text-[#30483B]'
-                      : 'text-[#303832] hover:bg-[#F0F0E7]'
+                      ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA]'
+                      : 'text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
                   }`}
                 >
-                  <MapPin className="w-4 h-4 text-[#526B50] mt-0.5 shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#4B634B] dark:text-[#899B76] mt-0.5 shrink-0" />
                   <div>
                     <div className="text-sm font-semibold leading-tight">
                       Disposal Center
                     </div>
-                    <div className="text-xs text-[#777E79] mt-0.5">
+                    <div className="text-xs text-[#4E5B51] dark:text-[#B9C4B6] mt-0.5">
                       Verified local drop-off points
                     </div>
                   </div>
                 </button>
 
-                <div className="my-2 border-t border-[#E5EBD8]" />
+                <button
+                  id="nav-ask-ai-btn"
+                  type="button"
+                  role="menuitem"
+                  onClick={() => handleNavigate('chat')}
+                  className={`w-full flex items-start gap-3 px-3 py-2.5 rounded-lg text-left transition-colors ${
+                    activeTab === 'chat'
+                      ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA]'
+                      : 'text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
+                  }`}
+                >
+                  <MessageSquare className="w-4 h-4 text-[#4B634B] dark:text-[#899B76] mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-sm font-semibold leading-tight">
+                      Ask EcoSort AI
+                    </div>
+                    <div className="text-xs text-[#4E5B51] dark:text-[#B9C4B6] mt-0.5">
+                      Get disposal &amp; recycling answers
+                    </div>
+                  </div>
+                </button>
 
-                <div className="px-3 py-1 text-[11px] font-medium text-[#777E79]">
-                  Advanced Tools
+                <div className="my-2 border-t border-[#DDE4CF] dark:border-[#899B76]/20" />
+
+                <div className="px-3 py-1 text-[11px] font-medium text-[#4E5B51] dark:text-[#B9C4B6]">
+                  Tools &amp; Preferences
                 </div>
 
                 <button
@@ -227,75 +274,73 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => handleNavigate('responsible-ai')}
                   className={`w-full flex items-start gap-3 px-3 py-2 rounded-lg text-left transition-colors ${
                     activeTab === 'responsible-ai'
-                      ? 'bg-[#E5EBD8] text-[#30483B]'
-                      : 'text-[#303832] hover:bg-[#F0F0E7]'
+                      ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA]'
+                      : 'text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
                   }`}
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#526B50] mt-0.5 shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#4B634B] dark:text-[#899B76] mt-0.5 shrink-0" />
                   <div>
                     <div className="text-sm font-medium leading-tight">
                       Audit &amp; Responsible AI
                     </div>
-                    <div className="text-xs text-[#777E79] mt-0.5">
+                    <div className="text-xs text-[#4E5B51] dark:text-[#B9C4B6] mt-0.5">
                       Transparency &amp; safety governance
                     </div>
                   </div>
                 </button>
+
+                <div className="mt-1.5 pt-1.5 border-t border-[#DDE4CF] dark:border-[#899B76]/20 flex items-center justify-between gap-2 px-1">
+                  <button
+                    id="nav-search-btn"
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setExploreOpen(false);
+                      onOpenCommandPalette();
+                    }}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#4E5B51] dark:text-[#C7CFC2] hover:text-[#26382B] dark:hover:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137] transition-colors whitespace-nowrap"
+                  >
+                    <Search className="w-3.5 h-3.5" />
+                    <span>Search (⌘K)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      onToggleTheme();
+                      setExploreOpen(false);
+                    }}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium text-[#4E5B51] dark:text-[#C7CFC2] hover:text-[#26382B] dark:hover:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137] transition-colors whitespace-nowrap"
+                  >
+                    {theme === 'light' ? (
+                      <>
+                        <Moon className="w-3.5 h-3.5" />
+                        <span>Dark Mode</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sun className="w-3.5 h-3.5" />
+                        <span>Light Mode</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
             )}
           </div>
         </nav>
 
-        {/* Right: Search Icon, Compact Ask AI, Theme Toggle, Start Scan CTA */}
+        {/* Zone 3: Single Clear Primary Action Button (+ Compact Mobile Menu Trigger) */}
         <div className="flex items-center gap-2 shrink-0">
-          <button
-            id="nav-search-btn"
-            type="button"
-            onClick={onOpenCommandPalette}
-            className="w-9 h-9 rounded-lg text-[#777E79] hover:text-[#30483B] hover:bg-[#E5EBD8]/70 flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#526B50]"
-            aria-label="Search EcoSort AI"
-            title="Search (⌘K)"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-
-          <button
-            id="nav-ask-ai-btn"
-            type="button"
-            onClick={() => handleNavigate('chat')}
-            className={`h-9 px-3 rounded-lg text-xs font-medium transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 border ${
-              activeTab === 'chat'
-                ? 'bg-[#E5EBD8] text-[#30483B] border-[#91A779]'
-                : 'bg-white hover:bg-[#E5EBD8]/60 text-[#303832] border-[#E5EBD8]'
-            }`}
-            aria-label="Ask AI Assistant"
-          >
-            <MessageSquare className="w-3.5 h-3.5 text-[#526B50]" />
-            <span className="hidden sm:inline">Ask AI</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="hidden sm:flex w-9 h-9 rounded-lg text-[#777E79] hover:text-[#30483B] hover:bg-[#E5EBD8]/70 items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#526B50]"
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-          >
-            {theme === 'light' ? (
-              <Moon className="w-4 h-4" />
-            ) : (
-              <Sun className="w-4 h-4" />
-            )}
-          </button>
-
           <button
             id="nav-start-scan-btn"
             type="button"
             onClick={() => handleNavigate('scan')}
-            className="hidden sm:inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-[#30483B] hover:bg-[#526B50] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#30483B] focus-visible:ring-offset-2"
+            className="hidden lg:inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-[#2D4534] hover:bg-[#3F5B44] text-white text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2D4534] focus-visible:ring-offset-2"
           >
-            <Camera className="w-3.5 h-3.5" />
-            <span>Start Scan</span>
+            <Camera className="w-4 h-4" />
+            <span>Start Waste Scan</span>
           </button>
 
           {/* Compact Mobile Menu Toggle */}
@@ -303,7 +348,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             id="mobile-hamburger-btn"
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className="lg:hidden w-9 h-9 rounded-lg text-[#303832] hover:text-[#30483B] hover:bg-[#E5EBD8]/70 flex items-center justify-center transition-colors"
+            className="lg:hidden w-10 h-10 rounded-lg text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#E2E8D6]/70 dark:hover:bg-white/10 flex items-center justify-center transition-colors"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -318,7 +363,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Compact Mobile & Tablet Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#E5EBD8] bg-white px-4 py-4 space-y-1.5 shadow-lg">
+        <div className="lg:hidden border-t border-[#DDE4CF] dark:border-[#899B76]/25 bg-white dark:bg-[#252E28] px-4 py-4 space-y-1.5 shadow-lg">
           {[
             { tab: 'home' as ActiveTab, label: 'Home' },
             { tab: 'scan' as ActiveTab, label: 'AI Scan' },
@@ -331,16 +376,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNavigate(item.tab)}
               className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                 activeTab === item.tab
-                  ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
-                  : 'text-[#303832] hover:bg-[#F0F0E7]'
+                  ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA] font-semibold'
+                  : 'text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
               }`}
             >
               {item.label}
             </button>
           ))}
 
-          <div className="pt-2 mt-2 border-t border-[#E5EBD8] space-y-1">
-            <div className="px-3.5 py-1 text-xs font-medium text-[#777E79]">
+          <div className="pt-2 mt-2 border-t border-[#DDE4CF] dark:border-[#899B76]/20 space-y-1">
+            <div className="px-3.5 py-1 text-xs font-medium text-[#4E5B51] dark:text-[#B9C4B6]">
               Explore
             </div>
             <button
@@ -348,11 +393,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNavigate('guide')}
               className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2.5 transition-colors ${
                 activeTab === 'guide'
-                  ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
-                  : 'text-[#303832] hover:bg-[#F0F0E7]'
+                  ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA] font-semibold'
+                  : 'text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
               }`}
             >
-              <BookOpen className="w-4 h-4 text-[#526B50]" />
+              <BookOpen className="w-4 h-4 text-[#4B634B] dark:text-[#899B76]" />
               <span>Waste Guide</span>
             </button>
             <button
@@ -360,49 +405,75 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => handleNavigate('centers')}
               className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2.5 transition-colors ${
                 activeTab === 'centers'
-                  ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
-                  : 'text-[#303832] hover:bg-[#F0F0E7]'
+                  ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA] font-semibold'
+                  : 'text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
               }`}
             >
-              <MapPin className="w-4 h-4 text-[#526B50]" />
+              <MapPin className="w-4 h-4 text-[#4B634B] dark:text-[#899B76]" />
               <span>Disposal Center</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavigate('chat')}
+              className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2.5 transition-colors ${
+                activeTab === 'chat'
+                  ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA] font-semibold'
+                  : 'text-[#26382B] dark:text-[#F4F3EA] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
+              }`}
+            >
+              <MessageSquare className="w-4 h-4 text-[#4B634B] dark:text-[#899B76]" />
+              <span>Ask EcoSort AI</span>
             </button>
           </div>
 
-          <div className="pt-3 mt-2 border-t border-[#E5EBD8] flex items-center justify-between gap-2">
+          <div className="pt-3 mt-2 border-t border-[#DDE4CF] dark:border-[#899B76]/20 flex flex-wrap items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => handleNavigate('responsible-ai')}
               className={`px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2 transition-colors ${
                 activeTab === 'responsible-ai'
-                  ? 'bg-[#E5EBD8] text-[#30483B] font-semibold'
-                  : 'text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7]'
+                  ? 'bg-[#E2E8D6] dark:bg-[#2E3E33] text-[#26382B] dark:text-[#F4F3EA] font-semibold'
+                  : 'text-[#4E5B51] dark:text-[#C7CFC2] hover:text-[#26382B] hover:bg-[#F4F3EA] dark:hover:bg-[#314137]'
               }`}
             >
-              <ShieldCheck className="w-4 h-4 text-[#526B50]" />
-              <span>Advanced Tools: Audit</span>
+              <ShieldCheck className="w-4 h-4 text-[#4B634B] dark:text-[#899B76]" />
+              <span>Audit &amp; Responsible AI</span>
             </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                onToggleTheme();
-                setMobileMenuOpen(false);
-              }}
-              className="px-3 py-2 rounded-lg text-xs font-medium text-[#777E79] hover:text-[#303832] hover:bg-[#F0F0E7] inline-flex items-center gap-1.5"
-            >
-              {theme === 'light' ? (
-                <>
-                  <Moon className="w-3.5 h-3.5" />
-                  <span>Dark</span>
-                </>
-              ) : (
-                <>
-                  <Sun className="w-3.5 h-3.5" />
-                  <span>Light</span>
-                </>
-              )}
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenCommandPalette();
+                }}
+                className="px-3 py-2 rounded-lg text-xs font-medium text-[#4E5B51] dark:text-[#C7CFC2] hover:text-[#26382B] hover:bg-[#F4F3EA] dark:hover:bg-[#314137] inline-flex items-center gap-1.5"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Search</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onToggleTheme();
+                  setMobileMenuOpen(false);
+                }}
+                className="px-3 py-2 rounded-lg text-xs font-medium text-[#4E5B51] dark:text-[#C7CFC2] hover:text-[#26382B] hover:bg-[#F4F3EA] dark:hover:bg-[#314137] inline-flex items-center gap-1.5"
+              >
+                {theme === 'light' ? (
+                  <>
+                    <Moon className="w-3.5 h-3.5" />
+                    <span>Dark</span>
+                  </>
+                ) : (
+                  <>
+                    <Sun className="w-3.5 h-3.5" />
+                    <span>Light</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </div>
       )}
