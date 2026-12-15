@@ -1,7 +1,14 @@
 import { WasteAnalysisResult, ChatMessage } from '../types';
 import { SAMPLE_WASTE_ITEMS } from './sampleData';
 import { classifyWasteLocally } from './localWasteClassifier';
-import { retrieveRagContext } from './wasteKnowledgeBase';
+
+export interface SendChatOptions {
+  isQuickQuestion?: boolean;
+  stream?: boolean;
+  onDelta?: (chunk: string) => void;
+  signal?: AbortSignal;
+  timeoutMs?: number;
+}
 
 export type InferenceEngine = 'gemini' | 'local' | 'auto';
 
@@ -725,16 +732,20 @@ export class AIService {
   }
 
   /**
-   * Sends user questions (with optional image and conversation history) to server-side AI chat endpoint
+   * Sends user questions (with optional image and conversation history) to server-side AI chat endpoint.
+   * Supports SSE streaming for fast time-to-first-token and propagates real errors without fake fallbacks.
    */
   public async sendChatMessage(
     userMessage: string,
     imageBase64?: string,
     mimeType?: string,
-    history?: Array<{ role: 'user' | 'model'; text: string }>
+    history?: Array<{ role: 'user' | 'model'; text: string }>,
+    options?: SendChatOptions
   ): Promise<{ answer: string; ragSources: string[]; isDemoMode: boolean; modelUsed?: string }> {
     const apiBase = getApiBaseUrl();
     const trimmedMessage = (userMessage || '').trim();
+    const wantsStream = Boolean(options?.stream);
+    const timeoutMs = options?.timeoutMs ?? 20_000;
 
     let resolvedMime = mimeType || 'image/jpeg';
     if (imageBase64 && imageBase64.startsWith('data:')) {
@@ -747,75 +758,179 @@ export class AIService {
       resolvedMime = 'image/jpeg';
     }
 
-    let res: Response;
+    const controller = new AbortController();
+    let timedOut = false;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, timeoutMs);
+
+    const onExternalAbort = () => controller.abort();
+    if (options?.signal) {
+      if (options.signal.aborted) {
+        clearTimeout(timeoutId);
+        const abortErr = new Error('Request cancelled.');
+        abortErr.name = 'AbortError';
+        throw abortErr;
+      }
+      options.signal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+
     try {
-      res = await fetch(`${apiBase}/api/chat`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          userMessage: trimmedMessage,
-          imageBase64: imageBase64 || undefined,
-          mimeType: imageBase64 ? resolvedMime : undefined,
-          messages: history && history.length > 0 ? history : undefined,
-        }),
-      });
-    } catch {
-      // Offline / network failure fallback grounded in local RAG knowledge base
-      const ragDocs = retrieveRagContext(trimmedMessage);
-      if (ragDocs.length > 0) {
-        const primary = ragDocs[0];
+      let res: Response;
+      try {
+        res = await fetch(`${apiBase}/api/chat`, {
+          method: 'POST',
+          cache: 'no-store',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: wantsStream ? 'text/event-stream, application/json' : 'application/json',
+          },
+          body: JSON.stringify({
+            userMessage: trimmedMessage,
+            imageBase64: imageBase64 || undefined,
+            mimeType: imageBase64 ? resolvedMime : undefined,
+            messages: history && history.length > 0 ? history : undefined,
+            isQuickQuestion: Boolean(options?.isQuickQuestion),
+            stream: wantsStream,
+          }),
+        });
+      } catch (fetchErr: any) {
+        if (timedOut) {
+          throw new Error('EcoSort AI took too long to respond. Please try again.');
+        }
+        if (fetchErr?.name === 'AbortError') {
+          throw fetchErr;
+        }
+        throw new Error(
+          'Could not reach the EcoSort AI server. Please check your connection and try again.'
+        );
+      }
+
+      const contentType = (res.headers.get('content-type') || '').toLowerCase();
+
+      // Handle Server-Sent Events streaming response
+      if (res.ok && contentType.includes('text/event-stream') && res.body) {
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let fullAnswer = '';
+        let ragSources: string[] = ['EcoSort Knowledge Base'];
+        let modelUsed: string | undefined;
+
+        const processEventBlock = (block: string) => {
+          const lines = block.split('\n');
+          for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line.startsWith('data:')) continue;
+            const jsonStr = line.slice(5).trim();
+            if (!jsonStr) continue;
+
+            let payload: any;
+            try {
+              payload = JSON.parse(jsonStr);
+            } catch {
+              continue;
+            }
+
+            if (payload.type === 'delta' && typeof payload.text === 'string' && payload.text.length > 0) {
+              fullAnswer += payload.text;
+              options?.onDelta?.(payload.text);
+            } else if (payload.type === 'done') {
+              if (Array.isArray(payload.ragSources) && payload.ragSources.length > 0) {
+                ragSources = payload.ragSources;
+              }
+              if (typeof payload.modelUsed === 'string') {
+                modelUsed = payload.modelUsed;
+              }
+            } else if (payload.type === 'error') {
+              throw new Error(
+                typeof payload.error === 'string' && payload.error.trim()
+                  ? payload.error.trim()
+                  : 'EcoSort AI could not respond right now. Please try again.'
+              );
+            }
+          }
+        };
+
+        try {
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, '\n');
+
+            let boundaryIdx = buffer.indexOf('\n\n');
+            while (boundaryIdx !== -1) {
+              const block = buffer.slice(0, boundaryIdx).trim();
+              buffer = buffer.slice(boundaryIdx + 2);
+              if (block) {
+                processEventBlock(block);
+              }
+              boundaryIdx = buffer.indexOf('\n\n');
+            }
+          }
+
+          buffer += decoder.decode().replace(/\r\n/g, '\n');
+          if (buffer.trim()) {
+            processEventBlock(buffer.trim());
+          }
+        } catch (streamErr: any) {
+          if (timedOut) {
+            throw new Error('EcoSort AI took too long to respond. Please try again.');
+          }
+          throw streamErr;
+        } finally {
+          reader.releaseLock();
+        }
+
+        if (!fullAnswer.trim()) {
+          throw new Error('EcoSort AI returned an empty response. Please try asking again.');
+        }
+
         return {
-          answer: [
-            `**${primary.topic}**`,
-            '',
-            primary.summary,
-            '',
-            `• **Disposal:** ${primary.detailedGuidance}`,
-            `• **Precautions:** ${primary.precautions}`,
-            '',
-            `*Local Rule Note:* ${primary.municipalVariationNote}`,
-          ].join('\n'),
-          ragSources: ragDocs.map((doc) => doc.topic),
-          isDemoMode: true,
+          answer: fullAnswer.trim(),
+          ragSources,
+          isDemoMode: false,
+          modelUsed,
         };
       }
 
-      throw new Error(
-        'Could not reach the EcoSort AI server. Please check your connection and try again.'
-      );
-    }
+      // Standard JSON response path
+      let data: any = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
+      }
 
-    let data: any = null;
-    try {
-      data = await res.json();
-    } catch {
-      data = null;
-    }
+      if (!res.ok) {
+        const serverError =
+          (data && typeof data.error === 'string' && data.error.trim()) ||
+          (res.status === 429
+            ? 'Too many requests in a short time. Please wait a moment and try again.'
+            : res.status === 413
+            ? 'Attached image is too large. Please try a smaller photo.'
+            : `Ask AI request failed (HTTP ${res.status}). Please try again.`);
+        throw new Error(serverError);
+      }
 
-    if (!res.ok) {
-      const serverError =
-        (data && typeof data.error === 'string' && data.error.trim()) ||
-        (res.status === 429
-          ? 'Too many requests in a short time. Please wait a moment and try again.'
-          : res.status === 413
-          ? 'Attached image is too large. Please try a smaller photo.'
-          : `Ask AI request failed (HTTP ${res.status}). Please try again.`);
-      throw new Error(serverError);
-    }
+      if (!data || typeof data.answer !== 'string' || !data.answer.trim()) {
+        throw new Error('EcoSort AI returned an empty response. Please try asking again.');
+      }
 
-    if (!data || typeof data.answer !== 'string' || !data.answer.trim()) {
-      throw new Error('EcoSort AI returned an empty response. Please try asking again.');
+      return {
+        answer: data.answer,
+        ragSources: Array.isArray(data.ragSources) ? data.ragSources : ['EcoSort Knowledge Base'],
+        isDemoMode: Boolean(data.isDemoMode),
+        modelUsed: data.modelUsed,
+      };
+    } finally {
+      clearTimeout(timeoutId);
+      if (options?.signal) {
+        options.signal.removeEventListener('abort', onExternalAbort);
+      }
     }
-
-    return {
-      answer: data.answer,
-      ragSources: Array.isArray(data.ragSources) ? data.ragSources : ['EcoSort Knowledge Base'],
-      isDemoMode: Boolean(data.isDemoMode),
-      modelUsed: data.modelUsed,
-    };
   }
 
   /**

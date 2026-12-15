@@ -60,26 +60,30 @@ export const WASTE_KNOWLEDGE_BASE: WasteKnowledgeDoc[] = [
   },
   {
     id: 'kb-pet-plastic',
-    topic: 'PET Plastic (Resin Code #1)',
+    topic: 'PET Plastic Bottles (Resin Code #1)',
     category: 'recyclable',
     keywords: [
       'plastic bottle',
+      'plastic bottles',
       'water bottle',
+      'water bottles',
       'soda bottle',
+      'soda bottles',
       'pet',
+      'pet bottle',
       'polyethylene terephthalate',
       'beverage bottle',
       'resin 1',
       '#1',
     ],
     summary:
-      'Clear or tinted rigid bottles commonly used for beverages. Highly recyclable in curbside programs.',
+      'Yes — clear or tinted plastic beverage bottles (#1 PET and #2 HDPE) are widely recyclable in your curbside Blue Bin.',
     detailedGuidance:
-      'Empty all liquids, rinse out any residues, and screw the plastic cap back on before placing in the Blue Bin so modern automated MRFs capture both the bottle and cap.',
+      'Empty all liquid completely, give the bottle a quick rinse to remove sticky residue, and screw the plastic cap back on before placing it loose in the Blue Bin. Do not bag recyclables inside plastic trash bags.',
     precautions:
-      'Do not include chemical, pesticide, or motor oil bottles even if marked #1, as toxic residues contaminate recycling batches.',
+      'Do not recycle plastic bottles that held motor oil, pesticides, or harsh chemicals — take those to a Household Hazardous Waste (HHW) facility.',
     municipalVariationNote:
-      'Some municipalities require caps removed; check local municipal sorting standards.',
+      'Most modern sorting facilities prefer caps screwed back on, though a few municipalities ask for caps removed.',
   },
   {
     id: 'kb-plastics-resin-codes',
@@ -161,6 +165,28 @@ export const WASTE_KNOWLEDGE_BASE: WasteKnowledgeDoc[] = [
       'Tetra Pak / gable-top carton recycling depends on local hydropulper availability.',
   },
   {
+    id: 'kb-wet-cardboard',
+    topic: 'Wet or Soggy Cardboard',
+    category: 'context_dependent',
+    keywords: [
+      'wet cardboard',
+      'soggy cardboard',
+      'damp cardboard',
+      'rain soaked cardboard',
+      'moldy cardboard',
+      'wet paper',
+      'soaked cardboard',
+    ],
+    summary:
+      'No — wet or soggy cardboard should not be placed in the recycling bin while wet, because moisture weakens paper fibers and causes mold that ruins clean paper bales.',
+    detailedGuidance:
+      'If the cardboard is only damp from clean rainwater, spread it out to air-dry completely before flattening it for the Blue Bin. If it is soggy, disintegrating, moldy, or soaked with food/grease, tear it into pieces for the Green Compost Bin (uncoated brown cardboard only) or place it in General Waste.',
+    precautions:
+      'Never mix wet or moldy cardboard with dry recyclables — moisture spreads through the bin and causes entire paper loads to be rejected at sorting plants.',
+    municipalVariationNote:
+      'Many municipal green-bin programs accept uncoated soggy cardboard for industrial composting.',
+  },
+  {
     id: 'kb-pizza-box-grease',
     topic: 'Pizza Boxes & Food-Contaminated Cardboard',
     category: 'context_dependent',
@@ -208,31 +234,42 @@ export const WASTE_KNOWLEDGE_BASE: WasteKnowledgeDoc[] = [
   },
   {
     id: 'kb-banana-peels-organic',
-    topic: 'Fruit, Vegetable Scraps & Organic Waste (Green Bin)',
+    topic: 'Food Waste, Vegetable Peels & Composting (Green Bin)',
     category: 'organic',
     keywords: [
       'banana peel',
+      'banana peels',
+      'vegetable peel',
+      'vegetable peels',
+      'veggie peels',
+      'potato peels',
       'apple core',
       'orange peel',
       'fruit scrap',
+      'fruit scraps',
       'vegetable',
+      'vegetables',
       'compost',
+      'composted',
+      'composting',
       'food waste',
       'food scrap',
+      'food scraps',
       'coffee grounds',
       'eggshell',
+      'eggshells',
       'green bin',
       'yard waste',
       'leaves',
     ],
     summary:
-      'Biodegradable food scraps and plant matter belong in the Green Bin (Organic/Compost). Landfilling food waste generates potent methane gas.',
+      'Yes — fruit and vegetable peels, coffee grounds, and plant-based kitchen scraps are ideal for home composting or your municipal Green Bin.',
     detailedGuidance:
-      'Place fruit peels, vegetable trimmings, coffee grounds, unbleached paper filters, eggshells, and yard trimmings into your municipal green compost bin or home compost pile.',
+      'Chop large peels into smaller pieces to speed up breakdown, remove any plastic produce stickers or ties, and layer nitrogen-rich "greens" (vegetable peels, fruit scraps) with 2–3 parts carbon-rich "browns" (dry leaves, shredded brown paper, or uncoated cardboard). Keep the pile lightly damp like a wrung-out sponge and turn it every 1–2 weeks for airflow.',
     precautions:
-      'Remove synthetic produce barcode stickers, twist ties, rubber bands, and plastic packaging before composting.',
+      'In backyard compost bins, avoid meat, dairy, oils, and pet waste because they attract pests and create odors (municipal industrial green bins may accept meat and dairy).',
     municipalVariationNote:
-      'Municipal industrial composters often accept meat, dairy, and bones, whereas backyard compost piles should stick to plant-based scraps.',
+      'If you lack yard space, use a municipal organics bin, countertop bokashi bucket, or indoor vermicompost (worm) bin.',
   },
   {
     id: 'kb-bioplastics-compostable',
@@ -283,8 +320,33 @@ export const WASTE_KNOWLEDGE_BASE: WasteKnowledgeDoc[] = [
       'Drop-off recycling is mandatory in most jurisdictions; some retailers accept alkaline and rechargeable batteries free of charge.',
   },
   {
+    id: 'kb-mobile-phones-ewaste',
+    topic: 'Old Mobile Phones & Smartphones (E-Waste)',
+    category: 'ewaste',
+    keywords: [
+      'mobile phone',
+      'mobile phones',
+      'old phone',
+      'old phones',
+      'smartphone',
+      'smartphones',
+      'cell phone',
+      'cell phones',
+      'iphone',
+      'android phone',
+    ],
+    summary:
+      'Old mobile phones are E-Waste and should be donated, traded in, or dropped off at a certified e-waste recycler — never thrown in household trash or curbside recycling.',
+    detailedGuidance:
+      'Back up your photos and contacts, sign out of accounts, remove SIM and microSD cards, and perform a full factory reset to wipe personal data. If the phone still works, donate or trade it in; otherwise bring it to an authorized e-waste drop-off bin, mobile carrier store, or electronics retailer take-back program.',
+    precautions:
+      'Never crush, puncture, or bin a phone with a cracked or swollen lithium-ion battery — isolate it in a non-flammable container and take it to a hazardous waste or certified e-waste facility immediately.',
+    municipalVariationNote:
+      'Most electronics retailers and municipal e-waste depots accept old mobile phones free of charge.',
+  },
+  {
     id: 'kb-mobile-chargers-cables',
-    topic: 'Mobile Chargers, Cables & Electronic Waste (E-Waste)',
+    topic: 'Electronic Waste, Chargers & Cables (E-Waste)',
     category: 'ewaste',
     keywords: [
       'mobile charger',
@@ -296,8 +358,9 @@ export const WASTE_KNOWLEDGE_BASE: WasteKnowledgeDoc[] = [
       'headphones',
       'earbuds',
       'laptop',
-      'smartphone',
-      'phone',
+      'laptops',
+      'computer',
+      'electronic waste',
       'electronics',
       'e-waste',
       'ewaste',
@@ -308,39 +371,63 @@ export const WASTE_KNOWLEDGE_BASE: WasteKnowledgeDoc[] = [
       'wiring',
     ],
     summary:
-      'Electronics and charging cables are E-Waste containing recoverable copper, gold, rare earths, and regulated heavy metals (lead, cadmium).',
+      'Electronic waste (e-waste) must go to certified e-waste drop-off centers or retailer take-back bins — never into curbside recycling or landfill trash.',
     detailedGuidance:
-      'Store old cables, chargers, phones, and small gadgets in a dedicated e-waste box and drop them off at a certified e-waste recycler, municipal collection depot, or electronics retailer take-back bin. Wipe personal data from phones/laptops before drop-off.',
+      'Wipe personal data from storage devices, keep cords bundled neatly, and bring chargers, small gadgets, laptops, and appliances to a municipal e-waste depot or electronics store recycling kiosk so copper, gold, and rare-earth metals are safely recovered.',
     precautions:
-      'Never place cords or electronics in single-stream blue bins—cables tangle around sorting shafts ("tanglers") and batteries inside devices can ignite.',
+      'Never place cables or electronics in single-stream blue bins: cords jam sorting rollers ("tanglers") and built-in lithium batteries can ignite in compactor trucks.',
     municipalVariationNote:
-      'Many regions enforce Extended Producer Responsibility (EPR) laws offering free drop-off at electronics stores.',
+      'Check local municipal e-waste collection days or retailer take-back programs in your area.',
+  },
+  {
+    id: 'kb-broken-glass',
+    topic: 'Broken Glass, Drinking Glasses, Mirrors & Ceramics',
+    category: 'general',
+    keywords: [
+      'broken glass',
+      'shattered glass',
+      'broken bottle',
+      'broken jar',
+      'drinking glass',
+      'window glass',
+      'mirror',
+      'ceramic',
+      'ceramics',
+      'pyrex',
+      'porcelain',
+    ],
+    summary:
+      'No — broken glass is generally NOT accepted in curbside recycling bins because sharp shards endanger sanitation workers and contaminate paper and plastic streams.',
+    detailedGuidance:
+      'Sweep up shards carefully with a broom and dustpan (never bare hands). Wrap the broken glass tightly in several layers of newspaper or seal it inside a puncture-proof cardboard box, label the outside "Broken Glass," and place it in General Waste.',
+    precautions:
+      'Even unbroken drinking glasses, Pyrex bakeware, window panes, mirrors, and ceramics must NEVER enter glass recycling — they melt at different temperatures than bottle glass and ruin entire recycling batches.',
+    municipalVariationNote:
+      'A few municipalities with dedicated drop-off glass banks accept broken container glass separately; verify locally before dropping off.',
   },
   {
     id: 'kb-glass-bottles-jars',
-    topic: 'Glass Bottles and Food Jars',
+    topic: 'Intact Glass Bottles and Food Jars',
     category: 'recyclable',
     keywords: [
       'glass',
       'glass bottle',
+      'glass bottles',
       'glass jar',
+      'glass jars',
       'wine bottle',
       'beer bottle',
       'jam jar',
       'mason jar',
-      'broken glass',
-      'mirror',
-      'ceramic',
-      'pyrex',
     ],
     summary:
-      'Container glass (beverage bottles and food jars) is 100% infinitely recyclable without loss of purity.',
+      'Intact glass beverage bottles and food jars are 100% infinitely recyclable without loss of quality.',
     detailedGuidance:
-      'Empty and rinse bottles and jars before placing in the Blue Bin or glass drop-off bank. Remove metal lids and recycle clean metal lids separately (or per local guidelines).',
+      'Empty and rinse bottles and jars, remove metal lids (recycle clean metal lids separately), and place unbroken containers into your Blue Bin or local glass drop-off bank.',
     precautions:
-      'Do NOT mix drinking glasses, Pyrex/bakeware, ceramics, window panes, light bulbs, or mirrors into glass recycling—they have different melting points and ruin recycled glass furnaces. Wrap broken non-container glass securely in heavy cardboard and place in General Waste.',
+      'Do NOT include broken glass, drinking glasses, Pyrex, ceramics, window panes, light bulbs, or mirrors — they injure sorters or melt at different temperatures.',
     municipalVariationNote:
-      'Some municipalities collect glass at separate color-sorted drop-off banks to prevent broken shards from contaminating paper.',
+      'Some municipalities collect container glass at dedicated drop-off banks rather than curbside single-stream bins.',
   },
   {
     id: 'kb-aerosol-paint-hazardous',

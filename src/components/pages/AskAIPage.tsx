@@ -67,6 +67,7 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
   ]);
   const [inputText, setInputText] = useState('');
   const [isSending, setIsSending] = useState(false);
+  const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedImageMimeType, setSelectedImageMimeType] = useState<string>('image/jpeg');
   const [showRagDrawer, setShowRagDrawer] = useState(false);
@@ -75,17 +76,28 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
     query: string;
     image?: string;
     mimeType?: string;
+    isQuickQuestion?: boolean;
   } | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const isSendingRef = useRef(false);
+  const activeRequestAbortRef = useRef<AbortController | null>(null);
 
   const quickQuestions = [
-    'Can I recycle greasy pizza boxes?',
-    'How to dispose of AA batteries?',
-    'What goes in the blue bin?',
-    'Is styrofoam recyclable?',
+    'How do I recycle plastic bottles?',
+    'Can pizza boxes be recycled?',
+    'Where should I dispose of old batteries?',
+    'Is broken glass recyclable?',
+    'How should I dispose of electronic waste?',
+    'Can food waste be composted?',
   ];
+
+  useEffect(() => {
+    return () => {
+      activeRequestAbortRef.current?.abort();
+    };
+  }, []);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -98,9 +110,10 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
   const handleSendMessage = async (
     textToSend?: string,
     overrideImage?: string,
-    overrideMimeType?: string
+    overrideMimeType?: string,
+    isQuickQuestion = false
   ) => {
-    if (isSending) return;
+    if (isSendingRef.current) return;
 
     const query = (textToSend !== undefined ? textToSend : inputText).trim();
     const currentImg = overrideImage !== undefined ? overrideImage : selectedImage;
@@ -108,22 +121,28 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
 
     if (!query && !currentImg) return;
 
+    isSendingRef.current = true;
     setChatError(null);
     setLastFailedRequest(null);
 
-    const historyForApi = messages
-      .filter((m) => m.id !== 'welcome-1' && !m.id.startsWith('ai-err-'))
-      .slice(-8)
-      .map((m) => ({
-        role: (m.sender === 'user' ? 'user' : 'model') as 'user' | 'model',
-        text: m.text,
-      }));
+    // Standalone quick questions skip prior history so unrelated earlier topics never bias the answer.
+    // Free-form conversation sends only the last 4 concise turns to keep latency low.
+    const historyForApi = isQuickQuestion
+      ? []
+      : messages
+          .filter((m) => m.id !== 'welcome-1' && !m.id.startsWith('ai-err-') && m.text.trim().length > 0)
+          .slice(-4)
+          .map((m) => ({
+            role: (m.sender === 'user' ? 'user' : 'model') as 'user' | 'model',
+            text: m.text.trim().slice(0, 360),
+          }));
 
+    const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const userMsg: ChatMessage = {
-      id: `user-${Date.now()}`,
+      id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       sender: 'user',
       text: query || 'Please identify this waste item and tell me how to dispose of it.',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp,
       imageAttachment: currentImg || undefined,
     };
 
@@ -136,25 +155,76 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
       setSelectedImageMimeType('image/jpeg');
     }
     setIsSending(true);
+    setStreamingMessageId(null);
+
+    const controller = new AbortController();
+    activeRequestAbortRef.current = controller;
+
+    const aiMsgId = `ai-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    let hasCreatedStreamMsg = false;
 
     try {
       const response = await aiService.sendChatMessage(
         query,
         currentImg || undefined,
         currentImg ? currentMime : undefined,
-        historyForApi
+        historyForApi,
+        {
+          isQuickQuestion,
+          stream: true,
+          signal: controller.signal,
+          onDelta: (chunk) => {
+            if (!chunk) return;
+            if (!hasCreatedStreamMsg) {
+              hasCreatedStreamMsg = true;
+              setStreamingMessageId(aiMsgId);
+              setMessages((prev) => [
+                ...prev,
+                {
+                  id: aiMsgId,
+                  sender: 'ai',
+                  text: chunk,
+                  timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                },
+              ]);
+            } else {
+              setMessages((prev) =>
+                prev.map((m) => (m.id === aiMsgId ? { ...m, text: m.text + chunk } : m))
+              );
+            }
+          },
+        }
       );
 
-      const aiMsg: ChatMessage = {
-        id: `ai-${Date.now()}`,
-        sender: 'ai',
-        text: response.answer,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        ragSources: response.ragSources,
-      };
-
-      setMessages((prev) => [...prev, aiMsg]);
+      if (hasCreatedStreamMsg) {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === aiMsgId
+              ? {
+                  ...m,
+                  text: response.answer,
+                  ragSources: response.ragSources,
+                }
+              : m
+          )
+        );
+      } else {
+        const aiMsg: ChatMessage = {
+          id: aiMsgId,
+          sender: 'ai',
+          text: response.answer,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          ragSources: response.ragSources,
+        };
+        setMessages((prev) => [...prev, aiMsg]);
+      }
     } catch (err: any) {
+      if (hasCreatedStreamMsg) {
+        setMessages((prev) => prev.filter((m) => m.id !== aiMsgId));
+      }
+      if (err?.name === 'AbortError') {
+        return;
+      }
       const message =
         err?.message ||
         'EcoSort AI could not respond right now. Please try again in a moment.';
@@ -163,8 +233,12 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
         query,
         image: currentImg || undefined,
         mimeType: currentImg ? currentMime : undefined,
+        isQuickQuestion,
       });
     } finally {
+      activeRequestAbortRef.current = null;
+      isSendingRef.current = false;
+      setStreamingMessageId(null);
       setIsSending(false);
     }
   };
@@ -292,7 +366,7 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
               type="button"
               id={`quick-question-${idx}`}
               disabled={isSending}
-              onClick={() => handleSendMessage(q)}
+              onClick={() => handleSendMessage(q, undefined, undefined, true)}
               className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#E5EBD8] disabled:opacity-50 text-[#303832] hover:text-[#30483B] text-xs font-medium border border-[#E5EBD8] hover:border-[#91A779] shadow-xs transition-all active:scale-95"
             >
               {q}
@@ -370,7 +444,7 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
         ))}
 
         {/* Thinking Indicator */}
-        {isSending && (
+        {isSending && !streamingMessageId && (
           <div className="flex items-start gap-3">
             <div className="w-8 h-8 rounded-xl bg-[#526B50] text-white flex items-center justify-center shrink-0 shadow-xs">
               <Bot className="w-4 h-4" />
@@ -407,7 +481,8 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
                   handleSendMessage(
                     lastFailedRequest.query,
                     lastFailedRequest.image,
-                    lastFailedRequest.mimeType
+                    lastFailedRequest.mimeType,
+                    Boolean(lastFailedRequest.isQuickQuestion)
                   )
                 }
                 disabled={isSending}
