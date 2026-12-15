@@ -10,6 +10,7 @@ import {
   WasteCategoryVisualKey,
 } from '../WasteCategoryIllustrations';
 import { CameraCaptureModal } from '../CameraCaptureModal';
+import { HeroVideoBackground } from '../HeroVideoBackground';
 import heroAvif1280 from '../../assets/images/hero_forest_uhd_1280.avif';
 import heroAvif1920 from '../../assets/images/hero_forest_uhd_1920.avif';
 import heroAvif2560 from '../../assets/images/hero_forest_uhd_2560.avif';
@@ -149,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
-  const heroImageRef = useRef<HTMLImageElement>(null);
+  const heroMediaRef = useRef<HTMLDivElement>(null);
   const heroParallaxRafRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -167,17 +168,17 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const handleHeroPointerEnter = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
-    const img = heroImageRef.current;
-    if (!img) return;
-    img.style.transition = 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)';
-    img.style.transform = 'translate3d(0px, 0px, 0) scale(1.048)';
+    const media = heroMediaRef.current;
+    if (!media) return;
+    media.style.transition = 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)';
+    media.style.transform = 'translate3d(0px, 0px, 0) scale(1.048)';
   };
 
   const handleHeroPointerMove = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
     const container = event.currentTarget;
-    const img = heroImageRef.current;
-    if (!img) return;
+    const media = heroMediaRef.current;
+    if (!media) return;
 
     const rect = container.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
@@ -185,7 +186,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     const nx = Math.max(-0.5, Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5));
     const ny = Math.max(-0.5, Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5));
 
-    // Shift wallpaper subtly in opposite direction of cursor (max ±9px X, ±6px Y)
+    // Shift background subtly in opposite direction of cursor (max ±9px X, ±6px Y)
     const offsetX = -nx * 18;
     const offsetY = -ny * 12;
 
@@ -194,10 +195,10 @@ export const HomePage: React.FC<HomePageProps> = ({
     }
 
     heroParallaxRafRef.current = requestAnimationFrame(() => {
-      if (!heroImageRef.current) return;
-      heroImageRef.current.style.transition =
+      if (!heroMediaRef.current) return;
+      heroMediaRef.current.style.transition =
         'transform 550ms cubic-bezier(0.22, 1, 0.36, 1)';
-      heroImageRef.current.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(1.048)`;
+      heroMediaRef.current.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0) scale(1.048)`;
       heroParallaxRafRef.current = null;
     });
   };
@@ -208,10 +209,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       cancelAnimationFrame(heroParallaxRafRef.current);
       heroParallaxRafRef.current = null;
     }
-    const img = heroImageRef.current;
-    if (!img) return;
-    img.style.transition = 'transform 750ms cubic-bezier(0.22, 1, 0.36, 1)';
-    img.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
+    const media = heroMediaRef.current;
+    if (!media) return;
+    media.style.transition = 'transform 750ms cubic-bezier(0.22, 1, 0.36, 1)';
+    media.style.transform = 'translate3d(0px, 0px, 0) scale(1)';
   };
 
   const latestScans = recentScans.slice(0, 3);
@@ -356,39 +357,18 @@ export const HomePage: React.FC<HomePageProps> = ({
         onPointerLeave={handleHeroPointerLeave}
         className="relative w-full min-h-[100svh] overflow-hidden bg-[#F4F3EA] dark:bg-[#1D241F] flex items-center"
       >
-        {/* FULL-SCREEN BACKGROUND WALLPAPER LAYER (Edge-to-Edge Behind Nav, Heading & CTA) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        >
-          <picture className="block w-full h-full">
-            <source type="image/avif" srcSet={HERO_AVIF_SRCSET} sizes="100vw" />
-            <source type="image/webp" srcSet={HERO_WEBP_SRCSET} sizes="100vw" />
-            <img
-              ref={heroImageRef}
-              src={heroJpg2560}
-              srcSet={HERO_JPG_SRCSET}
-              sizes="100vw"
-              width={3840}
-              height={2160}
-              alt=""
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center will-change-transform brightness-[0.96] contrast-[1.02]"
-            />
-          </picture>
-
-          {/* Subtle warm cream atmospheric readability overlay — keeps forest & fog rich and prominent */}
-          <div className="hero-wallpaper-scrim absolute inset-0" />
-
-          {/* Gentle top atmospheric mist veil so transparent navigation links read crisply */}
-          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#F4F3EA]/72 via-[#F4F3EA]/32 to-transparent dark:from-[#161E19]/75 dark:via-[#161E19]/35 dark:to-transparent" />
-
-          {/* Soft bottom transition into the warm cream content sections below */}
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#F4F3EA]/80 via-[#F4F3EA]/22 to-transparent dark:from-[#1D241F]/90 dark:via-[#1D241F]/30 dark:to-transparent" />
-        </div>
+        {/* FULL-SCREEN AMBIENT DRONE VIDEO BACKGROUND LAYER (Edge-to-Edge Behind Nav, Heading & CTA) */}
+        <HeroVideoBackground
+          desktopWebmSrc="/videos/hero-forest-drone-1080.webm"
+          desktopMp4Src="/videos/hero-forest-drone-1080.mp4"
+          mobileMp4Src="/videos/hero-forest-drone-720.mp4"
+          posterSrc="/videos/hero-forest-drone-poster.jpg"
+          fallbackAvifSrcSet={HERO_AVIF_SRCSET}
+          fallbackWebpSrcSet={HERO_WEBP_SRCSET}
+          fallbackJpgSrcSet={HERO_JPG_SRCSET}
+          fallbackJpgSrc={heroJpg2560}
+          mediaWrapperRef={heroMediaRef}
+        />
 
         {/* Decorative Botanical Leaves (5 Subtle Accents Around Outer Viewport Edges) */}
         {/* 1. Top-Left Outer Margin Sprig */}
