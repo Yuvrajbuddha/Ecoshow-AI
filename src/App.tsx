@@ -16,6 +16,7 @@ import { analyzeWasteImage } from './services/AIService';
 import { motion, AnimatePresence } from 'motion/react';
 import { ShieldCheck } from 'lucide-react';
 import { CommandPalette } from './components/CommandPalette';
+import { EcoSortLogo } from './components/EcoSortLogo';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
@@ -360,10 +361,8 @@ export default function App() {
       <footer className="border-t border-[#E5EBD8] bg-white py-12 text-[#777E79] text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5">
-              <span className="font-editorial font-semibold text-base tracking-tight text-[#303832]">
-                EcoSort <span className="text-[#526B50]">AI</span>
-              </span>
+            <div className="flex items-center gap-3">
+              <EcoSortLogo variant="avatar" className="w-9 h-9" />
               <span className="text-[#91A779]">·</span>
               <span className="text-[#777E79]">Smart Waste Identification &amp; Disposal Guidance</span>
             </div>

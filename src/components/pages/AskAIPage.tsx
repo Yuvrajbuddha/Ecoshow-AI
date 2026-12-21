@@ -2,10 +2,10 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ChatMessage } from '../../types';
 import { aiService } from '../../services/AIService';
 import { optimizeImageForAI } from '../../lib/imageOptimizer';
+import { EcoSortLogo } from '../EcoSortLogo';
 import {
   Send,
   Image as ImageIcon,
-  Bot,
   User,
   Database,
   Info,
@@ -385,15 +385,17 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
             }`}
           >
             {/* Avatar */}
-            <div
-              className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-sm shadow-xs ${
-                msg.sender === 'user'
-                  ? 'bg-[#30483B] text-white'
-                  : 'bg-[#526B50] text-white'
-              }`}
-            >
-              {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
-            </div>
+            {msg.sender === 'user' ? (
+              <div className="w-8 h-8 rounded-full bg-[#30483B] text-white flex items-center justify-center shrink-0 text-sm shadow-xs">
+                <User className="w-4 h-4" />
+              </div>
+            ) : (
+              <EcoSortLogo
+                variant="avatar"
+                alt="EcoSort AI"
+                className="w-8 h-8"
+              />
+            )}
 
             {/* Message Bubble */}
             <div
@@ -446,9 +448,11 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
         {/* Thinking Indicator */}
         {isSending && !streamingMessageId && (
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-xl bg-[#526B50] text-white flex items-center justify-center shrink-0 shadow-xs">
-              <Bot className="w-4 h-4" />
-            </div>
+            <EcoSortLogo
+              variant="avatar"
+              alt="EcoSort AI"
+              className="w-8 h-8"
+            />
             <div className="bg-[#F0F0E7] border border-[#E5EBD8] rounded-2xl p-4 text-xs text-[#777E79] flex items-center gap-3 shadow-xs">
               <div className="flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-[#526B50] animate-bounce" style={{ animationDelay: '0ms' }} />

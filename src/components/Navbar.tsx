@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActiveTab } from '../types';
+import { EcoSortLogo } from './EcoSortLogo';
 import {
   BookOpen,
   Camera,
   ChevronDown,
-  Leaf,
   MapPin,
   Menu,
   MessageSquare,
@@ -100,19 +100,20 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 lg:h-[78px] flex items-center justify-between gap-8">
-        {/* Zone 1: Brand Wordmark */}
+        {/* Zone 1: Icon-Only Brand Avatar */}
         <button
           id="nav-logo-btn"
           type="button"
           onClick={() => handleNavigate('home')}
-          className="flex items-center gap-2.5 text-left shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B634B] rounded-lg py-1"
+          aria-label="EcoSort AI Home"
+          title="EcoSort AI"
+          className="inline-flex items-center justify-center shrink-0 rounded-full p-0.5 transition-transform duration-150 hover:scale-[1.04] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B634B] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#2D4534] flex items-center justify-center text-[#F4F3EA] shadow-xs">
-            <Leaf className="w-4 h-4" />
-          </span>
-          <span className="font-editorial font-semibold text-xl tracking-tight text-[#1E3124] dark:text-[#F4F3EA]">
-            EcoSort <span className="text-[#3E5840] dark:text-[#9CB089]">AI</span>
-          </span>
+          <EcoSortLogo
+            variant="avatar"
+            alt=""
+            className="w-10 h-10 lg:w-11 lg:h-11"
+          />
         </button>
 
         {/* Zone 2: Clean, Generously Spaced Editorial Navigation Links */}
