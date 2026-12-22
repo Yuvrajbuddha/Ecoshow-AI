@@ -391,7 +391,6 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
               </div>
             ) : (
               <EcoSortLogo
-                variant="avatar"
                 alt="EcoSort AI"
                 className="w-8 h-8"
               />
@@ -449,7 +448,6 @@ export const AskAIPage: React.FC<AskAIPageProps> = ({ isDemoMode: _isDemoMode })
         {isSending && !streamingMessageId && (
           <div className="flex items-start gap-3">
             <EcoSortLogo
-              variant="avatar"
               alt="EcoSort AI"
               className="w-8 h-8"
             />

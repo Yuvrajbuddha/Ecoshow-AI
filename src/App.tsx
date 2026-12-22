@@ -362,7 +362,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <EcoSortLogo variant="avatar" className="w-9 h-9" />
+              <EcoSortLogo className="w-9 h-9" />
               <span className="text-[#91A779]">·</span>
               <span className="text-[#777E79]">Smart Waste Identification &amp; Disposal Guidance</span>
             </div>

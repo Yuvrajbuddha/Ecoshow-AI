@@ -29,7 +29,7 @@ const commands: Array<{ tab: ActiveTab; label: string; description: string; icon
   { tab: 'centers', label: 'Disposal Center', description: 'Find nearby verified drop-off locations', icon: <MapPin className="w-4 h-4" />, keywords: 'map recycling location center drop-off explore' },
   { tab: 'chat', label: 'Ask AI', description: 'Get source-backed disposal guidance', icon: <MessageSquare className="w-4 h-4" />, keywords: 'assistant question help chat' },
   { tab: 'responsible-ai', label: 'Audit & Responsible AI', description: 'Advanced tools for transparency and safety', icon: <ShieldCheck className="w-4 h-4" />, keywords: 'audit privacy safety ethics advanced' },
-  { tab: 'home', label: 'Home', description: 'Return to the EcoSort overview', icon: <EcoSortLogo variant="transparent" alt="" className="w-5 h-5" />, keywords: 'landing overview home' },
+  { tab: 'home', label: 'Home', description: 'Return to the EcoSort overview', icon: <EcoSortLogo tone="current" alt="" className="w-5 h-5" />, keywords: 'landing overview home' },
 ];
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({

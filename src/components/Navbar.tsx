@@ -100,19 +100,18 @@ export const Navbar: React.FC<NavbarProps> = ({
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 lg:h-[78px] flex items-center justify-between gap-8">
-        {/* Zone 1: Icon-Only Brand Avatar */}
+        {/* Zone 1: Icon-Only Transparent Botanical Brand Mark */}
         <button
           id="nav-logo-btn"
           type="button"
           onClick={() => handleNavigate('home')}
           aria-label="EcoSort AI Home"
           title="EcoSort AI"
-          className="inline-flex items-center justify-center shrink-0 rounded-full p-0.5 transition-transform duration-150 hover:scale-[1.04] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B634B] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+          className="inline-flex items-center justify-center shrink-0 rounded-lg transition-transform duration-150 hover:scale-[1.05] active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B634B] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
         >
           <EcoSortLogo
-            variant="avatar"
             alt=""
-            className="w-10 h-10 lg:w-11 lg:h-11"
+            className="w-10 h-10 sm:w-11 sm:h-11 lg:w-[46px] lg:h-[46px]"
           />
         </button>
 
