@@ -288,7 +288,32 @@
   text-transform: uppercase;
 }
 
+@keyframes ecosort-logo-spin {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  76% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.ecosort-logo-rotate {
+  transform-origin: 50% 50%;
+  animation: ecosort-logo-spin 6s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .ecosort-logo-rotate {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

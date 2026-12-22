@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <EcoSortLogo
             alt=""
-            className="w-10 h-10 sm:w-11 sm:h-11 lg:w-[46px] lg:h-[46px]"
+            className="w-10 h-10 sm:w-11 sm:h-11 lg:w-[46px] lg:h-[46px] ecosort-logo-rotate"
           />
         </button>
 
