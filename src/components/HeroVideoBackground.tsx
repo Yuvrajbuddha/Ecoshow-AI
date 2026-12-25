@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface HeroVideoBackgroundProps {
   /** True 4K UHD (3840x2160) high-bitrate H.264 MP4 source for large & HiDPI desktop displays */
@@ -69,6 +69,8 @@ const selectVideoTier = (): VideoQualityTier => {
 /**
  * Full-viewport ambient 4K aerial drone video background with:
  * - Adaptive 4K UHD (3840x2160) / 1080p high-bitrate WebM & MP4 / 720p mobile delivery
+ * - Seamless continuous looping of the frame-matched forest footage (6 loops ≈ 61.5s cycle)
+ * - Cascading fallback across tiers (4K -> 1080p -> 720p -> static poster)
  * - Instant zero-CLS first-frame 4K poster & static high-resolution fallback layer
  * - Pure unfiltered native video clarity (no artificial CSS sharpening/blur)
  * - Automatic prefers-reduced-motion & Save-Data static fallback
@@ -89,6 +91,7 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const failedTiersRef = useRef<Set<VideoQualityTier>>(new Set());
 
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -102,6 +105,29 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
   const [videoReady, setVideoReady] = useState(false);
   const [videoUnavailable, setVideoUnavailable] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
+
+  const stepDownTier = useCallback(
+    (failedTier: VideoQualityTier) => {
+      failedTiersRef.current.add(failedTier);
+      setVideoReady(false);
+
+      const canUse1080 =
+        !failedTiersRef.current.has('1080') && Boolean(desktopWebmSrc || desktopMp4Src);
+      const canUse720 =
+        !failedTiersRef.current.has('720') && Boolean(mobileMp4Src || desktopMp4Src);
+
+      if (failedTier === '4k' && canUse1080) {
+        setQualityTier('1080');
+        return;
+      }
+      if ((failedTier === '4k' || failedTier === '1080') && canUse720) {
+        setQualityTier('720');
+        return;
+      }
+      setVideoUnavailable(true);
+    },
+    [desktopMp4Src, desktopWebmSrc, mobileMp4Src]
+  );
 
   // Reactively track prefers-reduced-motion changes
   useEffect(() => {
@@ -117,12 +143,20 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Re-evaluate optimal video tier when crossing responsive breakpoints
+  // Re-evaluate optimal video tier only when crossing responsive breakpoints
+  // (never upgrade back into a tier that already failed on this device)
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const handleResize = () => {
       const next = selectVideoTier();
-      setQualityTier((prev) => (prev === next ? prev : next));
+      if (failedTiersRef.current.has(next)) return;
+      setQualityTier((prev) => {
+        if (prev === next) return prev;
+        // Avoid needless remount on minor desktop width changes if already smoothly playing
+        const crossingMobileBoundary =
+          (prev === '720' && next !== '720') || (prev !== '720' && next === '720');
+        return crossingMobileBoundary ? next : prev;
+      });
     };
     window.addEventListener('resize', handleResize, { passive: true });
     return () => window.removeEventListener('resize', handleResize);
@@ -132,7 +166,8 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
   const shouldRenderVideo =
     !reducedMotion && !saveDataMode && !videoUnavailable && hasVideoSources;
 
-  // Enforce muted autoplay across Safari/iOS/Chrome & pause when scrolled offscreen or tab hidden
+  // Enforce muted autoplay across Safari/iOS/Chrome, recover from cached frames,
+  // and pause when scrolled offscreen or tab hidden
   useEffect(() => {
     if (!shouldRenderVideo) return;
     const video = videoRef.current;
@@ -141,15 +176,52 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+
+    if (video.readyState >= 2) {
+      setVideoReady(true);
+    }
+
+    let interactionUnlockCleanup: (() => void) | null = null;
+
+    const attachInteractionRetry = () => {
+      if (interactionUnlockCleanup) return;
+      const retryOnGesture = () => {
+        cleanup();
+        if (!document.hidden) {
+          video.muted = true;
+          video.play().catch(() => {});
+        }
+      };
+      const cleanup = () => {
+        window.removeEventListener('pointerdown', retryOnGesture);
+        window.removeEventListener('touchstart', retryOnGesture);
+        window.removeEventListener('keydown', retryOnGesture);
+        interactionUnlockCleanup = null;
+      };
+      window.addEventListener('pointerdown', retryOnGesture, { passive: true, once: true });
+      window.addEventListener('touchstart', retryOnGesture, { passive: true, once: true });
+      window.addEventListener('keydown', retryOnGesture, { passive: true, once: true });
+      interactionUnlockCleanup = cleanup;
+    };
 
     const tryPlay = () => {
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch((err: unknown) => {
           const name = (err as { name?: string })?.name;
-          if (name === 'NotAllowedError' || name === 'NotSupportedError') {
-            setVideoUnavailable(true);
-            setVideoReady(false);
+          if (name === 'AbortError') {
+            return;
+          }
+          if (name === 'NotSupportedError') {
+            stepDownTier(qualityTier);
+            return;
+          }
+          if (name === 'NotAllowedError') {
+            // Keep video mounted and retry silently on the user's first gesture
+            attachInteractionRetry();
           }
         });
       }
@@ -184,20 +256,21 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
     }
 
     return () => {
+      interactionUnlockCleanup?.();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       observer?.disconnect();
     };
-  }, [shouldRenderVideo, qualityTier]);
+  }, [shouldRenderVideo, qualityTier, stepDownTier]);
 
   const handleMediaError = () => {
-    // If 4K stream fails on a constrained decoder, gracefully step down to 1080p before falling back to static image
-    if (qualityTier === '4k' && (desktopWebmSrc || desktopMp4Src)) {
-      setVideoReady(false);
-      setQualityTier('1080');
-      return;
-    }
-    setVideoUnavailable(true);
-    setVideoReady(false);
+    stepDownTier(qualityTier);
+  };
+
+  const handleVideoEnded = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = 0;
+    video.play().catch(() => {});
   };
 
   return (
@@ -262,8 +335,10 @@ export const HeroVideoBackground: React.FC<HeroVideoBackgroundProps> = ({
             disableRemotePlayback
             tabIndex={-1}
             aria-hidden="true"
+            onLoadedData={() => setVideoReady(true)}
             onPlaying={() => setVideoReady(true)}
             onCanPlay={() => setVideoReady(true)}
+            onEnded={handleVideoEnded}
             onError={handleMediaError}
             className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500 ease-out ${
               videoReady ? 'opacity-100' : 'opacity-0'
